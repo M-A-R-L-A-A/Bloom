@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom — Vintage Dark Academic & Life Planner</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#161013" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Barra di navigazione -->
+  <nav class="navbar">
+    <div class="brand-box">
+      <div class="brand">Bloom<span>.</span></div>
+      <p class="brand-sub">EST. 2026 • PERSONAL ARCHIVE</p>
+    </div>
+
+    <ul class="nav-links">
+      <li class="active" data-tab="home">
+        <img src="assets/img/oggi.jpg" alt="Oggi" class="nav-thumb" />
+        <span>Oggi</span>
+      </li>
+      <li data-tab="calendars">
+        <img src="assets/img/calendari.jpg" alt="Calendari" class="nav-thumb" />
+        <span>Calendari</span>
+      </li>
+      <li data-tab="budget">
+        <img src="assets/img/budget.jpg" alt="Budget" class="nav-thumb" />
+        <span>Budget</span>
+      </li>
+      <li data-tab="journal">
+        <img src="assets/img/diario.jpg" alt="Diario & Ciclo" class="nav-thumb" />
+        <span>Diario & Ciclo</span>
+      </li>
+    </ul>
+
+    <div style="display: flex; flex-direction: column; gap: 0.55rem; width: 100%;">
+      <button id="notify-btn" class="btn-soft" onclick="requestNotificationPermission()" style="width: 100%; text-align: center;">Attiva Promemoria</button>
+      <button id="google-sync-btn" class="btn-outline" onclick="handleGoogleAuth()">Collega Google</button>
+    </div>
+  </nav>
+
+  <!-- Area Contenitore Centrata -->
+  <div class="main-wrapper">
+    <main class="container">
+      
+      <!-- SCHEDA 1: HOME (OGGI) -->
+      <section id="tab-home" class="tab-content active">
+        
+        <header class="hero-card">
+          <div class="hero-text">
+            <span class="postmark">POSTE • <span id="current-date">LUNEDÌ, 14 DICEMBRE</span></span>
+            <h1>Un passo alla volta, <span class="italic">senza fretta.</span></h1>
+            
+            <div class="energy-bar">
+              <span>Energia oggi:</span>
+              <button class="energy-btn active" data-energy="high">Carica</button>
+              <button class="energy-btn" data-energy="medium">Normale</button>
+              <button class="energy-btn" data-energy="low">Fusa</button>
+            </div>
+          </div>
+
+          <div class="stamp-frame">
+            <img src="assets/img/oggi.jpg" alt="Oggi vintage stamp" />
+            <span class="stamp-price">24¢</span>
+          </div>
+        </header>
+
+        <div class="dashboard-grid">
+          
+          <div class="card tasks-card planner-grid-bg">
+            <div class="card-header">
+              <div class="title-with-img">
+                <img src="assets/img/oggi.jpg" alt="To Do" class="widget-thumb" />
+                <div>
+                  <span class="kicker">DAILY CHECKLIST</span>
+                  <h2>To Do di Oggi</h2>
+                </div>
+              </div>
+              <button id="panic-btn" class="btn-soft">Oggi non ce la faccio</button>
+            </div>
+
+            <form id="task-form" class="add-task-form">
+              <input type="text" id="task-input" placeholder="Scrivi una micro-task..." required />
+              <select id="task-category">
+                <option value="scuola">Scuola</option>
+                <option value="personale">Personale</option>
+                <option value="verifica">Verifica</option>
+              </select>
+              <button type="submit" class="btn-primary">+</button>
+            </form>
+
+            <ul id="task-list" class="task-list"></ul>
+          </div>
+
+          <div class="side-widgets">
+            
+            <!-- Widget Ciclo -->
+            <div class="card cycle-widget">
+              <div class="card-header">
+                <div class="title-with-img">
+                  <img src="assets/img/diario.jpg" alt="Ciclo" class="widget-thumb" />
+                  <div>
+                    <span class="kicker">CYCLE TRACKER</span>
+                    <h3>Stato Ciclo</h3>
+                  </div>
+                </div>
+                <span class="badge" id="home-cycle-badge">Imposta data</span>
+              </div>
+              <p class="muted-text" id="home-cycle-prediction">Vai su <strong>Diario & Ciclo</strong> per inserire l'ultimo ciclo.</p>
+              <div class="progress-bar"><div class="progress-fill" id="home-cycle-bar" style="width: 10%;"></div></div>
+            </div>
+
+            <!-- Widget Prossime Verifiche & Scuola -->
+            <div class="card upcoming-widget">
+              <div class="title-with-img" style="margin-bottom: 0.6rem;">
+                <img src="assets/img/calendari.jpg" alt="Verifiche" class="widget-thumb" />
+                <div>
+                  <span class="kicker">ASSIGNMENT & EXAMS</span>
+                  <h3>In arrivo</h3>
+                </div>
+              </div>
+              <ul class="mini-list" id="upcoming-list">
+                <li>
+                  <div><span class="dot verifica"></span> Verifica Sistemi e Reti</div>
+                  <span class="date-pill">Gio 17</span>
+                </li>
+                <li>
+                  <div><span class="dot scuola"></span> Consegna progetto GPOI</div>
+                  <span class="date-pill">Ven 18</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Widget Budget Rapido -->
+            <div class="card budget-widget">
+              <div class="title-with-img" style="margin-bottom: 0.6rem;">
+                <img src="assets/img/budget.jpg" alt="Budget" class="widget-thumb" />
+                <div>
+                  <span class="kicker">WEEKLY ALLOWANCE</span>
+                  <h3>Budget Settimanale</h3>
+                </div>
+              </div>
+              <div class="budget-numbers">
+                <span class="spent" id="home-budget-spent">€ 0,00 spesi</span>
+                <span class="remaining" id="home-budget-limit">su € 60,00</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" id="home-budget-bar" style="width: 0%;"></div></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SCHEDA 2: CALENDARI -->
+      <section id="tab-calendars" class="tab-content">
+        <div class="card">
+          <div class="card-header wrap-header">
+            <div class="title-with-img">
+              <img src="assets/img/calendari.jpg" alt="Calendari" class="section-thumb" />
+              <div>
+                <span class="kicker">ACADEMIC & PERSONAL</span>
+                <h2>Weekly Planner & Verifiche</h2>
+              </div>
+            </div>
+            <div class="calendar-filters">
+              <button class="filter-chip active" data-cal="all">Tutti</button>
+              <button class="filter-chip" data-cal="scuola">Scuola</button>
+              <button class="filter-chip" data-cal="personale">Personale</button>
+              <button class="filter-chip" data-cal="verifiche">Compiti & Verifiche</button>
+            </div>
+          </div>
+
+          <div class="weekly-planner-layout">
+            <div class="days-grid">
+              <div class="day-box">
+                <div class="day-header">MONDAY</div>
+                <div class="day-content planner-grid-bg">
+                  <div class="cal-event scuola">08:00 - 13:00 Lezioni</div>
+                </div>
+              </div>
+              <div class="day-box">
+                <div class="day-header">TUESDAY</div>
+                <div class="day-content planner-grid-bg">
+                  <div class="cal-event personale">16:30 Palestra / Studio</div>
+                </div>
+              </div>
+              <div class="day-box">
+                <div class="day-header">WEDNESDAY</div>
+                <div class="day-content planner-grid-bg"></div>
+              </div>
+              <div class="day-box">
+                <div class="day-header">THURSDAY</div>
+                <div class="day-content planner-grid-bg">
+                  <div class="cal-event verifica">Verifica Sistemi e Reti</div>
+                </div>
+              </div>
+              <div class="day-box">
+                <div class="day-header">FRIDAY</div>
+                <div class="day-content planner-grid-bg">
+                  <div class="cal-event scuola">Consegna GPOI</div>
+                </div>
+              </div>
+              <div class="day-box">
+                <div class="day-header">SATURDAY</div>
+                <div class="day-content planner-grid-bg"></div>
+              </div>
+              <div class="day-box">
+                <div class="day-header">SUNDAY</div>
+                <div class="day-content planner-grid-bg"></div>
+              </div>
+            </div>
+
+            <div class="planner-side-notes">
+              <div class="day-box">
+                <div class="day-header">WEEKLY GOALS</div>
+                <div class="day-content planner-grid-bg">
+                  <p class="muted-text" style="font-size: 0.85rem;">• Finire ripasso reti<br>• Non sforare budget</p>
+                </div>
+              </div>
+              <div class="day-box">
+                <div class="day-header">NOTES</div>
+                <textarea id="weekly-notes-area" class="notes-area planner-grid-bg" placeholder="Appunti veloci della settimana..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCHEDA 3: BUDGET PLANNER COMPLETO -->
+      <section id="tab-budget" class="tab-content">
+        <div class="card planner-grid-bg">
+          <div class="card-header wrap-header">
+            <div class="title-with-img">
+              <img src="assets/img/budget.jpg" alt="Budget" class="section-thumb" />
+              <div>
+                <span class="kicker">FINANCE & IMPULSE SHIELD</span>
+                <h2>Budget Planner</h2>
+              </div>
+            </div>
+
+            <div class="budget-limit-box">
+              <label for="weekly-limit-input" class="muted-text">Tetto settimanale (€):</label>
+              <input type="number" id="weekly-limit-input" step="1" min="1" value="60" />
+              <button id="save-limit-btn" class="btn-soft">Salva</button>
+            </div>
+          </div>
+
+          <div class="budget-summary-grid">
+            <div class="summary-pill">
+              <span class="kicker">SPESO SETTIMANA</span>
+              <strong id="budget-total-spent">€ 0,00</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="kicker">RIMANENTE</span>
+              <strong id="budget-total-left" style="color: var(--sage-muted);">€ 60,00</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="kicker">ENTRATE EXTRA</span>
+              <strong id="budget-total-income" style="color: var(--rose-primary);">€ 0,00</strong>
+            </div>
+          </div>
+
+          <form id="budget-form" class="add-task-form" style="margin-top: 1.2rem;">
+            <select id="tx-type">
+              <option value="expense">- Uscita</option>
+              <option value="income">+ Entrata</option>
+            </select>
+            <input type="text" id="tx-desc" placeholder="Es. Caffè, libro, ricarica..." required />
+            <select id="tx-cat">
+              <option value="Cibo & Bar">Cibo & Bar</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Scuola">Scuola</option>
+              <option value="Svago">Svago</option>
+              <option value="Altro">Altro</option>
+            </select>
+            <input type="number" id="tx-amount" step="0.01" min="0.1" placeholder="€ 0.00" style="max-width: 110px;" required />
+            <button type="submit" class="btn-primary">Aggiungi</button>
+          </form>
+
+          <ul id="budget-list" class="task-list" style="margin-top: 1rem;"></ul>
+        </div>
+      </section>
+
+      <!-- SCHEDA 4: DIARIO & PREVISIONE CICLO -->
+      <section id="tab-journal" class="tab-content">
+        <div class="dashboard-grid">
+          
+          <div class="card planner-grid-bg">
+            <div class="title-with-img" style="margin-bottom: 1rem;">
+              <img src="assets/img/diario.jpg" alt="Diario" class="section-thumb" />
+              <div>
+                <span class="kicker">PERSONAL ARCHIVE</span>
+                <h2>Diario & Brain Dump</h2>
+              </div>
+            </div>
+
+            <div class="energy-bar" style="margin-bottom: 0.9rem;">
+              <span>Umore di oggi:</span>
+              <button type="button" class="mood-btn active" data-mood="Serena">Serena</button>
+              <button type="button" class="mood-btn" data-mood="Carica">Carica</button>
+              <button type="button" class="mood-btn" data-mood="Sensibile">Sensibile</button>
+              <button type="button" class="mood-btn" data-mood="Sovraccarica">Sovraccarica</button>
+            </div>
+
+            <textarea id="journal-entry" rows="5" placeholder="Svuota la mente qui: cosa ti passa per la testa oggi? Anche solo due righe..."></textarea>
+            <button id="save-journal-btn" class="btn-primary" style="margin-top: 12px;">Salva pagina nel diario</button>
+
+            <h3 style="margin-top: 1.8rem; margin-bottom: 0.8rem; font-size: 1.15rem;">Pagine salvate</h3>
+            <div id="journal-history" class="journal-history"></div>
+          </div>
+
+          <div class="card">
+            <span class="kicker">HORMONAL & ENERGY SYNC</span>
+            <h2 style="margin-bottom: 0.8rem;">Previsione Ciclo</h2>
+            <p class="muted-text" style="margin-bottom: 1rem;">Inserisci la data di inizio del tuo ultimo ciclo per prevedere il prossimo e capire come cambia la tua energia ADHD.</p>
+
+            <form id="cycle-form" class="cycle-form">
+              <label class="muted-text" for="last-period-date">Primo giorno ultimo ciclo:</label>
+              <input type="date" id="last-period-date" required />
+
+              <label class="muted-text" for="cycle-length">Durata media ciclo (giorni):</label>
+              <input type="number" id="cycle-length" min="21" max="40" value="28" required />
+
+              <button type="submit" class="btn-primary">Aggiorna Previsione</button>
+            </form>
+
+            <div class="cycle-result-box" id="cycle-detail-box" style="margin-top: 1.3rem;">
+              <div class="card-header" style="margin-bottom: 0.5rem;">
+                <strong id="detail-phase-name" style="color: var(--rose-blush);">In attesa di data</strong>
+                <span class="badge" id="detail-day-count">Giorno --</span>
+              </div>
+              <p class="muted-text" id="detail-next-date">Prossimo arrivo stimato: <strong>--</strong></p>
+              <p class="adhd-tip" id="detail-adhd-tip">Inserisci una data qui sopra per vedere il consiglio energia di oggi.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Script ufficiali Google -->
+  <script src="https://apis.google.com/js/api.js"></script>
+  <script src="https://accounts.google.com/gsi/client"></script>
+
+  <!-- I tuoi script -->
+  <script src="js/google-api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

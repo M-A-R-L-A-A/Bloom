@@ -1,0 +1,21 @@
+{
+  "name": "Bloom — Vintage Academic & Life Planner",
+  "short_name": "Bloom",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#161013",
+  "theme_color": "#161013",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/img/oggi.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "assets/img/oggi.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
