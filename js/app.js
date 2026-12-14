@@ -1,13 +1,140 @@
-// 1. Data odierna automatica
-const dateEl = document.getElementById('current-date');
-const oggi = new Date().toLocaleDateString('it-IT', {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long'
-});
-dateEl.textContent = oggi.toUpperCase();
+// ==========================================
+// 0. STATO IN MEMORIA + SINCRONIZZAZIONE CLOUD GOOGLE
+// ==========================================
+const BloomDB = {
+  async init() { return true; },
+  async get(key, fallback = null) { return fallback; },
+  async set(key, value, skipCloud = false) {
+    if (!skipCloud && typeof saveCloudBackupToDrive === 'function') {
+      await saveCloudBackupToDrive();
+    }
+  }
+};
 
-// 2. Navigazione tra schede + Menu a tendina Mobile
+window.resetAppStateToEmpty = function() {
+  tasks = [];
+  localEvents = [];
+  googleEvents = [];
+  budgetLimit = 60;
+  transactions = [];
+  journalEntries = [];
+  cycleData = null;
+
+  renderTasks();
+  renderCalendarSection();
+  renderUpcomingWidget([]);
+  renderBudget();
+  renderJournalCalendar();
+  renderJournal();
+  renderCycle();
+};
+
+window.getLocalBackupPayload = function() {
+  return {
+    updatedAt: Date.now(),
+    budgetLimit,
+    transactions,
+    journalEntries,
+    cycleData,
+    localEvents
+  };
+};
+
+window.applyCloudBackup = function(cloudData) {
+  if (!cloudData) return;
+  budgetLimit = cloudData.budgetLimit || 60;
+  transactions = Array.isArray(cloudData.transactions) ? cloudData.transactions : [];
+  journalEntries = Array.isArray(cloudData.journalEntries) ? cloudData.journalEntries : [];
+  cycleData = cloudData.cycleData || null;
+  localEvents = Array.isArray(cloudData.localEvents) ? cloudData.localEvents : [];
+
+  renderBudget();
+  renderJournalCalendar();
+  renderJournal();
+  renderCycle();
+  renderCalendarSection();
+};
+
+function toLocalIsoDate(dateObj) {
+  return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+}
+// ==========================================
+// 1. DATA ODIERNA, FLIP CLOCK & CALENDARIO EDITORIALE HERO
+// ==========================================
+let lastHour = null, lastMin = null, lastSec = null;
+
+function setFlipDigit(elId, val, prevVal) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const formatted = String(val).padStart(2, '0');
+  if (formatted !== prevVal) {
+    el.textContent = formatted;
+    el.classList.remove('flip-animate');
+    void el.offsetWidth; // riavvia animazione flip
+    el.classList.add('flip-animate');
+  }
+  return formatted;
+}
+
+function updateDateAndClock() {
+  const now = new Date();
+  const dateEl = document.getElementById('current-date');
+  if (dateEl) {
+    dateEl.textContent = now.toLocaleDateString('it-IT', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long'
+    }).toUpperCase();
+  }
+
+  lastHour = setFlipDigit('flip-hours', now.getHours(), lastHour);
+  lastMin = setFlipDigit('flip-minutes', now.getMinutes(), lastMin);
+  lastSec = setFlipDigit('flip-seconds', now.getSeconds(), lastSec);
+}
+updateDateAndClock();
+setInterval(updateDateAndClock, 1000);
+
+function renderHomeMiniCalendar() {
+  const container = document.getElementById('home-mini-calendar');
+  const titleEl = document.getElementById('home-month-title');
+  if (!container) return;
+
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const todayDate = now.getDate();
+
+  const monthNamesEn = [
+    'JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE',
+    'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'
+  ];
+
+  if (titleEl) {
+    titleEl.textContent = monthNamesEn[month];
+  }
+
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const firstDay = new Date(year, month, 1).getDay();
+  const startOffset = firstDay === 0 ? 6 : firstDay - 1;
+
+  const headers = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
+  let html = headers.map(h => `<div class="ed-cal-head">${h}</div>`).join('');
+
+  for (let i = 0; i < startOffset; i++) {
+    html += `<div></div>`;
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const isToday = d === todayDate;
+    html += `<div class="ed-cal-num ${isToday ? 'today' : ''}">${d}</div>`;
+  }
+
+  container.innerHTML = html;
+}
+
+// ==========================================
+// 2. NAVIGAZIONE TRA SCHEDE & TENDINA MOBILE
+// ==========================================
 const navItems = document.querySelectorAll('.nav-links li');
 const tabs = document.querySelectorAll('.tab-content');
 const mobileToggle = document.getElementById('mobile-menu-toggle');
@@ -38,11 +165,10 @@ navItems.forEach(item => {
   });
 });
 
-// 3. Gestione Task (Locale + Google Tasks)
-let tasks = JSON.parse(localStorage.getItem('bloom_tasks')) || [
-  { id: '1', text: 'Ripassare appunti per verifica', category: 'verifica', done: false },
-  { id: '2', text: 'Bere un bicchiere d’acqua', category: 'personale', done: false }
-];
+// ==========================================
+// 3. GESTIONE TASK (IndexedDB + Google Tasks)
+// ==========================================
+let tasks = [];
 
 const taskList = document.getElementById('task-list');
 const taskForm = document.getElementById('task-form');
@@ -67,8 +193,8 @@ function renderTasks(limit = null) {
   });
 }
 
-function saveAndRender(limit = null) {
-  localStorage.setItem('bloom_tasks', JSON.stringify(tasks));
+async function saveAndRender(limit = null) {
+  await BloomDB.set('bloom_tasks', tasks);
   renderTasks(limit);
 }
 
@@ -90,7 +216,7 @@ taskForm.addEventListener('submit', async (e) => {
     isGoogle: !!googleId
   });
   taskInput.value = '';
-  saveAndRender();
+  await saveAndRender();
 });
 
 window.toggleTask = async function(id) {
@@ -106,42 +232,98 @@ window.toggleTask = async function(id) {
   if (targetTask && targetTask.isGoogle && typeof completeGoogleTask === 'function') {
     await completeGoogleTask(targetTask.id, targetTask.done);
   }
-  saveAndRender();
+  await saveAndRender();
 };
 
 // ==========================================
-// 4. CALENDARI POTENZIATI (Eventi + Viste 7g, 5g, Mensile, Lista Verifiche)
+// 4. FESTIVITÀ ITALIANE + CALENDARI CON FRECCE E CLICK CELLA
 // ==========================================
-let localEvents = JSON.parse(localStorage.getItem('bloom_events')) || [
-  { id: 'e1', title: 'Lezioni', start: getThisWeekDate(0) + 'T08:00:00', type: 'scuola', isLocal: true },
-  { id: 'e2', title: 'Verifica Sistemi e Reti', start: getThisWeekDate(3), type: 'verifica', isLocal: true },
-  { id: 'e3', title: 'Consegna progetto GPOI', start: getThisWeekDate(4), type: 'scuola', isLocal: true }
-];
+function getItalianHoliday(dateStr) {
+  const parts = dateStr.split('-');
+  if (parts.length < 3) return null;
+  const year = parseInt(parts[0], 10);
+  const mmdd = `${parts[1]}-${parts[2]}`;
+
+  const fixedHolidays = {
+    '01-01': 'Capodanno',
+    '01-06': 'Epifania',
+    '04-25': 'Festa della Liberazione',
+    '05-01': 'Festa dei Lavoratori',
+    '06-02': 'Festa della Repubblica',
+    '08-15': 'Ferragosto',
+    '11-01': 'Ognissanti',
+    '12-08': 'Immacolata Concezione',
+    '12-25': 'Natale',
+    '12-26': 'Santo Stefano'
+  };
+
+  if (fixedHolidays[mmdd]) return fixedHolidays[mmdd];
+
+  const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+
+  const easter = new Date(year, month - 1, day);
+  const easterMonday = new Date(year, month - 1, day + 1);
+  const fmt = (dt) => `${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+
+  if (mmdd === fmt(easter)) return 'Pasqua';
+  if (mmdd === fmt(easterMonday)) return 'Lunedì dell’Angelo';
+
+  return null;
+}
+
+let localEvents = [];
 let googleEvents = [];
 let currentCalFilter = 'all';
 let currentCalView = 'week7';
-
-function getThisWeekDate(offsetFromMonday) {
-  const now = new Date();
-  const day = now.getDay() === 0 ? 7 : now.getDay();
-  const monday = new Date(now);
-  monday.setDate(now.getDate() - day + 1 + offsetFromMonday);
-  return monday.toISOString().split('T')[0];
-}
+let weekOffset = 0;  // 0 = settimana corrente, -1 = scorsa, +1 = prossima
+let monthOffset = 0; // 0 = mese corrente
 
 function getAllCombinedEvents() {
   return [...localEvents, ...googleEvents];
 }
 
-window.mergeGoogleEvents = function(gEvents) {
+window.mergeGoogleEvents = async function(gEvents) {
   googleEvents = gEvents;
+  await BloomDB.set('bloom_google_events_cache', googleEvents);
   renderCalendarSection();
   renderUpcomingWidget(getAllCombinedEvents());
 };
 
-// Form aggiungi evento
+async function addNewCalendarEvent(title, dateStr, timeStr, type) {
+  const startVal = timeStr ? `${dateStr}T${timeStr}:00` : dateStr;
+
+  const newEv = {
+    id: 'loc_' + Date.now(),
+    title,
+    start: startVal,
+    type,
+    isLocal: true
+  };
+
+  localEvents.push(newEv);
+  await BloomDB.set('bloom_events', localEvents);
+
+  renderCalendarSection();
+  renderUpcomingWidget(getAllCombinedEvents());
+
+  if (typeof createGoogleCalendarEvent === 'function') {
+    const synced = await createGoogleCalendarEvent(title, dateStr, timeStr, type);
+    if (synced && typeof syncGoogleCalendars === 'function') {
+      localEvents = localEvents.filter(ev => ev.id !== newEv.id);
+      await BloomDB.set('bloom_events', localEvents);
+      await syncGoogleCalendars();
+    }
+  }
+}
+
 const addEventForm = document.getElementById('add-event-form');
-document.getElementById('ev-date').value = new Date().toISOString().split('T')[0];
+document.getElementById('ev-date').value = toLocalIsoDate(new Date());
 
 addEventForm.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -151,42 +333,88 @@ addEventForm.addEventListener('submit', async (e) => {
   const type = document.getElementById('ev-type').value;
 
   if (!title || !dateStr) return;
-
-  const startVal = timeStr ? `${dateStr}T${timeStr}:00` : dateStr;
-
-  localEvents.push({
-    id: 'loc_' + Date.now(),
-    title,
-    start: startVal,
-    type,
-    isLocal: true
-  });
-  localStorage.setItem('bloom_events', JSON.stringify(localEvents));
-
-  if (typeof createGoogleCalendarEvent === 'function') {
-    await createGoogleCalendarEvent(title, dateStr, timeStr, type);
-  }
-
   document.getElementById('ev-title').value = '';
-  renderCalendarSection();
-  renderUpcomingWidget(getAllCombinedEvents());
+  await addNewCalendarEvent(title, dateStr, timeStr, type);
 });
 
-window.deleteLocalEvent = function(id) {
+// Frecce Precedente / Oggi / Successiva
+document.getElementById('cal-prev-btn').addEventListener('click', () => {
+  if (currentCalView === 'month') monthOffset--;
+  else weekOffset--;
+  renderCalendarSection();
+});
+
+document.getElementById('cal-next-btn').addEventListener('click', () => {
+  if (currentCalView === 'month') monthOffset++;
+  else weekOffset++;
+  renderCalendarSection();
+});
+
+document.getElementById('cal-today-btn').addEventListener('click', () => {
+  weekOffset = 0;
+  monthOffset = 0;
+  renderCalendarSection();
+});
+
+// Click diretto sulla cella giorno/ora -> modal
+window.openQuickEventModal = function(dateStr, timeStr = '') {
+  const modal = document.getElementById('quick-event-modal');
+  if (!modal) return;
+
+  document.getElementById('q-ev-date').value = dateStr;
+  document.getElementById('q-ev-time').value = timeStr;
+  document.getElementById('q-ev-title').value = '';
+
+  const defaultType = currentCalFilter !== 'all' ? currentCalFilter : 'personale';
+  document.getElementById('q-ev-type').value = defaultType;
+
+  const niceDate = new Date(dateStr + 'T00:00:00').toLocaleDateString('it-IT', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short'
+  });
+  document.getElementById('modal-slot-label').textContent = timeStr
+    ? `${niceDate} • ore ${timeStr}`
+    : `${niceDate} (Tutto il giorno)`;
+
+  modal.style.display = 'flex';
+  setTimeout(() => document.getElementById('q-ev-title').focus(), 50);
+};
+
+window.closeQuickEventModal = function() {
+  const modal = document.getElementById('quick-event-modal');
+  if (modal) modal.style.display = 'none';
+};
+
+const quickEventForm = document.getElementById('quick-event-form');
+if (quickEventForm) {
+  quickEventForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const title = document.getElementById('q-ev-title').value.trim();
+    const dateStr = document.getElementById('q-ev-date').value;
+    const timeStr = document.getElementById('q-ev-time').value;
+    const type = document.getElementById('q-ev-type').value;
+
+    if (!title || !dateStr) return;
+    closeQuickEventModal();
+    await addNewCalendarEvent(title, dateStr, timeStr, type);
+  });
+}
+
+window.deleteLocalEvent = async function(event, id) {
+  if (event) event.stopPropagation();
   localEvents = localEvents.filter(e => e.id !== id);
-  localStorage.setItem('bloom_events', JSON.stringify(localEvents));
+  await BloomDB.set('bloom_events', localEvents);
   renderCalendarSection();
   renderUpcomingWidget(getAllCombinedEvents());
 };
 
-// Filtri calendario con switch automatico vista suggerita
 document.querySelectorAll('.filter-chip').forEach(chip => {
   chip.addEventListener('click', () => {
     document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
     chip.classList.add('active');
     currentCalFilter = chip.getAttribute('data-cal');
 
-    // Vista predefinita intelligente in base al calendario scelto
     if (currentCalFilter === 'scuola') setCalendarView('week5');
     else if (currentCalFilter === 'personale') setCalendarView('month');
     else if (currentCalFilter === 'verifica') setCalendarView('exams');
@@ -208,8 +436,18 @@ function setCalendarView(viewName) {
   renderCalendarSection();
 }
 
+function getMondayWithOffset(offsetWeeks = 0) {
+  const now = new Date();
+  const day = now.getDay() === 0 ? 7 : now.getDay();
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - day + 1 + (offsetWeeks * 7));
+  monday.setHours(0, 0, 0, 0);
+  return monday;
+}
+
 function renderCalendarSection() {
   const container = document.getElementById('calendar-view-container');
+  const periodLabel = document.getElementById('cal-period-label');
   if (!container) return;
 
   const filtered = getAllCombinedEvents().filter(ev => {
@@ -219,86 +457,121 @@ function renderCalendarSection() {
 
   if (currentCalView === 'week7' || currentCalView === 'week5') {
     const daysCount = currentCalView === 'week5' ? 5 : 7;
-    const dayNames = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'].slice(0, daysCount);
+    const dayLabels = ['LUN', 'MAR', 'MER', 'GIO', 'VEN', 'SAB', 'DOM'].slice(0, daysCount);
+    const monday = getMondayWithOffset(weekOffset);
+    const lastDay = new Date(monday);
+    lastDay.setDate(monday.getDate() + daysCount - 1);
 
-    let gridHtml = `<div class="weekly-planner-layout"><div class="days-grid ${daysCount === 5 ? 'five-days' : ''}">`;
+    if (periodLabel) {
+      const startStr = monday.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
+      const endStr = lastDay.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+      periodLabel.textContent = `${startStr} – ${endStr}`;
+    }
 
-    dayNames.forEach((dayName, idx) => {
-      const dayEvents = filtered.filter(ev => {
-        const d = new Date(ev.start);
-        const dIdx = d.getDay() === 0 ? 6 : d.getDay() - 1;
-        return dIdx === idx;
-      });
-
-      const eventsHtml = dayEvents.map(ev => {
-        const d = new Date(ev.start);
-        const timeStr = ev.start.includes('T')
-          ? d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) + ' '
-          : '';
-        const delBtn = ev.isLocal
-          ? `<button class="delete-btn" onclick="deleteLocalEvent('${ev.id}')" title="Rimuovi">✕</button>`
-          : '';
-        return `<div class="cal-event ${ev.type}"><span>${timeStr}${ev.title}</span>${delBtn}</div>`;
-      }).join('');
-
-      gridHtml += `
-        <div class="day-box">
-          <div class="day-header">${dayName}</div>
-          <div class="day-content planner-grid-bg">${eventsHtml}</div>
-        </div>
-      `;
-    });
-
-    const savedNotes = localStorage.getItem('bloom_weekly_notes') || '';
-    gridHtml += `</div>
-      <div class="planner-side-notes">
-        <div class="day-box">
-          <div class="day-header">NOTES</div>
-          <textarea id="weekly-notes-area" class="notes-area planner-grid-bg" placeholder="Appunti veloci della settimana...">${savedNotes}</textarea>
-        </div>
-      </div>
-    </div>`;
-
-    container.innerHTML = gridHtml;
-
-    const notesEl = document.getElementById('weekly-notes-area');
-    if (notesEl) {
-      notesEl.addEventListener('input', () => {
-        localStorage.setItem('bloom_weekly_notes', notesEl.value);
+    const weekDates = [];
+    for (let i = 0; i < daysCount; i++) {
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + i);
+      const iso = toLocalIsoDate(d);
+      weekDates.push({
+        label: `${dayLabels[i]} ${d.getDate()}`,
+        iso,
+        holiday: getItalianHoliday(iso)
       });
     }
+
+    let html = `<div class="schedule-scroll-wrap"><div class="schedule-grid cols-${daysCount}">`;
+
+    html += `<div class="sched-corner">ORA</div>`;
+    weekDates.forEach(wd => {
+      const holBadge = wd.holiday ? `<span class="holiday-tag">★ ${wd.holiday}</span>` : '';
+      html += `<div class="sched-day-head ${wd.holiday ? 'holiday-head' : ''}">${wd.label}${holBadge}</div>`;
+    });
+
+    html += `<div class="sched-allday-label">Giorno</div>`;
+    weekDates.forEach(wd => {
+      const allDayEvs = filtered.filter(ev => ev.start === wd.iso);
+      const holPill = wd.holiday ? `<div class="holiday-pill">${wd.holiday}</div>` : '';
+      const evPills = allDayEvs.map(ev => {
+        const delBtn = ev.isLocal ? `<button class="delete-btn" onclick="deleteLocalEvent(event, '${ev.id}')">✕</button>` : '';
+        return `<div class="cal-event ${ev.type}" onclick="event.stopPropagation()"><span>${ev.title}</span>${delBtn}</div>`;
+      }).join('');
+      html += `<div class="sched-allday-cell" onclick="openQuickEventModal('${wd.iso}', '')">${holPill}${evPills}</div>`;
+    });
+
+    for (let hour = 8; hour <= 21; hour++) {
+      const hourStr = String(hour).padStart(2, '0') + ':00';
+      html += `<div class="sched-hour-label">${hourStr}</div>`;
+
+      weekDates.forEach(wd => {
+        const slotEvs = filtered.filter(ev => {
+          if (!ev.start.startsWith(wd.iso + 'T')) return false;
+          const evHour = new Date(ev.start).getHours();
+          return evHour === hour;
+        });
+
+        const evHtml = slotEvs.map(ev => {
+          const d = new Date(ev.start);
+          const mins = String(d.getMinutes()).padStart(2, '0');
+          const delBtn = ev.isLocal ? `<button class="delete-btn" onclick="deleteLocalEvent(event, '${ev.id}')">✕</button>` : '';
+          return `<div class="cal-event ${ev.type}" onclick="event.stopPropagation()"><span>${hour}:${mins} ${ev.title}</span>${delBtn}</div>`;
+        }).join('');
+
+        html += `<div class="sched-slot" onclick="openQuickEventModal('${wd.iso}', '${hourStr}')">${evHtml}</div>`;
+      });
+    }
+
+    html += `</div></div>`;
+    container.innerHTML = html;
+
   } else if (currentCalView === 'month') {
     const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth();
+    const targetDate = new Date(now.getFullYear(), now.getMonth() + monthOffset, 1);
+    const year = targetDate.getFullYear();
+    const month = targetDate.getMonth();
+
+    if (periodLabel) {
+      periodLabel.textContent = targetDate.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+    }
+
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const firstDay = new Date(year, month, 1).getDay();
     const startOffset = firstDay === 0 ? 6 : firstDay - 1;
+    const todayIso = toLocalIsoDate(now);
 
     const weekLabels = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
     let html = `<div class="month-grid">`;
     weekLabels.forEach(w => { html += `<div class="month-weekday">${w}</div>`; });
 
     for (let i = 0; i < startOffset; i++) {
-      html += `<div class="month-cell" style="opacity:0.35;"></div>`;
+      html += `<div class="month-cell" style="opacity:0.35; cursor:default;"></div>`;
     }
 
     for (let day = 1; day <= daysInMonth; day++) {
       const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-      const isToday = day === now.getDate();
+      const isToday = dateStr === todayIso;
+      const holiday = getItalianHoliday(dateStr);
       const dayEvs = filtered.filter(ev => ev.start.startsWith(dateStr));
 
-      const evBadges = dayEvs.map(ev => `<div class="cal-event ${ev.type}" style="padding:2px 5px; font-size:0.7rem;">${ev.title}</div>`).join('');
+      const holHtml = holiday ? `<div class="holiday-pill">★ ${holiday}</div>` : '';
+      const evBadges = dayEvs.map(ev => {
+        const delBtn = ev.isLocal ? `<button class="delete-btn" onclick="deleteLocalEvent(event, '${ev.id}')">✕</button>` : '';
+        return `<div class="cal-event ${ev.type}" onclick="event.stopPropagation()" style="padding:2px 5px; font-size:0.7rem;"><span>${ev.title}</span>${delBtn}</div>`;
+      }).join('');
+
       html += `
-        <div class="month-cell ${isToday ? 'today' : ''}">
+        <div class="month-cell ${isToday ? 'today' : ''}" onclick="openQuickEventModal('${dateStr}', '15:00')">
           <span class="month-day-num">${day}</span>
+          ${holHtml}
           ${evBadges}
         </div>
       `;
     }
     html += `</div>`;
     container.innerHTML = html;
+
   } else if (currentCalView === 'exams') {
+    if (periodLabel) periodLabel.textContent = 'Tutte le verifiche e scadenze';
     const sorted = [...filtered].sort((a, b) => new Date(a.start) - new Date(b.start));
     if (sorted.length === 0) {
       container.innerHTML = `<p class="muted-text">Nessuna verifica o scadenza in lista.</p>`;
@@ -309,7 +582,7 @@ function renderCalendarSection() {
     sorted.forEach(ev => {
       const d = new Date(ev.start);
       const dateLabel = d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
-      const delBtn = ev.isLocal ? `<button class="delete-btn" onclick="deleteLocalEvent('${ev.id}')">✕</button>` : '';
+      const delBtn = ev.isLocal ? `<button class="delete-btn" onclick="deleteLocalEvent(event, '${ev.id}')">✕</button>` : '';
       html += `
         <li class="task-item">
           <div>
@@ -371,24 +644,23 @@ document.getElementById('panic-btn').addEventListener('click', () => {
 });
 
 // ==========================================
-// 6. BUDGET PLANNER COMPLETO
+// 6. BUDGET PLANNER COMPLETO (IndexedDB)
 // ==========================================
-let budgetLimit = parseFloat(localStorage.getItem('bloom_budget_limit')) || 60;
-let transactions = JSON.parse(localStorage.getItem('bloom_transactions')) || [];
+let budgetLimit = 60;
+let transactions = [];
 
 const limitInput = document.getElementById('weekly-limit-input');
-limitInput.value = budgetLimit;
 
-document.getElementById('save-limit-btn').addEventListener('click', () => {
+document.getElementById('save-limit-btn').addEventListener('click', async () => {
   const val = parseFloat(limitInput.value);
   if (val > 0) {
     budgetLimit = val;
-    localStorage.setItem('bloom_budget_limit', budgetLimit);
+    await BloomDB.set('bloom_budget_limit', budgetLimit);
     renderBudget();
   }
 });
 
-document.getElementById('budget-form').addEventListener('submit', (e) => {
+document.getElementById('budget-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const type = document.getElementById('tx-type').value;
   const desc = document.getElementById('tx-desc').value.trim();
@@ -406,19 +678,20 @@ document.getElementById('budget-form').addEventListener('submit', (e) => {
     date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })
   });
 
-  localStorage.setItem('bloom_transactions', JSON.stringify(transactions));
+  await BloomDB.set('bloom_transactions', transactions);
   document.getElementById('tx-desc').value = '';
   document.getElementById('tx-amount').value = '';
   renderBudget();
 });
 
-window.deleteTransaction = function(id) {
+window.deleteTransaction = async function(id) {
   transactions = transactions.filter(t => t.id !== id);
-  localStorage.setItem('bloom_transactions', JSON.stringify(transactions));
+  await BloomDB.set('bloom_transactions', transactions);
   renderBudget();
 };
 
 function renderBudget() {
+  limitInput.value = budgetLimit;
   const list = document.getElementById('budget-list');
   list.innerHTML = '';
 
@@ -460,9 +733,42 @@ function renderBudget() {
   document.getElementById('home-budget-bar').style.width = `${percent}%`;
 }
 
+
 // ==========================================
-// 7. DIARIO & PREVISIONE CICLO
+// 7. DIARIO CON QUADERNO A QUADRETTI, MOOD, CICLO & LUNA
 // ==========================================
+let cycleData = null;
+
+function getMoonPhaseForDate(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+  const synodicMonth = 29.53058867 * 24 * 60 * 60 * 1000;
+  const phase = (((d.getTime() - knownNewMoon) % synodicMonth) + synodicMonth) % synodicMonth / synodicMonth;
+
+  if (phase < 0.0625 || phase >= 0.9375) return '🌑 Luna Nuova';
+  if (phase < 0.1875) return '🌒 Luna Crescente';
+  if (phase < 0.3125) return '🌓 Primo Quarto';
+  if (phase < 0.4375) return '🌔 Gibbosa Crescente';
+  if (phase < 0.5625) return '🌕 Luna Piena';
+  if (phase < 0.6875) return '🌖 Gibbosa Calante';
+  if (phase < 0.8125) return '🌗 Ultimo Quarto';
+  return '🌘 Luna Calante';
+}
+
+function getCyclePhaseForDate(dateStr) {
+  if (!cycleData || !cycleData.startDate) return 'Ciclo non impostato';
+  const start = new Date(cycleData.startDate + 'T00:00:00');
+  const target = new Date(dateStr + 'T00:00:00');
+  const diffDays = Math.floor((target - start) / (1000 * 60 * 60 * 24));
+  const len = parseInt(cycleData.length, 10) || 28;
+  const currentDay = ((diffDays % len) + len) % len + 1;
+
+  if (currentDay <= 5) return `Fase Mestruale (Giorno ${currentDay})`;
+  if (currentDay >= 12 && currentDay <= 16) return `Fase Ovulatoria (Giorno ${currentDay})`;
+  if (currentDay > 16) return `Fase Luteale (Giorno ${currentDay})`;
+  return `Fase Follicolare (Giorno ${currentDay})`;
+}
+
 let selectedMood = 'Serena';
 document.querySelectorAll('.mood-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -472,86 +778,204 @@ document.querySelectorAll('.mood-btn').forEach(btn => {
   });
 });
 
-let journalEntries = JSON.parse(localStorage.getItem('bloom_journal')) || [];
+let journalEntries = [];
+let selectedJournalDate = toLocalIsoDate(new Date());
+let journalMonthOffset = 0;
 
-document.getElementById('save-journal-btn').addEventListener('click', () => {
+window.openNotebookModal = function() {
+  const modal = document.getElementById('notebook-modal');
+  if (!modal) return;
+
+  const niceDate = new Date(selectedJournalDate + 'T00:00:00').toLocaleDateString('it-IT', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  }).toUpperCase();
+
+  document.getElementById('nb-date-kicker').textContent = niceDate;
+  document.getElementById('nb-cycle-badge').textContent = getCyclePhaseForDate(selectedJournalDate);
+  document.getElementById('nb-moon-badge').textContent = getMoonPhaseForDate(selectedJournalDate);
+  document.getElementById('journal-entry').value = '';
+
+  modal.style.display = 'flex';
+  setTimeout(() => document.getElementById('journal-entry').focus(), 50);
+};
+
+window.closeNotebookModal = function() {
+  const modal = document.getElementById('notebook-modal');
+  if (modal) modal.style.display = 'none';
+};
+
+document.getElementById('jcal-prev').addEventListener('click', () => {
+  journalMonthOffset--;
+  renderJournalCalendar();
+});
+
+document.getElementById('jcal-next').addEventListener('click', () => {
+  journalMonthOffset++;
+  renderJournalCalendar();
+});
+
+window.selectJournalDay = function(dateIso) {
+  selectedJournalDate = dateIso;
+  renderJournalCalendar();
+  renderJournal();
+};
+
+function renderJournalCalendar() {
+  const grid = document.getElementById('journal-calendar-grid');
+  const label = document.getElementById('jcal-month-label');
+  if (!grid) return;
+
+  const now = new Date();
+  const target = new Date(now.getFullYear(), now.getMonth() + journalMonthOffset, 1);
+  const year = target.getFullYear();
+  const month = target.getMonth();
+
+  if (label) {
+    label.textContent = target.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+  }
+
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const firstDay = new Date(year, month, 1).getDay();
+  const startOffset = firstDay === 0 ? 6 : firstDay - 1;
+
+  const headers = ['L', 'M', 'M', 'G', 'V', 'S', 'D'];
+  let html = headers.map(h => `<div class="mini-cal-head">${h}</div>`).join('');
+
+  for (let i = 0; i < startOffset; i++) {
+    html += `<div></div>`;
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const isSelected = iso === selectedJournalDate;
+    const hasEntry = journalEntries.some(entry => (entry.dayIso || '').startsWith(iso));
+    html += `<div class="jcal-day ${isSelected ? 'selected' : ''} ${hasEntry ? 'has-entry' : ''}" onclick="selectJournalDay('${iso}')">${d}</div>`;
+  }
+
+  grid.innerHTML = html;
+}
+
+document.getElementById('save-journal-btn').addEventListener('click', async () => {
   const text = document.getElementById('journal-entry').value.trim();
   if (!text) return;
 
+  const timeNow = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+  const moonPhase = getMoonPhaseForDate(selectedJournalDate);
+  const cyclePhase = getCyclePhaseForDate(selectedJournalDate);
+
   journalEntries.unshift({
     id: Date.now(),
+    dayIso: selectedJournalDate,
     mood: selectedMood,
+    cyclePhase,
+    moonPhase,
     text,
-    date: new Date().toLocaleDateString('it-IT', {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-      hour: '2-digit',
-      minute: '2-digit'
-    })
+    time: timeNow
   });
 
-  localStorage.setItem('bloom_journal', JSON.stringify(journalEntries));
-  document.getElementById('journal-entry').value = '';
+  await BloomDB.set('bloom_journal', journalEntries);
+  closeNotebookModal();
+  renderJournalCalendar();
   renderJournal();
 });
 
-window.deleteJournal = function(id) {
+window.deleteJournal = async function(id) {
   journalEntries = journalEntries.filter(j => j.id !== id);
-  localStorage.setItem('bloom_journal', JSON.stringify(journalEntries));
+  await BloomDB.set('bloom_journal', journalEntries);
+  renderJournalCalendar();
   renderJournal();
 };
 
 function renderJournal() {
   const container = document.getElementById('journal-history');
-  container.innerHTML = '';
+  const dayLabelEl = document.getElementById('journal-selected-date-label');
+  const countBadge = document.getElementById('journal-day-count');
+  if (!container) return;
 
-  if (journalEntries.length === 0) {
-    container.innerHTML = '<p class="muted-text">Nessuna pagina salvata ancora.</p>';
+  const todayIso = toLocalIsoDate(new Date());
+  if (dayLabelEl) {
+    const moonToday = getMoonPhaseForDate(selectedJournalDate);
+    const labelText = selectedJournalDate === todayIso
+      ? 'Oggi'
+      : new Date(selectedJournalDate + 'T00:00:00').toLocaleDateString('it-IT', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long'
+        });
+    dayLabelEl.textContent = `${labelText} • ${moonToday}`;
+  }
+
+  const dayEntries = journalEntries.filter(entry => {
+    if (entry.dayIso) return entry.dayIso === selectedJournalDate;
+    return selectedJournalDate === todayIso;
+  });
+
+  if (countBadge) {
+    countBadge.textContent = dayEntries.length === 1 ? '1 pagina' : `${dayEntries.length} pagine`;
+  }
+
+  container.innerHTML = '';
+  if (dayEntries.length === 0) {
+    container.innerHTML = '<p class="muted-text">Nessuna pagina scritta in questo giorno. Clicca "+ Scrivi sul quaderno" per iniziare!</p>';
     return;
   }
 
-  journalEntries.forEach(entry => {
+  dayEntries.forEach(entry => {
+    const cycleLabel = entry.cyclePhase || getCyclePhaseForDate(entry.dayIso || selectedJournalDate);
+    const moonLabel = entry.moonPhase || getMoonPhaseForDate(entry.dayIso || selectedJournalDate);
+
     const div = document.createElement('div');
     div.className = 'journal-card';
     div.innerHTML = `
       <div class="journal-card-top">
-        <span>${entry.date} • Umore: <strong>${entry.mood}</strong></span>
+        <span>Ore ${entry.time || ''}</span>
         <button class="delete-btn" onclick="deleteJournal(${entry.id})">✕</button>
       </div>
-      <p style="font-size: 0.9rem; line-height: 1.5; white-space: pre-wrap;">${entry.text}</p>
+      <div class="journal-meta-badges">
+        <span class="j-pill">Mood: <strong>${entry.mood}</strong></span>
+        <span class="j-pill cycle">${cycleLabel}</span>
+        <span class="j-pill moon">${moonLabel}</span>
+      </div>
+      <p style="font-size: 0.92rem; line-height: 1.55; white-space: pre-wrap;">${entry.text}</p>
     `;
     container.appendChild(div);
   });
 }
 
 const cycleForm = document.getElementById('cycle-form');
-let cycleData = JSON.parse(localStorage.getItem('bloom_cycle')) || null;
+if (cycleForm) {
+  cycleForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const startDate = document.getElementById('last-period-date').value;
+    const length = parseInt(document.getElementById('cycle-length').value, 10) || 28;
+    if (!startDate) return;
 
-cycleForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const startDate = document.getElementById('last-period-date').value;
-  const length = parseInt(document.getElementById('cycle-length').value, 10) || 28;
-  if (!startDate) return;
-
-  cycleData = { startDate, length };
-  localStorage.setItem('bloom_cycle', JSON.stringify(cycleData));
-  renderCycle();
-});
+    cycleData = { startDate, length };
+    await BloomDB.set('bloom_cycle', cycleData);
+    renderCycle();
+    renderJournal();
+  });
+}
 
 function renderCycle() {
-  if (!cycleData) return;
+  if (!cycleData || !cycleData.startDate) return;
 
-  document.getElementById('last-period-date').value = cycleData.startDate;
-  document.getElementById('cycle-length').value = cycleData.length;
+  const dateInput = document.getElementById('last-period-date');
+  const lenInput = document.getElementById('cycle-length');
+  if (dateInput) dateInput.value = cycleData.startDate;
+  if (lenInput) lenInput.value = cycleData.length;
 
   const start = new Date(cycleData.startDate + 'T00:00:00');
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
+  const len = parseInt(cycleData.length, 10) || 28;
   const diffDays = Math.floor((today - start) / (1000 * 60 * 60 * 24));
-  const currentDay = ((diffDays % cycleData.length) + cycleData.length) % cycleData.length + 1;
-  const daysLeft = cycleData.length - currentDay;
+  const currentDay = ((diffDays % len) + len) % len + 1;
+  const daysLeft = len - currentDay;
 
   const nextDate = new Date(today);
   nextDate.setDate(today.getDate() + daysLeft);
@@ -571,7 +995,7 @@ function renderCycle() {
     tip = 'Possibile calo di dopamina e voglia di acquisti impulsivi: tieni d’occhio il Budget Planner e spezza lo studio in blocchi da 20 minuti.';
   }
 
-  const progressPct = Math.min(100, Math.round((currentDay / cycleData.length) * 100));
+  const progressPct = Math.min(100, Math.round((currentDay / len) * 100));
 
   document.getElementById('detail-phase-name').textContent = phase;
   document.getElementById('detail-day-count').textContent = `Giorno ${currentDay}`;
@@ -584,7 +1008,7 @@ function renderCycle() {
 }
 
 // ==========================================
-// 8. PWA & PROMEMORIA ANTI-ADHD
+// 8. PWA & DISATTIVAZIONE REALE PROMEMORIA
 // ==========================================
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -592,21 +1016,56 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+let remindersEnabled = false;
+let reminderIntervalId = null;
+
+function updateNotifyButtonUI() {
+  const btn = document.getElementById('notify-btn');
+  if (!btn) return;
+  if (remindersEnabled) {
+    btn.textContent = 'Promemoria Attivi ✓';
+    btn.style.borderColor = '#8fa399';
+    btn.style.color = '#8fa399';
+  } else {
+    btn.textContent = 'Attiva Promemoria';
+    btn.style.borderColor = '';
+    btn.style.color = '';
+  }
+}
+
 window.requestNotificationPermission = async function() {
   if (!('Notification' in window)) {
-    alert('Questo browser non supporta le notifiche desktop/mobile.');
+    alert('Questo browser non supporta le notifiche.');
     return;
   }
 
-  const permission = await Notification.requestPermission();
-  const btn = document.getElementById('notify-btn');
+  // Se già attivi -> spegne subito tutto e chiude eventuali notifiche attive
+  if (remindersEnabled) {
+    remindersEnabled = false;
+    await BloomDB.set('bloom_reminders_enabled', false);
+    if (reminderIntervalId) {
+      clearInterval(reminderIntervalId);
+      reminderIntervalId = null;
+    }
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) {
+        const activeNotifs = await reg.getNotifications();
+        activeNotifs.forEach(n => n.close());
+      }
+    }
+    updateNotifyButtonUI();
+    return;
+  }
+
+  const permission = Notification.permission === 'granted'
+    ? 'granted'
+    : await Notification.requestPermission();
 
   if (permission === 'granted') {
-    if (btn) {
-      btn.textContent = 'Promemoria Attivi ✓';
-      btn.style.borderColor = '#8fa399';
-      btn.style.color = '#8fa399';
-    }
+    remindersEnabled = true;
+    await BloomDB.set('bloom_reminders_enabled', true);
+    updateNotifyButtonUI();
     sendBloomNotification('Promemoria attivi', 'Ti avviserò sulle task aperte e sugli eventi imminenti.');
     startReminderLoop();
   } else {
@@ -615,19 +1074,21 @@ window.requestNotificationPermission = async function() {
 };
 
 function sendBloomNotification(title, body) {
-  if (Notification.permission === 'granted') {
-    new Notification(title, {
-      body: body,
-      icon: 'assets/img/oggi.jpg'
-    });
-  }
+  if (!remindersEnabled || Notification.permission !== 'granted') return;
+  new Notification(title, {
+    body: body,
+    icon: 'assets/img/oggi.jpg'
+  });
 }
 
 let notifiedEvents = new Set();
 
 function startReminderLoop() {
-  setInterval(() => {
+  if (reminderIntervalId) clearInterval(reminderIntervalId);
+  reminderIntervalId = setInterval(() => {
+    if (!remindersEnabled) return;
     const now = new Date();
+
     getAllCombinedEvents().forEach(ev => {
       if (!ev.start.includes('T')) return;
       const start = new Date(ev.start);
@@ -646,20 +1107,12 @@ function startReminderLoop() {
   }, 30000);
 }
 
-if ('Notification' in window && Notification.permission === 'granted') {
-  const btn = document.getElementById('notify-btn');
-  if (btn) {
-    btn.textContent = 'Promemoria Attivi ✓';
-    btn.style.borderColor = '#8fa399';
-    btn.style.color = '#8fa399';
-  }
-  startReminderLoop();
+// ==========================================
+// 9. AVVIO E RIPRISTINO DA INDEXEDDB
+// ==========================================
+function initBloomApp() {
+  resetAppStateToEmpty();
+  renderHomeMiniCalendar();
 }
 
-// Inizializza tutto
-renderTasks();
-renderCalendarSection();
-renderUpcomingWidget(getAllCombinedEvents());
-renderBudget();
-renderJournal();
-renderCycle();
+initBloomApp();

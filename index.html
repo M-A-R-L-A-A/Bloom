@@ -12,7 +12,26 @@
 </head>
 <body>
 
-  <!-- Barra di navigazione (Sidebar su PC / Topbar con Tendina su Telefono) -->
+    <!-- SCHERMATA DI ACCESSO GOOGLE (Visibile ad ogni apertura / refresh) -->
+  <div id="auth-gate-screen" class="auth-gate">
+    <div class="auth-gate-card planner-grid-bg">
+      <div class="stamp-frame" style="margin: 0 auto 1.2rem; width: 96px; height: 112px;">
+        <img src="assets/img/oggi.jpg" alt="Bloom" />
+        <span class="stamp-price">24¢</span>
+      </div>
+      <span class="kicker">PERSONAL ARCHIVE • PRIVATE SPACE</span>
+      <h1 style="font-size: 2.3rem; margin-bottom: 0.5rem;">Bloom<span style="color: var(--rose-primary);">.</span></h1>
+      <p class="muted-text" style="margin-bottom: 1.5rem; line-height: 1.55;">
+        Accedi con il tuo account Google per caricare il tuo diario personale, i tuoi calendari, il ciclo e il budget.
+      </p>
+      <button type="button" id="gate-login-btn" class="btn-primary" style="width: 100%; padding: 0.85rem; font-size: 0.95rem;" onclick="handleGoogleAuth()">
+        Accedi con Google
+      </button>
+      <p id="auth-gate-status" class="muted-text" style="margin-top: 0.9rem; font-size: 0.78rem;"></p>
+    </div>
+  </div>
+
+  <!-- Barra di navigazione -->
   <nav class="navbar">
     <div class="nav-top-row">
       <div class="brand-box">
@@ -20,14 +39,12 @@
         <p class="brand-sub">EST. 2026 • PERSONAL ARCHIVE</p>
       </div>
 
-      <!-- Bottone Menu a Tendina visibile solo su Telefono -->
       <button id="mobile-menu-toggle" class="mobile-dropdown-btn" type="button" aria-expanded="false">
         <span id="mobile-current-tab">Oggi</span>
         <span class="chevron">▾</span>
       </button>
     </div>
 
-    <!-- Contenuto collassabile su Telefono / Fisso su PC -->
     <div id="nav-collapsible" class="nav-collapsible">
       <ul class="nav-links">
         <li class="active" data-tab="home" data-label="Oggi">
@@ -75,9 +92,40 @@
             </div>
           </div>
 
-          <div class="stamp-frame">
-            <img src="assets/img/oggi.jpg" alt="Oggi vintage stamp" />
-            <span class="stamp-price">24¢</span>
+          <!-- Blocco Destro Hero: Flip Clock + Calendario Vintage + Francobollo -->
+          <div class="hero-right-cluster">
+            
+            <!-- Flip Clock -->
+            <div class="flip-clock" aria-label="Orologio">
+              <div class="flip-unit">
+                <div class="flip-card" id="flip-hours">18</div>
+                <span class="flip-label">ORE</span>
+              </div>
+              <span class="flip-sep">:</span>
+              <div class="flip-unit">
+                <div class="flip-card" id="flip-minutes">42</div>
+                <span class="flip-label">MIN</span>
+              </div>
+              <span class="flip-sep">:</span>
+              <div class="flip-unit small">
+                <div class="flip-card" id="flip-seconds">00</div>
+                <span class="flip-label">SEC</span>
+              </div>
+            </div>
+
+            <!-- Calendario Vintage stile Pinterest -->
+            <div class="editorial-month-card">
+              <div class="editorial-month-title" id="home-month-title">DECEMBER</div>
+              <div id="home-mini-calendar" class="editorial-month-grid"></div>
+              <span class="editorial-star">✦</span>
+            </div>
+
+            <!-- Francobollo -->
+            <div class="stamp-frame">
+              <img src="assets/img/oggi.jpg" alt="Oggi vintage stamp" />
+              <span class="stamp-price">24¢</span>
+            </div>
+
           </div>
         </header>
 
@@ -158,7 +206,7 @@
         </div>
       </section>
 
-      <!-- SCHEDA 2: CALENDARI POTENZIATI -->
+      <!-- SCHEDA 2: CALENDARI CON FRECCE NAVIGAZIONE -->
       <section id="tab-calendars" class="tab-content">
         <div class="card">
           <div class="card-header wrap-header">
@@ -170,7 +218,6 @@
               </div>
             </div>
 
-            <!-- Filtri Calendario + Selettore Vista -->
             <div class="cal-controls-group">
               <div class="calendar-filters">
                 <button class="filter-chip active" data-cal="all">Tutti</button>
@@ -188,7 +235,17 @@
             </div>
           </div>
 
-          <!-- Form Aggiungi Evento direttamente nel Calendario -->
+          <!-- Barra Navigazione Settimana / Mese Precedente e Successiva -->
+          <div class="cal-nav-bar">
+            <button type="button" class="btn-soft" id="cal-prev-btn">‹ Precedente</button>
+            <strong id="cal-period-label" style="color: var(--rose-blush); font-size: 0.92rem; text-transform: capitalize;">Settimana corrente</strong>
+            <div style="display: flex; gap: 0.45rem;">
+              <button type="button" class="btn-soft" id="cal-today-btn">Oggi</button>
+              <button type="button" class="btn-soft" id="cal-next-btn">Successiva ›</button>
+            </div>
+          </div>
+
+          <!-- Form Aggiungi Evento -->
           <form id="add-event-form" class="add-event-bar">
             <input type="text" id="ev-title" placeholder="Nuovo evento, verifica o impegno..." required />
             <input type="date" id="ev-date" required />
@@ -201,7 +258,7 @@
             <button type="submit" class="btn-primary">+ Evento</button>
           </form>
 
-          <!-- Contenitore Viste Dinamiche (Settimana 7g / 5g / Mensile / Lista Verifiche) -->
+          <!-- Contenitore Viste Dinamiche -->
           <div id="calendar-view-container"></div>
         </div>
       </section>
@@ -261,34 +318,47 @@
         </div>
       </section>
 
-      <!-- SCHEDA 4: DIARIO & PREVISIONE CICLO -->
+      <!-- SCHEDA 4: DIARIO CON CALENDARIO GIORNALIERO & PREVISIONE CICLO -->
       <section id="tab-journal" class="tab-content">
         <div class="dashboard-grid">
           
+          <!-- Colonna Sinistra: Calendario del Diario + Pagine del Giorno Selezionato -->
           <div class="card planner-grid-bg">
             <div class="title-with-img" style="margin-bottom: 1rem;">
               <img src="assets/img/diario.jpg" alt="Diario" class="section-thumb" />
               <div>
                 <span class="kicker">PERSONAL ARCHIVE</span>
-                <h2>Diario & Brain Dump</h2>
+                <h2>Diario Giornaliero</h2>
               </div>
             </div>
 
-            <div class="energy-bar" style="margin-bottom: 0.9rem;">
-              <span>Umore di oggi:</span>
-              <button type="button" class="mood-btn active" data-mood="Serena">Serena</button>
-              <button type="button" class="mood-btn" data-mood="Carica">Carica</button>
-              <button type="button" class="mood-btn" data-mood="Sensibile">Sensibile</button>
-              <button type="button" class="mood-btn" data-mood="Sovraccarica">Sovraccarica</button>
+            <!-- Calendario mensile del Diario -->
+            <div class="journal-cal-box">
+              <div class="cal-nav-bar" style="margin-bottom: 0.7rem;">
+                <button type="button" class="btn-soft" id="jcal-prev">‹</button>
+                <strong id="jcal-month-label" style="color: var(--rose-blush); text-transform: capitalize;">Dicembre 2026</strong>
+                <button type="button" class="btn-soft" id="jcal-next">›</button>
+              </div>
+              <div id="journal-calendar-grid" class="journal-cal-grid"></div>
             </div>
 
-            <textarea id="journal-entry" rows="5" placeholder="Svuota la mente qui: cosa ti passa per la testa oggi? Anche solo due righe..."></textarea>
-            <button id="save-journal-btn" class="btn-primary" style="margin-top: 12px;">Salva pagina nel diario</button>
+           <!-- Intestazione giorno selezionato + Bottone Apri Quaderno -->
+            <div class="card-header" style="margin-top: 1.2rem; margin-bottom: 0.75rem;">
+              <div>
+                <span class="kicker">PAGINA DEL GIORNO</span>
+                <h3 id="journal-selected-date-label" style="text-transform: capitalize;">Oggi</h3>
+              </div>
+              <button type="button" class="btn-primary" onclick="openNotebookModal()">+ Scrivi sul quaderno</button>
+            </div>
 
-            <h3 style="margin-top: 1.8rem; margin-bottom: 0.8rem; font-size: 1.15rem;">Pagine salvate</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem;">
+              <h3 style="font-size: 1.05rem;">Pagine salvate in questo giorno</h3>
+              <span class="badge" id="journal-day-count">0 pagine</span>
+            </div>
             <div id="journal-history" class="journal-history"></div>
           </div>
 
+          <!-- Colonna Destra: Calcolatore & Previsione Ciclo -->
           <div class="card">
             <span class="kicker">HORMONAL & ENERGY SYNC</span>
             <h2 style="margin-bottom: 0.8rem;">Previsione Ciclo</h2>
@@ -318,6 +388,68 @@
       </section>
 
     </main>
+  </div>
+
+  <!-- Finestra Rapida Aggiunta Evento al Click sulla Cella -->
+  <div id="quick-event-modal" class="bloom-modal" style="display: none;">
+    <div class="bloom-modal-card">
+      <div class="card-header" style="margin-bottom: 0.8rem;">
+        <div>
+          <span class="kicker">NUOVO IMPEGNO</span>
+          <h3 id="modal-slot-label">Aggiungi Evento</h3>
+        </div>
+        <button type="button" class="delete-btn" onclick="closeQuickEventModal()" style="font-size: 1.1rem;">✕</button>
+      </div>
+      <form id="quick-event-form" style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <input type="hidden" id="q-ev-date" />
+        <input type="text" id="q-ev-title" placeholder="Titolo evento (es. Ripasso, Palestra...)" required />
+        <div style="display: flex; gap: 0.6rem;">
+          <input type="time" id="q-ev-time" style="flex: 1;" />
+          <select id="q-ev-type" style="flex: 1;">
+            <option value="personale">Personale</option>
+            <option value="scuola">Scuola</option>
+            <option value="verifica">Compiti & Verifiche</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Salva Evento</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Foglio di Quaderno a Quadretti per il Diario -->
+  <div id="notebook-modal" class="bloom-modal" style="display: none;">
+    <div class="notebook-sheet">
+      <div class="notebook-margin-line"></div>
+      <div class="notebook-content">
+        <div class="notebook-header">
+          <div>
+            <span class="kicker" id="nb-date-kicker">LUNEDÌ 14 DICEMBRE</span>
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-style: italic; color: var(--rose-blush);">Pagina di Diario</h3>
+          </div>
+          <button type="button" class="delete-btn" onclick="closeNotebookModal()" style="font-size: 1.2rem;">✕</button>
+        </div>
+
+        <div class="journal-meta-badges" style="margin-bottom: 0.8rem;">
+          <span class="j-pill cycle" id="nb-cycle-badge">Ciclo: --</span>
+          <span class="j-pill moon" id="nb-moon-badge">Luna: --</span>
+        </div>
+
+        <div class="energy-bar" style="margin-bottom: 0.9rem;">
+          <span>Mood di oggi:</span>
+          <button type="button" class="mood-btn active" data-mood="Serena">Serena</button>
+          <button type="button" class="mood-btn" data-mood="Carica">Carica</button>
+          <button type="button" class="mood-btn" data-mood="Sensibile">Sensibile</button>
+          <button type="button" class="mood-btn" data-mood="Sovraccarica">Sovraccarica</button>
+        </div>
+
+        <textarea id="journal-entry" class="notebook-textarea" rows="9" placeholder="Caro diario, oggi..."></textarea>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem;">
+          <button type="button" class="btn-soft" onclick="closeNotebookModal()">Annulla</button>
+          <button type="button" id="save-journal-btn" class="btn-primary">Salva pagina nel diario</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Script ufficiali Google -->

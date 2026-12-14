@@ -574,3 +574,462 @@ textarea { width: 100%; resize: vertical; }
   .days-grid, .days-grid.five-days { grid-template-columns: 1fr; }
   .month-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* --- GRIGLIA ORARIA A N COLONNE & FESTIVI --- */
+.schedule-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.schedule-grid {
+  display: grid;
+  min-width: 760px;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.schedule-grid.cols-7 {
+  grid-template-columns: 64px repeat(7, minmax(120px, 1fr));
+}
+
+.schedule-grid.cols-5 {
+  grid-template-columns: 64px repeat(5, minmax(145px, 1fr));
+}
+
+.sched-corner, .sched-day-head {
+  background: rgba(216, 140, 154, 0.12);
+  border-bottom: 1px solid var(--border-soft);
+  border-right: 1px solid var(--border-soft);
+  padding: 0.6rem 0.4rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--rose-blush);
+  letter-spacing: 0.8px;
+}
+
+.sched-day-head.holiday-head {
+  background: rgba(212, 163, 115, 0.16);
+  color: #f3d5b5;
+}
+
+.holiday-tag {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.64rem;
+  font-weight: 500;
+  color: #e6be8a;
+  letter-spacing: 0;
+}
+
+.sched-allday-label, .sched-allday-cell {
+  border-bottom: 1px solid var(--border-soft);
+  border-right: 1px solid var(--border-soft);
+  padding: 0.35rem;
+  min-height: 36px;
+  background: rgba(0, 0, 0, 0.16);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sched-hour-label {
+  border-bottom: 1px solid var(--grid-line);
+  border-right: 1px solid var(--border-soft);
+  padding: 0.35rem 0.45rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: right;
+  min-height: 46px;
+}
+
+.sched-slot {
+  border-bottom: 1px solid var(--grid-line);
+  border-right: 1px solid var(--border-soft);
+  padding: 0.25rem;
+  min-height: 46px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.holiday-pill {
+  font-size: 0.66rem;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgba(230, 190, 138, 0.16);
+  color: #f3d5b5;
+  border-left: 2px solid #e6be8a;
+}
+
+
+/* --- CELLE CLICCABILI & MODAL RAPIDO --- */
+.sched-slot, .sched-allday-cell, .month-cell {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.sched-slot:hover, .sched-allday-cell:hover, .month-cell:hover {
+  background: rgba(216, 140, 154, 0.08);
+}
+
+.bloom-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 8, 10, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 1rem;
+}
+
+.bloom-modal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--rose-primary);
+  border-radius: 20px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+}
+
+.bloom-modal-card input, .bloom-modal-card select {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-family: inherit;
+  outline: none;
+}
+
+
+/* --- HERO RIGHT CLUSTER: FLIP CLOCK + CALENDARIO EDITORIAL + FRANCOBOLLO --- */
+.hero-right-cluster {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* Flip Clock */
+.flip-clock {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.flip-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.flip-card {
+  position: relative;
+  background: linear-gradient(180deg, #2b1f25 0%, #22171c 49%, #1a1115 51%, #251a20 100%);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  width: 52px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--rose-blush);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.flip-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.flip-unit.small .flip-card {
+  width: 40px;
+  height: 48px;
+  font-size: 1.15rem;
+  color: var(--rose-primary);
+}
+
+.flip-label {
+  font-size: 0.56rem;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+}
+
+.flip-sep {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--rose-primary);
+  margin-bottom: 14px;
+}
+
+.flip-animate {
+  animation: flipTick 0.35s ease;
+}
+
+@keyframes flipTick {
+  0% { transform: rotateX(0deg); }
+  50% { transform: rotateX(-25deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+/* Calendario Vintage stile Pinterest accanto al francobollo */
+.editorial-month-card {
+  position: relative;
+  background: rgba(216, 140, 154, 0.13);
+  border: 1px solid rgba(216, 140, 154, 0.32);
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+  min-width: 178px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.editorial-month-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  letter-spacing: 2.5px;
+  color: var(--rose-blush);
+  margin-bottom: 0.45rem;
+  font-weight: 600;
+}
+
+.editorial-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px 4px;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.ed-cal-head {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--rose-primary);
+  padding-bottom: 2px;
+}
+
+.ed-cal-num {
+  font-size: 0.78rem;
+  color: var(--text-main);
+  padding: 1px 2px;
+  border-radius: 50%;
+  line-height: 1.35;
+}
+
+.ed-cal-num.today {
+  background: var(--rose-primary);
+  color: #161013;
+  font-weight: 700;
+  box-shadow: 0 0 8px rgba(216, 140, 154, 0.7);
+}
+
+.editorial-star {
+  position: absolute;
+  bottom: 4px;
+  right: 8px;
+  font-size: 0.85rem;
+  color: var(--rose-primary);
+  opacity: 0.8;
+}
+
+@media (max-width: 1100px) {
+  .hero-right-cluster {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-right-cluster {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .stamp-frame {
+    display: none;
+  }
+}
+
+/* --- CALENDARIO DIARIO & BADGE MOOD / CICLO / LUNA --- */
+.journal-cal-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 0.95rem;
+}
+
+.journal-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+
+.mini-cal-head {
+  font-size: 0.7rem;
+  color: var(--rose-primary);
+  font-weight: 600;
+  padding-bottom: 4px;
+}
+
+.jcal-day {
+  position: relative;
+  padding: 8px 4px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.jcal-day:hover {
+  border-color: var(--border-soft);
+  color: var(--text-main);
+}
+
+.jcal-day.selected {
+  background: var(--rose-deep);
+  color: var(--rose-blush);
+  border-color: var(--rose-primary);
+  font-weight: 600;
+}
+
+.jcal-day.has-entry::after {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rose-primary);
+  margin: 3px auto 0;
+}
+
+.journal-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+
+.j-pill {
+  font-size: 0.68rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  background: rgba(216, 140, 154, 0.14);
+  color: var(--rose-blush);
+  border: 1px solid var(--border-soft);
+}
+
+.j-pill.moon {
+  background: rgba(230, 190, 138, 0.12);
+  color: #f3d5b5;
+  border-color: rgba(230, 190, 138, 0.3);
+}
+
+.j-pill.cycle {
+  background: rgba(143, 163, 153, 0.14);
+  color: #c5d6ce;
+  border-color: rgba(143, 163, 153, 0.3);
+}
+
+/* --- FOGLIO DI QUADERNO A QUADRETTI (MODAL DIARIO) --- */
+.notebook-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  background-color: #1e1519;
+  background-image:
+    linear-gradient(to right, rgba(216, 140, 154, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(216, 140, 154, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1px solid var(--rose-primary);
+  border-radius: 16px;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.75), inset 0 0 40px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  animation: fadeIn 0.22s ease;
+}
+
+/* Linea verticale rossa stile quaderno vintage */
+.notebook-margin-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 44px;
+  width: 1.5px;
+  background: rgba(224, 109, 125, 0.35);
+  pointer-events: none;
+}
+
+.notebook-content {
+  padding: 1.5rem 1.6rem 1.5rem 3.6rem;
+}
+
+.notebook-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px dashed rgba(216, 140, 154, 0.3);
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.notebook-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  line-height: 22px; /* Allineato ai quadretti da 22px! */
+  padding: 2px 4px;
+  outline: none;
+  resize: vertical;
+}
+
+.notebook-textarea::placeholder {
+  color: rgba(242, 198, 206, 0.4);
+  font-style: italic;
+}
+
+
+
+/* --- SCHERMATA DI ACCESSO GOOGLE (AUTH GATE) --- */
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1.2rem;
+}
+
+.auth-gate-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--rose-primary);
+  border-radius: 24px;
+  padding: 2.4rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+}
