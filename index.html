@@ -2,108 +2,102 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>Bloom — Vintage Dark Academic & Life Planner</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#161013" />
+  <meta name="theme-color" content="#130d10" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body class="planner-grid-bg">
 
-    <!-- SCHERMATA DI ACCESSO GOOGLE (Visibile ad ogni apertura / refresh) -->
+  <!-- SCHERMATA DI ACCESSO GOOGLE -->
   <div id="auth-gate-screen" class="auth-gate">
-    <div class="auth-gate-card planner-grid-bg">
-      <div class="stamp-frame" style="margin: 0 auto 1.2rem; width: 96px; height: 112px;">
-        <img src="assets/img/oggi.jpg" alt="Bloom" />
-        <span class="stamp-price">24¢</span>
-      </div>
-      <span class="kicker">PERSONAL ARCHIVE • PRIVATE SPACE</span>
-      <h1 style="font-size: 2.3rem; margin-bottom: 0.5rem;">Bloom<span style="color: var(--rose-primary);">.</span></h1>
-      <p class="muted-text" style="margin-bottom: 1.5rem; line-height: 1.55;">
-        Accedi con il tuo account Google per caricare il tuo diario personale, i tuoi calendari, il ciclo e il budget.
+    <div class="auth-gate-card">
+      <div class="brand" style="font-size:2.8rem;">Bloom<span>.</span></div>
+      <div class="brand-sub" style="margin-bottom:1.5rem;">EST. 2026 • PERSONAL ARCHIVE</div>
+      <p class="muted-text" style="margin-bottom:1.6rem; line-height:1.55;">
+        Accedi con il tuo account Google per sincronizzare il tuo diario, i tarocchi, il calendario, le task e la libreria direttamente sul tuo spazio privato.
       </p>
-      <button type="button" id="gate-login-btn" class="btn-primary" style="width: 100%; padding: 0.85rem; font-size: 0.95rem;" onclick="handleGoogleAuth()">
+      <button type="button" class="btn-primary" style="width:100%; padding:0.9rem; font-size:1rem;" onclick="handleGoogleAuth()">
         Accedi con Google
       </button>
-      <p id="auth-gate-status" class="muted-text" style="margin-top: 0.9rem; font-size: 0.78rem;"></p>
+      <p id="auth-gate-status" class="muted-text" style="margin-top:1rem; font-size:0.8rem;"></p>
     </div>
   </div>
 
-  <!-- Barra di navigazione -->
+  <!-- SIDEBAR -->
   <nav class="navbar">
     <div class="nav-top-row">
       <div class="brand-box">
         <div class="brand">Bloom<span>.</span></div>
-        <p class="brand-sub">EST. 2026 • PERSONAL ARCHIVE</p>
+        <div class="brand-sub">EST. 2026 • PERSONAL ARCHIVE</div>
       </div>
-
-      <button id="mobile-menu-toggle" class="mobile-dropdown-btn" type="button" aria-expanded="false">
-        <span id="mobile-current-tab">Oggi</span>
-        <span class="chevron">▾</span>
+      <button type="button" id="mobile-menu-toggle" class="mobile-dropdown-btn">
+        <span id="mobile-current-tab">Oggi</span> ▾
       </button>
     </div>
 
     <div id="nav-collapsible" class="nav-collapsible">
       <ul class="nav-links">
-        <li class="active" data-tab="home" data-label="Oggi">
-          <img src="assets/img/oggi.jpg" alt="Oggi" class="nav-thumb" />
-          <span>Oggi</span>
+        <li class="active" data-tab="oggi" data-label="Oggi">
+          <img src="assets/img/oggi.jpg" alt="" class="nav-thumb" /> Oggi
         </li>
-        <li data-tab="calendars" data-label="Calendari">
-          <img src="assets/img/calendari.jpg" alt="Calendari" class="nav-thumb" />
-          <span>Calendari</span>
+        <li data-tab="calendari" data-label="Calendari">
+          <img src="assets/img/calendari.jpg" alt="" class="nav-thumb" /> Calendari
+        </li>
+        <li data-tab="focus" data-label="Focus & Radio">
+          <img src="assets/img/oggi.jpg" alt="" class="nav-thumb" /> Focus &amp; Radio
+        </li>
+        <li data-tab="grimorio" data-label="Grimorio & Tarocchi">
+          <img src="assets/img/diario.jpg" alt="" class="nav-thumb" /> Grimorio &amp; Tarocchi
         </li>
         <li data-tab="budget" data-label="Budget">
-          <img src="assets/img/budget.jpg" alt="Budget" class="nav-thumb" />
-          <span>Budget</span>
+          <img src="assets/img/budget.jpg" alt="" class="nav-thumb" /> Budget
         </li>
-        <li data-tab="journal" data-label="Diario & Ciclo">
-          <img src="assets/img/diario.jpg" alt="Diario & Ciclo" class="nav-thumb" />
-          <span>Diario & Ciclo</span>
+        <li data-tab="diario" data-label="Diario & Libreria">
+          <img src="assets/img/diario.jpg" alt="" class="nav-thumb" /> Diario &amp; Libreria
         </li>
       </ul>
 
       <div class="nav-actions">
-        <button id="notify-btn" class="btn-soft" onclick="requestNotificationPermission()">Attiva Promemoria</button>
-        <button id="google-sync-btn" class="btn-outline" onclick="handleGoogleAuth()">Collega Google</button>
+        <button id="notify-btn" class="btn-outline" onclick="requestNotificationPermission()">Attiva Promemoria</button>
+        <button id="google-sync-btn" class="btn-outline" onclick="logoutGoogleAccount()">Esci da Google</button>
       </div>
     </div>
   </nav>
 
-  <!-- Area Contenitore Centrata -->
+  <!-- CONTENUTO PRINCIPALE -->
   <div class="main-wrapper">
     <main class="container">
-      
-      <!-- SCHEDA 1: HOME (OGGI) -->
-      <section id="tab-home" class="tab-content active">
-        
+
+      <!-- =====================================
+           SCHEDA 1: OGGI
+           ===================================== -->
+      <section id="tab-oggi" class="tab-content active">
         <header class="hero-card">
           <div class="hero-text">
-            <span class="postmark">POSTE • <span id="current-date">LUNEDÌ, 14 DICEMBRE</span></span>
-            <h1>Un passo alla volta, <span class="italic">senza fretta.</span></h1>
-            
+            <span class="postmark" id="current-date">LUNEDÌ • CARICAMENTO...</span>
+            <h1>Un passo alla volta,<br><span class="italic">senza fretta.</span></h1>
             <div class="energy-bar">
-              <span>Energia oggi:</span>
-              <button class="energy-btn active" data-energy="high">Carica</button>
+              <span>Energia di oggi:</span>
+              <button class="energy-btn active" data-energy="high">Lucida</button>
               <button class="energy-btn" data-energy="medium">Normale</button>
               <button class="energy-btn" data-energy="low">Fusa</button>
             </div>
           </div>
 
-          <!-- Blocco Destro Hero: Flip Clock + Calendario Vintage + Francobollo -->
           <div class="hero-right-cluster">
-            
-            <!-- Flip Clock -->
-            <div class="flip-clock" aria-label="Orologio">
+            <div class="flip-clock">
               <div class="flip-unit">
-                <div class="flip-card" id="flip-hours">18</div>
+                <div class="flip-card" id="flip-hours">00</div>
                 <span class="flip-label">ORE</span>
               </div>
               <span class="flip-sep">:</span>
               <div class="flip-unit">
-                <div class="flip-card" id="flip-minutes">42</div>
+                <div class="flip-card" id="flip-minutes">00</div>
                 <span class="flip-label">MIN</span>
               </div>
               <span class="flip-sep">:</span>
@@ -113,42 +107,32 @@
               </div>
             </div>
 
-            <!-- Calendario Vintage stile Pinterest -->
             <div class="editorial-month-card">
-              <div class="editorial-month-title" id="home-month-title">DECEMBER</div>
-              <div id="home-mini-calendar" class="editorial-month-grid"></div>
+              <div class="editorial-month-title" id="home-month-title">MONTH</div>
+              <div class="editorial-month-grid" id="home-mini-calendar"></div>
               <span class="editorial-star">✦</span>
             </div>
 
-            <!-- Francobollo -->
             <div class="stamp-frame">
-              <img src="assets/img/oggi.jpg" alt="Oggi vintage stamp" />
-              <span class="stamp-price">24¢</span>
+              <img src="assets/img/oggi.jpg" alt="Oggi" />
+              <span class="stamp-price">10¢</span>
             </div>
-
           </div>
         </header>
 
         <div class="dashboard-grid">
-          
-          <div class="card tasks-card planner-grid-bg">
+          <div class="card">
             <div class="card-header">
-              <div class="title-with-img">
-                <img src="assets/img/oggi.jpg" alt="To Do" class="widget-thumb" />
-                <div>
-                  <span class="kicker">DAILY CHECKLIST</span>
-                  <h2>To Do di Oggi</h2>
-                </div>
-              </div>
-              <button id="panic-btn" class="btn-soft">Oggi non ce la faccio</button>
+              <h2>Focus del Giorno</h2>
+              <button id="panic-btn" class="btn-soft">Troppa roba? Riduci</button>
             </div>
 
             <form id="task-form" class="add-task-form">
-              <input type="text" id="task-input" placeholder="Scrivi una micro-task..." required />
+              <input type="text" id="task-input" placeholder="Aggiungi un micro-passo..." required />
               <select id="task-category">
                 <option value="scuola">Scuola</option>
-                <option value="personale">Personale</option>
                 <option value="verifica">Verifica</option>
+                <option value="personale">Personale</option>
               </select>
               <button type="submit" class="btn-primary">+</button>
             </form>
@@ -157,64 +141,58 @@
           </div>
 
           <div class="side-widgets">
-            
-            <!-- Widget Ciclo -->
-            <div class="card cycle-widget">
+            <div class="card">
               <div class="card-header">
                 <div class="title-with-img">
-                  <img src="assets/img/diario.jpg" alt="Ciclo" class="widget-thumb" />
-                  <div>
-                    <span class="kicker">CYCLE TRACKER</span>
-                    <h3>Stato Ciclo</h3>
-                  </div>
+                  <img src="assets/img/ciclo.jpg" alt="" class="widget-thumb" />
+                  <h3>Ritmo &amp; Ciclo</h3>
                 </div>
                 <span class="badge" id="home-cycle-badge">Imposta data</span>
               </div>
-              <p class="muted-text" id="home-cycle-prediction">Vai su <strong>Diario & Ciclo</strong> per inserire l'ultimo ciclo.</p>
-              <div class="progress-bar"><div class="progress-fill" id="home-cycle-bar" style="width: 10%;"></div></div>
+              <p id="home-cycle-prediction" class="muted-text">Inserisci l'ultimo ciclo nella scheda Diario per vedere le previsioni.</p>
+              <div class="progress-bar"><div id="home-cycle-bar" class="progress-fill" style="width: 0%;"></div></div>
             </div>
 
-            <!-- Widget Prossime Verifiche & Scuola -->
-            <div class="card upcoming-widget">
-              <div class="title-with-img" style="margin-bottom: 0.6rem;">
-                <img src="assets/img/calendari.jpg" alt="Verifiche" class="widget-thumb" />
-                <div>
-                  <span class="kicker">ASSIGNMENT & EXAMS</span>
-                  <h3>In arrivo</h3>
+            <div class="card">
+              <div class="card-header">
+                <div class="title-with-img">
+                  <img src="assets/img/calendari.jpg" alt="" class="widget-thumb" />
+                  <h3>Prossime Scadenze</h3>
                 </div>
               </div>
-              <ul class="mini-list" id="upcoming-list"></ul>
+              <ul id="upcoming-list" class="mini-list">
+                <li class="muted-text">Nessuna verifica imminente</li>
+              </ul>
             </div>
 
-            <!-- Widget Budget Rapido -->
-            <div class="card budget-widget">
-              <div class="title-with-img" style="margin-bottom: 0.6rem;">
-                <img src="assets/img/budget.jpg" alt="Budget" class="widget-thumb" />
-                <div>
-                  <span class="kicker">WEEKLY ALLOWANCE</span>
+            <div class="card">
+              <div class="card-header">
+                <div class="title-with-img">
+                  <img src="assets/img/budget.jpg" alt="" class="widget-thumb" />
                   <h3>Budget Settimanale</h3>
                 </div>
               </div>
               <div class="budget-numbers">
-                <span class="spent" id="home-budget-spent">€ 0,00 spesi</span>
-                <span class="remaining" id="home-budget-limit">su € 60,00</span>
+                <span class="spent" id="home-budget-spent">€ 0.00 spesi</span>
+                <span class="remaining" id="home-budget-limit">su € 60.00</span>
               </div>
-              <div class="progress-bar"><div class="progress-fill" id="home-budget-bar" style="width: 0%;"></div></div>
+              <div class="progress-bar"><div id="home-budget-bar" class="progress-fill" style="width: 0%;"></div></div>
             </div>
-
           </div>
         </div>
       </section>
 
-      <!-- SCHEDA 2: CALENDARI CON FRECCE NAVIGAZIONE -->
-      <section id="tab-calendars" class="tab-content">
+      <!-- =====================================
+           SCHEDA 2: CALENDARI
+           ===================================== -->
+      <section id="tab-calendari" class="tab-content">
         <div class="card">
           <div class="card-header wrap-header">
             <div class="title-with-img">
-              <img src="assets/img/calendari.jpg" alt="Calendari" class="section-thumb" />
+              <img src="assets/img/calendari.jpg" alt="" class="section-thumb" />
               <div>
-                <span class="kicker">ACADEMIC & PERSONAL</span>
-                <h2>Weekly Planner & Verifiche</h2>
+                <span class="kicker">ACADEMIC &amp; PERSONAL</span>
+                <h2>Weekly Planner &amp; Verifiche</h2>
               </div>
             </div>
 
@@ -223,9 +201,8 @@
                 <button class="filter-chip active" data-cal="all">Tutti</button>
                 <button class="filter-chip" data-cal="scuola">Scuola</button>
                 <button class="filter-chip" data-cal="personale">Personale</button>
-                <button class="filter-chip" data-cal="verifica">Compiti & Verifiche</button>
+                <button class="filter-chip" data-cal="verifica">Compiti &amp; Verifiche</button>
               </div>
-
               <div class="view-switcher">
                 <button class="view-btn active" data-view="week7">7 Giorni</button>
                 <button class="view-btn" data-view="week5">5 Giorni</button>
@@ -235,229 +212,421 @@
             </div>
           </div>
 
-          <!-- Barra Navigazione Settimana / Mese Precedente e Successiva -->
           <div class="cal-nav-bar">
-            <button type="button" class="btn-soft" id="cal-prev-btn">‹ Precedente</button>
-            <strong id="cal-period-label" style="color: var(--rose-blush); font-size: 0.92rem; text-transform: capitalize;">Settimana corrente</strong>
-            <div style="display: flex; gap: 0.45rem;">
-              <button type="button" class="btn-soft" id="cal-today-btn">Oggi</button>
-              <button type="button" class="btn-soft" id="cal-next-btn">Successiva ›</button>
+            <button type="button" id="cal-prev-btn" class="btn-soft">‹ Precedente</button>
+            <strong id="cal-period-label" style="color:var(--rose-blush);">Settimana Corrente</strong>
+            <div style="display:flex; gap:0.4rem;">
+              <button type="button" id="cal-today-btn" class="btn-soft">Oggi</button>
+              <button type="button" id="cal-next-btn" class="btn-soft">Successiva ›</button>
             </div>
           </div>
 
-          <!-- Form Aggiungi Evento -->
           <form id="add-event-form" class="add-event-bar">
             <input type="text" id="ev-title" placeholder="Nuovo evento, verifica o impegno..." required />
             <input type="date" id="ev-date" required />
             <input type="time" id="ev-time" />
             <select id="ev-type">
               <option value="scuola">Scuola</option>
+              <option value="verifica">Verifica / Interrogazione</option>
               <option value="personale">Personale</option>
-              <option value="verifica">Compiti & Verifiche</option>
             </select>
             <button type="submit" class="btn-primary">+ Evento</button>
           </form>
 
-          <!-- Contenitore Viste Dinamiche -->
           <div id="calendar-view-container"></div>
         </div>
       </section>
 
-      <!-- SCHEDA 3: BUDGET PLANNER COMPLETO -->
-      <section id="tab-budget" class="tab-content">
-        <div class="card planner-grid-bg">
-          <div class="card-header wrap-header">
-            <div class="title-with-img">
-              <img src="assets/img/budget.jpg" alt="Budget" class="section-thumb" />
+      <!-- =====================================
+           SCHEDA 3: FOCUS STUDIO, MEDITAZIONE & RADIO
+           ===================================== -->
+      <section id="tab-focus" class="tab-content">
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
               <div>
-                <span class="kicker">FINANCE & IMPULSE SHIELD</span>
-                <h2>Budget Planner</h2>
+                <span class="kicker">TEMPO SACRO &amp; CONCENTRAZIONE</span>
+                <h2>Timer Studio &amp; Meditazione</h2>
+              </div>
+              <div class="view-switcher">
+                <button type="button" id="mode-study-btn" class="view-btn active" onclick="setTimerMode('study')">Studio</button>
+                <button type="button" id="mode-meditate-btn" class="view-btn" onclick="setTimerMode('meditate')">Meditazione</button>
               </div>
             </div>
 
+            <div class="timer-display-box">
+              <span class="kicker" id="timer-mode-kicker">SESSIONE DI STUDIO • FOCUS</span>
+              <div class="timer-big-digits" id="focus-timer-clock">25:00</div>
+              <p id="timer-guidance-text" class="muted-text" style="max-width:460px; margin:0 auto 1.2rem;">
+                Scegli un blocco di tempo, avvia la radio in sottofondo e concentrati su un solo obiettivo.
+              </p>
+
+              <div id="timer-presets" class="calendar-filters" style="justify-content:center; margin-bottom:1.3rem;"></div>
+
+              <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+                <button type="button" id="timer-start-btn" class="btn-primary" onclick="toggleFocusTimer()">Avvia Sessione</button>
+                <button type="button" class="btn-soft" onclick="resetFocusTimer()">Azzera</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="kicker">ATMOSFERA SONORA</span>
+                <h2>Radio &amp; Playlist YouTube</h2>
+              </div>
+            </div>
+
+            <p class="muted-text" style="margin-bottom:0.85rem;">Scegli una delle 6 stazioni pronte oppure incolla la tua playlist YouTube:</p>
+            <div id="radio-stations-grid" class="radio-grid" style="margin-bottom:1rem;"></div>
+
+            <form id="custom-yt-form" class="add-task-form" style="margin-bottom:1rem;">
+              <input type="text" id="custom-yt-url" placeholder="Incolla link video o playlist YouTube..." required />
+              <button type="submit" class="btn-primary">Riproduci</button>
+            </form>
+
+            <div class="yt-player-frame">
+              <iframe
+                id="bloom-yt-iframe"
+                src="https://www.youtube.com/embed/jfKfPfyJRdk?rel=0"
+                title="Bloom Radio Player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+           SCHEDA 4: GRIMORIO, LUNA & TAROCCHI
+           ===================================== -->
+      <section id="tab-grimorio" class="tab-content">
+        <div class="dashboard-grid" style="margin-bottom:1.6rem;">
+          <!-- Fasi Lunari + Segno Zodiacale -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="kicker">ASTROLOGIA LUNARE DI OGGI</span>
+                <h2 id="grimorio-moon-title">Caricamento Luna...</h2>
+              </div>
+              <span class="badge" id="grimorio-moon-sign">Segno...</span>
+            </div>
+
+            <div class="cycle-result-box" style="margin-bottom:1rem;">
+              <strong id="lunar-guide-heading" style="color:var(--rose-blush); font-size:1.05rem;">Energia del Giorno</strong>
+              <p id="lunar-phase-meaning" class="muted-text" style="margin-top:0.45rem; line-height:1.55;"></p>
+              <div class="adhd-tip">
+                <strong>Luna nel Segno:</strong> <span id="lunar-sign-meaning"></span>
+              </div>
+            </div>
+
+            <h3 style="font-size:1.05rem; margin-bottom:0.65rem;">Cosa fare in questa giornata</h3>
+            <ul id="lunar-actions-list" class="mini-list"></ul>
+          </div>
+
+          <!-- Habit & Routine Streghesca -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="kicker">ABITUDINI QUOTIDIANE</span>
+                <h2>Rituali della Strega</h2>
+              </div>
+              <span class="badge" id="ritual-streak-badge">0 / 0 completati</span>
+            </div>
+
+            <form id="ritual-form" class="add-task-form">
+              <input type="text" id="ritual-input" placeholder="Es. Acqua al mattino, incenso, 10 min lettura..." required />
+              <button type="submit" class="btn-primary">+</button>
+            </form>
+
+            <ul id="ritual-list" class="task-list"></ul>
+          </div>
+        </div>
+
+        <!-- Stesure Consigliate con Diagrammi Visivi -->
+        <div class="card" style="margin-bottom:1.6rem;">
+          <div class="card-header wrap-header">
+            <div>
+              <span class="kicker">SCHEMI VISIVI &amp; POSIZIONI</span>
+              <h2>Stesure dei Tarocchi Consigliate</h2>
+            </div>
+            <div id="spread-selector-bar" class="calendar-filters"></div>
+          </div>
+          <div id="spread-detail-container" class="spread-showcase"></div>
+        </div>
+
+        <!-- Estrazione & Enciclopedia 78 Tarocchi -->
+        <div class="card">
+          <div class="card-header wrap-header">
+            <div>
+              <span class="kicker">78 ARCANI • DRITTO &amp; ROVESCIO</span>
+              <h2>Oracolo &amp; Significato delle Carte</h2>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn-primary" onclick="drawTarotCards(1)">Pesca 1 Carta</button>
+              <button type="button" class="btn-soft" onclick="drawTarotCards(3, 'ppf')">Stesura 3 Carte</button>
+            </div>
+          </div>
+
+          <div id="tarot-drawn-area" style="display:none; margin-bottom:1.4rem;"></div>
+
+          <div class="add-task-form" style="margin-bottom:1.2rem;">
+            <input type="text" id="tarot-search" placeholder="Cerca una carta o parola chiave (es. Luna, amore, blocco, Coppe)..." oninput="renderTarotDeck()" />
+            <select id="tarot-suit-filter" onchange="renderTarotDeck()">
+              <option value="all">Tutti i 78 Arcani</option>
+              <option value="maggiori">Arcani Maggiori (22)</option>
+              <option value="coppe">Coppe (14)</option>
+              <option value="bastoni">Bastoni (14)</option>
+              <option value="spade">Spade (14)</option>
+              <option value="denari">Denari (14)</option>
+            </select>
+          </div>
+
+          <div id="tarot-cards-grid" class="tarot-grid"></div>
+        </div>
+      </section>
+
+      <!-- =====================================
+           SCHEDA 5: BUDGET
+           ===================================== -->
+      <section id="tab-budget" class="tab-content">
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <div class="card-header wrap-header">
+            <div class="title-with-img">
+              <img src="assets/img/budget.jpg" alt="" class="section-thumb" />
+              <div>
+                <span class="kicker">MINDFUL SPENDING</span>
+                <h2>Budget &amp; Spese Consapevoli</h2>
+              </div>
+            </div>
             <div class="budget-limit-box">
-              <label for="weekly-limit-input" class="muted-text">Tetto settimanale (€):</label>
-              <input type="number" id="weekly-limit-input" step="1" min="1" value="60" />
+              <label for="weekly-limit-input" class="muted-text">Limite (€):</label>
+              <input type="number" id="weekly-limit-input" value="60" min="1" step="1" />
               <button id="save-limit-btn" class="btn-soft">Salva</button>
             </div>
           </div>
 
           <div class="budget-summary-grid">
             <div class="summary-pill">
-              <span class="kicker">SPESO SETTIMANA</span>
-              <strong id="budget-total-spent">€ 0,00</strong>
+              <span class="kicker">SPESO</span>
+              <strong id="budget-total-spent">€ 0.00</strong>
             </div>
             <div class="summary-pill">
               <span class="kicker">RIMANENTE</span>
-              <strong id="budget-total-left" style="color: var(--sage-muted);">€ 60,00</strong>
+              <strong id="budget-total-left">€ 60.00</strong>
             </div>
             <div class="summary-pill">
               <span class="kicker">ENTRATE EXTRA</span>
-              <strong id="budget-total-income" style="color: var(--rose-primary);">€ 0,00</strong>
+              <strong id="budget-total-income">€ 0.00</strong>
             </div>
           </div>
+        </div>
 
-          <form id="budget-form" class="add-task-form" style="margin-top: 1.2rem;">
+        <div class="card">
+          <h3 style="margin-bottom: 1rem;">Registra movimento</h3>
+          <form id="budget-form" class="add-task-form">
             <select id="tx-type">
-              <option value="expense">- Uscita</option>
-              <option value="income">+ Entrata</option>
+              <option value="expense">Uscita (-)</option>
+              <option value="income">Entrata (+)</option>
             </select>
-            <input type="text" id="tx-desc" placeholder="Es. Caffè, libro, ricarica..." required />
+            <input type="text" id="tx-desc" placeholder="Cosa hai comprato o ricevuto?" required />
             <select id="tx-cat">
-              <option value="Cibo & Bar">Cibo & Bar</option>
-              <option value="Shopping">Shopping</option>
-              <option value="Scuola">Scuola</option>
-              <option value="Svago">Svago</option>
-              <option value="Altro">Altro</option>
+              <option value="cibo">Cibo / Caffè</option>
+              <option value="libri">Libri / Cartoleria</option>
+              <option value="svago">Svago / Uscite</option>
+              <option value="impulso">Acquisto impulsivo</option>
+              <option value="extra">Paghetta / Extra</option>
             </select>
-            <input type="number" id="tx-amount" step="0.01" min="0.1" placeholder="€ 0.00" style="max-width: 120px;" required />
+            <input type="number" id="tx-amount" placeholder="€ 0.00" step="0.01" min="0.01" required style="width: 110px;" />
             <button type="submit" class="btn-primary">Aggiungi</button>
           </form>
 
-          <ul id="budget-list" class="task-list" style="margin-top: 1rem;"></ul>
+          <ul id="budget-list" class="task-list"></ul>
         </div>
       </section>
 
-      <!-- SCHEDA 4: DIARIO CON CALENDARIO GIORNALIERO & PREVISIONE CICLO -->
-      <section id="tab-journal" class="tab-content">
-        <div class="dashboard-grid">
-          
-          <!-- Colonna Sinistra: Calendario del Diario + Pagine del Giorno Selezionato -->
-          <div class="card planner-grid-bg">
-            <div class="title-with-img" style="margin-bottom: 1rem;">
-              <img src="assets/img/diario.jpg" alt="Diario" class="section-thumb" />
-              <div>
-                <span class="kicker">PERSONAL ARCHIVE</span>
-                <h2>Diario Giornaliero</h2>
+      <!-- =====================================
+           SCHEDA 6: DIARIO, CICLO & LIBRERIA
+           ===================================== -->
+      <section id="tab-diario" class="tab-content">
+        <div class="dashboard-grid" style="margin-bottom:1.6rem;">
+          <div class="card">
+            <div class="card-header wrap-header">
+              <div class="title-with-img">
+                <img src="assets/img/diario.jpg" alt="" class="section-thumb" />
+                <div>
+                  <span class="kicker">ARCHIVE &amp; REFLECTION</span>
+                  <h2>Diario &amp; Fasi Lunari</h2>
+                </div>
+              </div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="btn-soft" onclick="exportJournalPDF()">Esporta Fascicolo PDF</button>
+                <button type="button" class="btn-primary" onclick="openNotebookModal()">+ Scrivi sul quaderno</button>
               </div>
             </div>
 
-            <!-- Calendario mensile del Diario -->
             <div class="journal-cal-box">
-              <div class="cal-nav-bar" style="margin-bottom: 0.7rem;">
-                <button type="button" class="btn-soft" id="jcal-prev">‹</button>
-                <strong id="jcal-month-label" style="color: var(--rose-blush); text-transform: capitalize;">Dicembre 2026</strong>
-                <button type="button" class="btn-soft" id="jcal-next">›</button>
+              <div class="cal-nav-bar" style="margin-bottom:0.65rem;">
+                <button type="button" id="jcal-prev" class="btn-soft">‹</button>
+                <strong id="jcal-month-label" style="color:var(--rose-blush); text-transform:capitalize;">Mese</strong>
+                <button type="button" id="jcal-next" class="btn-soft">›</button>
               </div>
               <div id="journal-calendar-grid" class="journal-cal-grid"></div>
             </div>
 
-           <!-- Intestazione giorno selezionato + Bottone Apri Quaderno -->
-            <div class="card-header" style="margin-top: 1.2rem; margin-bottom: 0.75rem;">
-              <div>
-                <span class="kicker">PAGINA DEL GIORNO</span>
-                <h3 id="journal-selected-date-label" style="text-transform: capitalize;">Oggi</h3>
-              </div>
-              <button type="button" class="btn-primary" onclick="openNotebookModal()">+ Scrivi sul quaderno</button>
-            </div>
-
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem;">
-              <h3 style="font-size: 1.05rem;">Pagine salvate in questo giorno</h3>
+            <div class="card-header" style="margin-top:1.25rem; margin-bottom:0.75rem;">
+              <h3 id="journal-selected-date-label" style="font-size:1.05rem;">Pagine di Oggi</h3>
               <span class="badge" id="journal-day-count">0 pagine</span>
             </div>
+
             <div id="journal-history" class="journal-history"></div>
           </div>
 
-          <!-- Colonna Destra: Calcolatore & Previsione Ciclo -->
           <div class="card">
-            <span class="kicker">HORMONAL & ENERGY SYNC</span>
-            <h2 style="margin-bottom: 0.8rem;">Previsione Ciclo</h2>
-            <p class="muted-text" style="margin-bottom: 1rem;">Inserisci la data di inizio del tuo ultimo ciclo per prevedere il prossimo e capire come cambia la tua energia ADHD.</p>
+            <div class="card-header">
+              <div class="title-with-img">
+                <img src="assets/img/ciclo.jpg" alt="" class="section-thumb" />
+                <div>
+                  <span class="kicker">CYCLE SYNCING</span>
+                  <h2>Monitoraggio Ciclo</h2>
+                </div>
+              </div>
+            </div>
 
             <form id="cycle-form" class="cycle-form">
-              <label class="muted-text" for="last-period-date">Primo giorno ultimo ciclo:</label>
+              <label class="muted-text">Data inizio ultimo ciclo:</label>
               <input type="date" id="last-period-date" required />
-
-              <label class="muted-text" for="cycle-length">Durata media ciclo (giorni):</label>
-              <input type="number" id="cycle-length" min="21" max="40" value="28" required />
-
-              <button type="submit" class="btn-primary">Aggiorna Previsione</button>
+              <label class="muted-text">Durata media ciclo (giorni):</label>
+              <input type="number" id="cycle-length" value="28" min="20" max="45" />
+              <button type="submit" class="btn-primary" style="margin-top:0.5rem;">Calcola Fase &amp; Previsioni</button>
             </form>
 
-            <div class="cycle-result-box" id="cycle-detail-box" style="margin-top: 1.3rem;">
-              <div class="card-header" style="margin-bottom: 0.5rem;">
-                <strong id="detail-phase-name" style="color: var(--rose-blush);">In attesa di data</strong>
-                <span class="badge" id="detail-day-count">Giorno --</span>
+            <div id="cycle-details" class="cycle-result-box" style="margin-top: 1.3rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <strong id="detail-phase-name" style="color: var(--rose-blush); font-size: 1.1rem;">Fase non impostata</strong>
+                <span class="badge" id="detail-day-count">Giorno -</span>
               </div>
-              <p class="muted-text" id="detail-next-date">Prossimo arrivo stimato: <strong>--</strong></p>
-              <p class="adhd-tip" id="detail-adhd-tip">Inserisci una data qui sopra per vedere il consiglio energia di oggi.</p>
+              <p id="detail-next-date" class="muted-text">Inserisci i dati sopra per calcolare il prossimo arrivo.</p>
+              <div class="adhd-tip" id="detail-adhd-tip">Qui comparirà il consiglio personalizzato per gestire studio ed energie in base alla tua fase attuale.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Libreria, Watchlist & Media Tracker -->
+        <div class="card">
+          <div class="card-header wrap-header">
+            <div>
+              <span class="kicker">DARK ACADEMIA ARCHIVE</span>
+              <h2>Libreria, Watchlist &amp; Media Tracker</h2>
+            </div>
+            <div class="calendar-filters">
+              <button class="filter-chip active" data-media="all" onclick="setMediaFilter(this, 'all')">Tutti</button>
+              <button class="filter-chip" data-media="Libro" onclick="setMediaFilter(this, 'Libro')">Libri</button>
+              <button class="filter-chip" data-media="Film" onclick="setMediaFilter(this, 'Film')">Film</button>
+              <button class="filter-chip" data-media="Serie" onclick="setMediaFilter(this, 'Serie')">Serie</button>
+              <button class="filter-chip" data-media="Album" onclick="setMediaFilter(this, 'Album')">Musica</button>
             </div>
           </div>
 
+          <form id="media-form" class="add-event-bar">
+            <select id="media-type">
+              <option value="Libro">Libro</option>
+              <option value="Film">Film</option>
+              <option value="Serie">Serie</option>
+              <option value="Album">Album / Musica</option>
+            </select>
+            <input type="text" id="media-title" placeholder="Titolo del libro, film o album..." required />
+            <select id="media-status">
+              <option value="In corso">In corso</option>
+              <option value="Da iniziare">Da iniziare</option>
+              <option value="Completato">Completato</option>
+            </select>
+            <select id="media-rating">
+              <option value="★★★★★">★★★★★</option>
+              <option value="★★★★☆">★★★★☆</option>
+              <option value="★★★☆☆">★★★☆☆</option>
+              <option value="★★☆☆☆">★★☆☆☆</option>
+              <option value="★☆☆☆☆">★☆☆☆☆</option>
+            </select>
+            <input type="text" id="media-quote" placeholder="Citazione o nota preferita (opzionale)..." />
+            <button type="submit" class="btn-primary">+ Salva</button>
+          </form>
+
+          <div id="media-list-grid" class="tarot-grid"></div>
         </div>
       </section>
 
     </main>
   </div>
 
-  <!-- Finestra Rapida Aggiunta Evento al Click sulla Cella -->
-  <div id="quick-event-modal" class="bloom-modal" style="display: none;">
-    <div class="bloom-modal-card">
-      <div class="card-header" style="margin-bottom: 0.8rem;">
-        <div>
-          <span class="kicker">NUOVO IMPEGNO</span>
-          <h3 id="modal-slot-label">Aggiungi Evento</h3>
-        </div>
-        <button type="button" class="delete-btn" onclick="closeQuickEventModal()" style="font-size: 1.1rem;">✕</button>
+  <!-- MODAL EVENTO RAPIDO -->
+  <div id="quick-event-modal" class="bloom-modal" style="display:none;" onclick="closeQuickEventModal()">
+    <div class="bloom-modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+        <h3 style="margin:0;">Nuovo Impegno</h3>
+        <button type="button" class="delete-btn" onclick="closeQuickEventModal()">✕</button>
       </div>
-      <form id="quick-event-form" style="display: flex; flex-direction: column; gap: 0.75rem;">
-        <input type="hidden" id="q-ev-date" />
-        <input type="text" id="q-ev-title" placeholder="Titolo evento (es. Ripasso, Palestra...)" required />
-        <div style="display: flex; gap: 0.6rem;">
-          <input type="time" id="q-ev-time" style="flex: 1;" />
-          <select id="q-ev-type" style="flex: 1;">
-            <option value="personale">Personale</option>
-            <option value="scuola">Scuola</option>
-            <option value="verifica">Compiti & Verifiche</option>
-          </select>
+      <p id="modal-slot-label" class="muted-text" style="margin-bottom:1rem; font-size:0.85rem;"></p>
+      <form id="quick-event-form" style="display:flex; flex-direction:column; gap:0.75rem;">
+        <input type="text" id="q-ev-title" placeholder="Es. Interrogazione Storia, Palestra..." required />
+        <div style="display:flex; gap:0.5rem;">
+          <input type="date" id="q-ev-date" required style="flex:1;" />
+          <input type="time" id="q-ev-time" style="width:115px;" />
         </div>
-        <button type="submit" class="btn-primary">Salva Evento</button>
+        <select id="q-ev-type">
+          <option value="scuola">Scuola</option>
+          <option value="verifica">Verifica / Interrogazione</option>
+          <option value="personale">Personale</option>
+        </select>
+        <button type="submit" class="btn-primary" style="margin-top:0.3rem;">Salva nel Calendario</button>
       </form>
     </div>
   </div>
 
-  <!-- Modal Foglio di Quaderno a Quadretti per il Diario -->
-  <div id="notebook-modal" class="bloom-modal" style="display: none;">
-    <div class="notebook-sheet">
+  <!-- MODAL QUADERNO A QUADRETTI -->
+  <div id="notebook-modal" class="bloom-modal" style="display:none;" onclick="closeNotebookModal()">
+    <div class="notebook-sheet" onclick="event.stopPropagation()">
       <div class="notebook-margin-line"></div>
       <div class="notebook-content">
         <div class="notebook-header">
           <div>
-            <span class="kicker" id="nb-date-kicker">LUNEDÌ 14 DICEMBRE</span>
-            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-style: italic; color: var(--rose-blush);">Pagina di Diario</h3>
+            <span class="kicker" id="nb-date-kicker">DATA</span>
+            <h3 style="margin:0; font-size:1.35rem;">Pagina del Quaderno</h3>
           </div>
-          <button type="button" class="delete-btn" onclick="closeNotebookModal()" style="font-size: 1.2rem;">✕</button>
+          <button type="button" class="delete-btn" onclick="closeNotebookModal()">✕</button>
         </div>
 
-        <div class="journal-meta-badges" style="margin-bottom: 0.8rem;">
-          <span class="j-pill cycle" id="nb-cycle-badge">Ciclo: --</span>
-          <span class="j-pill moon" id="nb-moon-badge">Luna: --</span>
+        <div class="journal-meta-badges" style="margin-bottom:0.9rem;">
+          <span class="j-pill cycle" id="nb-cycle-badge">Fase ciclo</span>
+          <span class="j-pill moon" id="nb-moon-badge">Fase lunare</span>
         </div>
 
-        <div class="energy-bar" style="margin-bottom: 0.9rem;">
-          <span>Mood di oggi:</span>
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.85rem;">
           <button type="button" class="mood-btn active" data-mood="Serena">Serena</button>
+          <button type="button" class="mood-btn" data-mood="Stanca">Stanca</button>
+          <button type="button" class="mood-btn" data-mood="Ansiosa">Ansiosa</button>
           <button type="button" class="mood-btn" data-mood="Carica">Carica</button>
-          <button type="button" class="mood-btn" data-mood="Sensibile">Sensibile</button>
-          <button type="button" class="mood-btn" data-mood="Sovraccarica">Sovraccarica</button>
+          <button type="button" class="mood-btn" data-mood="Triste">Triste</button>
         </div>
 
-        <textarea id="journal-entry" class="notebook-textarea" rows="9" placeholder="Caro diario, oggi..."></textarea>
+        <textarea id="journal-entry" class="notebook-textarea" rows="8" placeholder="Scrivi qui i tuoi pensieri del giorno..."></textarea>
 
-        <div style="display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem;">
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1rem;">
           <button type="button" class="btn-soft" onclick="closeNotebookModal()">Annulla</button>
-          <button type="button" id="save-journal-btn" class="btn-primary">Salva pagina nel diario</button>
+          <button type="button" id="save-journal-btn" class="btn-primary">Salva Pagina</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Script ufficiali Google -->
+  <!-- SCRIPTS GOOGLE & BLOOM -->
   <script src="https://apis.google.com/js/api.js"></script>
   <script src="https://accounts.google.com/gsi/client"></script>
-
-  <!-- I tuoi script -->
   <script src="js/google-api.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/grimorio-focus.js"></script>
 </body>
 </html>
