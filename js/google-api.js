@@ -30,8 +30,11 @@ function clearAllLocalSessionData() {
   }
 }
 
-function initGoogleServices() {
-  if (!gapiInited && typeof gapi !== 'undefined') {
+async function ensureGapiClientReady() {
+  if (gapiInited && gapi.client) return true;
+  if (typeof gapi === 'undefined') return false;
+
+  return new Promise((resolve) => {
     gapi.load('client', async () => {
       try {
         await gapi.client.init({
@@ -39,104 +42,88 @@ function initGoogleServices() {
           discoveryDocs: DISCOVERY_DOCS,
         });
         gapiInited = true;
+        resolve(true);
       } catch (err) {
         console.error('Errore init GAPI:', err);
+        resolve(false);
       }
     });
-  }
+  });
+}
 
-  if (!gisInited && typeof google !== 'undefined' && google.accounts) {
+function initGisTokenClient() {
+  if (gisInited && tokenClient) return true;
+  if (typeof google !== 'undefined' && google.accounts && google.accounts.oauth2) {
     tokenClient = google.accounts.oauth2.initTokenClient({
       client_id: CLIENT_ID,
       scope: SCOPES,
       callback: '',
     });
     gisInited = true;
+    return true;
   }
+  return false;
 }
 
 window.addEventListener('DOMContentLoaded', () => {
   clearAllLocalSessionData();
-  initGoogleServices();
+  initGisTokenClient();
+  ensureGapiClientReady();
 });
 
 window.addEventListener('load', () => {
-  initGoogleServices();
+  initGisTokenClient();
+  ensureGapiClientReady();
 });
 
 window.handleGoogleAuth = function() {
-  initGoogleServices();
   const statusEl = document.getElementById('auth-gate-status');
 
-  if (!gisInited || !tokenClient) {
-    if (statusEl) statusEl.textContent = 'Libreria Google non ancora pronta. Controlla la connessione e riprova.';
+  if (!initGisTokenClient()) {
+    if (statusEl) statusEl.textContent = 'Script Google non caricato: verifica di avere connessione internet e ricarica la pagina.';
     return;
   }
 
-  if (statusEl) statusEl.textContent = 'Accesso in corso...';
+  if (statusEl) statusEl.textContent = 'Apertura finestra di accesso Google...';
 
   tokenClient.callback = async (resp) => {
     if (resp.error !== undefined) {
-      if (statusEl) statusEl.textContent = 'Accesso annullato o non riuscito.';
+      if (statusEl) statusEl.textContent = 'Accesso annullato o non riuscito: ' + resp.error;
       return;
     }
 
     isUserAuthenticated = true;
-    if (gapiInited && gapi.client) {
-      gapi.client.setToken({ access_token: resp.access_token });
-    }
-    if (statusEl) statusEl.textContent = 'Caricamento del tuo archivio personale...';
+    if (statusEl) statusEl.textContent = 'Connessione ai servizi Google...';
 
-    if (typeof resetAppStateToEmpty === 'function') {
-      resetAppStateToEmpty();
-    }
-
-    await fullGoogleSync();
-
-    const gate = document.getElementById('auth-gate-screen');
-    if (gate) gate.style.display = 'none';
-  };
-
-  tokenClient.requestAccessToken({ prompt: 'select_account' });
-};
-
-window.handleGoogleAuth = function() {
-  const statusEl = document.getElementById('auth-gate-status');
-  if (!gisInited || !tokenClient || !gapiInited) {
-    if (statusEl) statusEl.textContent = 'Caricamento servizi Google in corso, riprova tra un attimo...';
-    return;
-  }
-
-  if (statusEl) statusEl.textContent = 'Accesso in corso...';
-
-  tokenClient.callback = async (resp) => {
-    if (resp.error !== undefined) {
-      if (statusEl) statusEl.textContent = 'Accesso annullato o non riuscito.';
+    const gapiOk = await ensureGapiClientReady();
+    if (!gapiOk) {
+      if (statusEl) statusEl.textContent = 'Errore inizializzazione API Google. Ricarica e riprova.';
       return;
     }
 
-    isUserAuthenticated = true;
     gapi.client.setToken({ access_token: resp.access_token });
     if (statusEl) statusEl.textContent = 'Caricamento del tuo archivio personale...';
 
-    // Reset completo in memoria prima di caricare solo i dati di questo account
     if (typeof resetAppStateToEmpty === 'function') {
       resetAppStateToEmpty();
     }
 
     await fullGoogleSync();
 
-    // Nasconde la schermata di login e mostra Bloom
     const gate = document.getElementById('auth-gate-screen');
     if (gate) gate.style.display = 'none';
   };
 
-  tokenClient.requestAccessToken({ prompt: 'select_account' });
+  try {
+    tokenClient.requestAccessToken({ prompt: 'select_account' });
+  } catch (err) {
+    if (statusEl) statusEl.textContent = 'Impossibile aprire il pop-up Google: ' + err.message;
+  }
 };
 
 window.logoutGoogleAccount = function() {
-  const token = gapi.client ? gapi.client.getToken() : null;
-  if (token && token.access_token && google.accounts && google.accounts.oauth2) {
+  const token = (typeof gapi !== 'undefined' && gapi.client) ? gapi.client.getToken() : null;
+  if (token && token.access_token && typeof google !== 'undefined' && google.accounts && google.accounts.oauth2) {
     google.accounts.oauth2.revoke(token.access_token, () => {});
   }
   clearAllLocalSessionData();
@@ -177,7 +164,6 @@ window.loadCloudBackupFromDrive = async function() {
   try {
     const fileId = await findDriveBackupFile();
     if (!fileId) {
-      // Prima volta che questo account accede: crea subito il suo file vuoto su Drive
       await saveCloudBackupToDrive();
       return;
     }
