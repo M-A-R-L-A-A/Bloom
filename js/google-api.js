@@ -3,10 +3,8 @@ const API_KEY = 'AIzaSyB2ztKGR19TqGsJPpB_4WGhNE1POHob0xs';
 
 const DISCOVERY_DOCS = [
   'https://www.googleapis.com/discovery/v1/apis/calendar/v3/rest',
-  'https://www.googleapis.com/discovery/v1/apis/tasks/v1/rest',
-  'https://www.googleapis.com/discovery/v1/apis/drive/v3/rest'
+  'https://www.googleapis.com/discovery/v1/apis/tasks/v1/rest'
 ];
-
 const SCOPES = [
   'https://www.googleapis.com/auth/calendar.events',
   'https://www.googleapis.com/auth/calendar.readonly',
@@ -143,12 +141,14 @@ async function fullGoogleSync() {
 async function findDriveBackupFile() {
   if (driveBackupFileId) return driveBackupFileId;
   try {
-    const res = await gapi.client.drive.files.list({
-      q: "name = 'bloom_planner_backup.json' and trashed = false",
-      fields: 'files(id, name)',
-      spaces: 'drive'
+    const token = gapi.client.getToken().access_token;
+    const q = encodeURIComponent("name = 'bloom_planner_backup.json' and trashed = false");
+    const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&spaces=drive`, {
+      headers: { Authorization: `Bearer ${token}` }
     });
-    const files = res.result.files || [];
+    if (!res.ok) return null;
+    const data = await res.json();
+    const files = data.files || [];
     if (files.length > 0) {
       driveBackupFileId = files[0].id;
       return driveBackupFileId;
