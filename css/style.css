@@ -689,11 +689,7 @@ textarea { width: 100%; resize: vertical; }
 
 .cycle-form input,
 .cycle-form input[type="date"],
-.cycle-form input[type="number"],
-.add-event-bar input[type="date"],
-.add-event-bar input[type="time"],
-.bloom-modal-card input[type="date"],
-.bloom-modal-card input[type="time"] {
+.cycle-form input[type="number"] {
   width: 100%;
   max-width: 100%;
   min-width: 0;

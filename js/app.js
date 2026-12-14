@@ -402,10 +402,16 @@ if (quickEventForm) {
 }
 
 window.deleteLocalEvent = async function(event, id) {
-  if (event) event.stopPropagation();
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
   const target = localEvents.find(e => String(e.id) === String(id));
   localEvents = localEvents.filter(e => String(e.id) !== String(id));
 
+  if (typeof BloomDB !== 'undefined' && BloomDB.set) {
+    await BloomDB.set('bloom_events', localEvents);
+  }
   if (typeof renderCalendarSection === 'function') renderCalendarSection();
   if (typeof renderUpcomingEvents === 'function') renderUpcomingEvents();
   if (typeof saveCloudBackupToDrive === 'function') saveCloudBackupToDrive();
