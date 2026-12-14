@@ -58,6 +58,7 @@ window.applyCloudBackup = function(cloudData) {
 function toLocalIsoDate(dateObj) {
   return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
 }
+
 // ==========================================
 // 1. DATA ODIERNA, FLIP CLOCK & CALENDARIO EDITORIALE HERO
 // ==========================================
@@ -70,7 +71,7 @@ function setFlipDigit(elId, val, prevVal) {
   if (formatted !== prevVal) {
     el.textContent = formatted;
     el.classList.remove('flip-animate');
-    void el.offsetWidth; // riavvia animazione flip
+    void el.offsetWidth;
     el.classList.add('flip-animate');
   }
   return formatted;
@@ -166,7 +167,7 @@ navItems.forEach(item => {
 });
 
 // ==========================================
-// 3. GESTIONE TASK (IndexedDB + Google Tasks)
+// 3. GESTIONE TASK (Drive + Google Tasks)
 // ==========================================
 let tasks = [];
 
@@ -281,8 +282,8 @@ let localEvents = [];
 let googleEvents = [];
 let currentCalFilter = 'all';
 let currentCalView = 'week7';
-let weekOffset = 0;  // 0 = settimana corrente, -1 = scorsa, +1 = prossima
-let monthOffset = 0; // 0 = mese corrente
+let weekOffset = 0;
+let monthOffset = 0;
 
 function getAllCombinedEvents() {
   return [...localEvents, ...googleEvents];
@@ -290,7 +291,6 @@ function getAllCombinedEvents() {
 
 window.mergeGoogleEvents = async function(gEvents) {
   googleEvents = gEvents;
-  await BloomDB.set('bloom_google_events_cache', googleEvents);
   renderCalendarSection();
   renderUpcomingWidget(getAllCombinedEvents());
 };
@@ -337,7 +337,6 @@ addEventForm.addEventListener('submit', async (e) => {
   await addNewCalendarEvent(title, dateStr, timeStr, type);
 });
 
-// Frecce Precedente / Oggi / Successiva
 document.getElementById('cal-prev-btn').addEventListener('click', () => {
   if (currentCalView === 'month') monthOffset--;
   else weekOffset--;
@@ -356,7 +355,6 @@ document.getElementById('cal-today-btn').addEventListener('click', () => {
   renderCalendarSection();
 });
 
-// Click diretto sulla cella giorno/ora -> modal
 window.openQuickEventModal = function(dateStr, timeStr = '') {
   const modal = document.getElementById('quick-event-modal');
   if (!modal) return;
@@ -406,18 +404,22 @@ window.deleteLocalEvent = async function(event, id) {
     event.preventDefault();
     event.stopPropagation();
   }
-  const target = localEvents.find(e => String(e.id) === String(id));
-  localEvents = localEvents.filter(e => String(e.id) !== String(id));
+  const strId = String(id);
+  const targetGoogle = googleEvents.find(e => String(e.id) === strId);
+  const targetLocal = localEvents.find(e => String(e.id) === strId);
 
-  if (typeof BloomDB !== 'undefined' && BloomDB.set) {
-    await BloomDB.set('bloom_events', localEvents);
+  localEvents = localEvents.filter(e => String(e.id) !== strId);
+  googleEvents = googleEvents.filter(e => String(e.id) !== strId);
+
+  renderCalendarSection();
+  renderUpcomingWidget(getAllCombinedEvents());
+
+  if (targetLocal && typeof saveCloudBackupToDrive === 'function') {
+    await saveCloudBackupToDrive();
   }
-  if (typeof renderCalendarSection === 'function') renderCalendarSection();
-  if (typeof renderUpcomingEvents === 'function') renderUpcomingEvents();
-  if (typeof saveCloudBackupToDrive === 'function') saveCloudBackupToDrive();
 
-  if (target && target.isGoogle && typeof deleteGoogleCalendarEvent === 'function') {
-    await deleteGoogleCalendarEvent(target.id);
+  if (targetGoogle && typeof deleteGoogleCalendarEvent === 'function') {
+    await deleteGoogleCalendarEvent(targetGoogle.id);
   }
 };
 
@@ -567,7 +569,7 @@ function renderCalendarSection() {
 
       const holHtml = holiday ? `<div class="holiday-pill">★ ${holiday}</div>` : '';
       const evBadges = dayEvs.map(ev => {
-        const delBtn = ev.isLocal ? `<button class="delete-btn" onclick="deleteLocalEvent(event, '${ev.id}')">✕</button>` : '';
+        const delBtn = `<button class="delete-btn" onclick="deleteLocalEvent(event, '${ev.id}')">×</button>`;
         return `<div class="cal-event ${ev.type}" onclick="event.stopPropagation()" style="padding:2px 5px; font-size:0.7rem;"><span>${ev.title}</span>${delBtn}</div>`;
       }).join('');
 
@@ -594,7 +596,7 @@ function renderCalendarSection() {
     sorted.forEach(ev => {
       const d = new Date(ev.start);
       const dateLabel = d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
-      const delBtn = ev.isLocal ? `<button class="delete-btn" onclick="deleteLocalEvent(event, '${ev.id}')">✕</button>` : '';
+      const delBtn = `<button class="delete-btn" onclick="deleteLocalEvent(event, '${ev.id}')">×</button>`;
       html += `
         <li class="task-item">
           <div>
@@ -640,7 +642,9 @@ window.renderUpcomingWidget = function(events) {
   });
 };
 
-// 5. Filtro Energia ADHD & Panic Button
+// ==========================================
+// 5. FILTRO ENERGIA ADHD & PANIC BUTTON
+// ==========================================
 document.querySelectorAll('.energy-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.energy-btn').forEach(b => b.classList.remove('active'));
@@ -656,7 +660,7 @@ document.getElementById('panic-btn').addEventListener('click', () => {
 });
 
 // ==========================================
-// 6. BUDGET PLANNER COMPLETO (IndexedDB)
+// 6. BUDGET PLANNER COMPLETO
 // ==========================================
 let budgetLimit = 60;
 let transactions = [];
@@ -744,7 +748,6 @@ function renderBudget() {
   document.getElementById('home-budget-limit').textContent = `su € ${(budgetLimit + totalIncome).toFixed(2)}`;
   document.getElementById('home-budget-bar').style.width = `${percent}%`;
 }
-
 
 // ==========================================
 // 7. DIARIO CON QUADERNO A QUADRETTI, MOOD, CICLO & LUNA
@@ -1020,14 +1023,8 @@ function renderCycle() {
 }
 
 // ==========================================
-// 8. PWA & DISATTIVAZIONE REALE PROMEMORIA
+// 8. DISATTIVAZIONE REALE PROMEMORIA
 // ==========================================
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(err => console.error('SW error:', err));
-  });
-}
-
 let remindersEnabled = false;
 let reminderIntervalId = null;
 
@@ -1051,7 +1048,6 @@ window.requestNotificationPermission = async function() {
     return;
   }
 
-  // Se già attivi -> spegne subito tutto e chiude eventuali notifiche attive
   if (remindersEnabled) {
     remindersEnabled = false;
     await BloomDB.set('bloom_reminders_enabled', false);
@@ -1120,7 +1116,7 @@ function startReminderLoop() {
 }
 
 // ==========================================
-// 9. AVVIO E RIPRISTINO DA INDEXEDDB
+// 9. AVVIO PULITO
 // ==========================================
 function initBloomApp() {
   resetAppStateToEmpty();
