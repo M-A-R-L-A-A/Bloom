@@ -1,7 +1,8 @@
 {
   "name": "Bloom — Vintage Academic & Life Planner",
   "short_name": "Bloom",
-  "start_url": "/index.html",
+  "start_url": "/Bloom/index.html",
+  "scope": "/Bloom/",
   "display": "standalone",
   "background_color": "#161013",
   "theme_color": "#161013",
