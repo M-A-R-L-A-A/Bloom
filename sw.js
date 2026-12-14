@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bloom-planner-v9';
+const CACHE_NAME = 'bloom-planner-v10';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -19,7 +19,7 @@ self.addEventListener('notificationclick', (event) => {
       if (clientList.length > 0) {
         return clientList[0].focus();
       }
-      return clients.openWindow('/');
+      return clients.openWindow('/Bloom/');
     })
   );
 });
