@@ -12,35 +12,46 @@
 </head>
 <body>
 
-  <!-- Barra di navigazione -->
+  <!-- Barra di navigazione (Sidebar su PC / Topbar con Tendina su Telefono) -->
   <nav class="navbar">
-    <div class="brand-box">
-      <div class="brand">Bloom<span>.</span></div>
-      <p class="brand-sub">EST. 2026 • PERSONAL ARCHIVE</p>
+    <div class="nav-top-row">
+      <div class="brand-box">
+        <div class="brand">Bloom<span>.</span></div>
+        <p class="brand-sub">EST. 2026 • PERSONAL ARCHIVE</p>
+      </div>
+
+      <!-- Bottone Menu a Tendina visibile solo su Telefono -->
+      <button id="mobile-menu-toggle" class="mobile-dropdown-btn" type="button" aria-expanded="false">
+        <span id="mobile-current-tab">Oggi</span>
+        <span class="chevron">▾</span>
+      </button>
     </div>
 
-    <ul class="nav-links">
-      <li class="active" data-tab="home">
-        <img src="assets/img/oggi.jpg" alt="Oggi" class="nav-thumb" />
-        <span>Oggi</span>
-      </li>
-      <li data-tab="calendars">
-        <img src="assets/img/calendari.jpg" alt="Calendari" class="nav-thumb" />
-        <span>Calendari</span>
-      </li>
-      <li data-tab="budget">
-        <img src="assets/img/budget.jpg" alt="Budget" class="nav-thumb" />
-        <span>Budget</span>
-      </li>
-      <li data-tab="journal">
-        <img src="assets/img/diario.jpg" alt="Diario & Ciclo" class="nav-thumb" />
-        <span>Diario & Ciclo</span>
-      </li>
-    </ul>
+    <!-- Contenuto collassabile su Telefono / Fisso su PC -->
+    <div id="nav-collapsible" class="nav-collapsible">
+      <ul class="nav-links">
+        <li class="active" data-tab="home" data-label="Oggi">
+          <img src="assets/img/oggi.jpg" alt="Oggi" class="nav-thumb" />
+          <span>Oggi</span>
+        </li>
+        <li data-tab="calendars" data-label="Calendari">
+          <img src="assets/img/calendari.jpg" alt="Calendari" class="nav-thumb" />
+          <span>Calendari</span>
+        </li>
+        <li data-tab="budget" data-label="Budget">
+          <img src="assets/img/budget.jpg" alt="Budget" class="nav-thumb" />
+          <span>Budget</span>
+        </li>
+        <li data-tab="journal" data-label="Diario & Ciclo">
+          <img src="assets/img/diario.jpg" alt="Diario & Ciclo" class="nav-thumb" />
+          <span>Diario & Ciclo</span>
+        </li>
+      </ul>
 
-    <div style="display: flex; flex-direction: column; gap: 0.55rem; width: 100%;">
-      <button id="notify-btn" class="btn-soft" onclick="requestNotificationPermission()" style="width: 100%; text-align: center;">Attiva Promemoria</button>
-      <button id="google-sync-btn" class="btn-outline" onclick="handleGoogleAuth()">Collega Google</button>
+      <div class="nav-actions">
+        <button id="notify-btn" class="btn-soft" onclick="requestNotificationPermission()">Attiva Promemoria</button>
+        <button id="google-sync-btn" class="btn-outline" onclick="handleGoogleAuth()">Collega Google</button>
+      </div>
     </div>
   </nav>
 
@@ -124,16 +135,7 @@
                   <h3>In arrivo</h3>
                 </div>
               </div>
-              <ul class="mini-list" id="upcoming-list">
-                <li>
-                  <div><span class="dot verifica"></span> Verifica Sistemi e Reti</div>
-                  <span class="date-pill">Gio 17</span>
-                </li>
-                <li>
-                  <div><span class="dot scuola"></span> Consegna progetto GPOI</div>
-                  <span class="date-pill">Ven 18</span>
-                </li>
-              </ul>
+              <ul class="mini-list" id="upcoming-list"></ul>
             </div>
 
             <!-- Widget Budget Rapido -->
@@ -156,7 +158,7 @@
         </div>
       </section>
 
-      <!-- SCHEDA 2: CALENDARI -->
+      <!-- SCHEDA 2: CALENDARI POTENZIATI -->
       <section id="tab-calendars" class="tab-content">
         <div class="card">
           <div class="card-header wrap-header">
@@ -167,67 +169,40 @@
                 <h2>Weekly Planner & Verifiche</h2>
               </div>
             </div>
-            <div class="calendar-filters">
-              <button class="filter-chip active" data-cal="all">Tutti</button>
-              <button class="filter-chip" data-cal="scuola">Scuola</button>
-              <button class="filter-chip" data-cal="personale">Personale</button>
-              <button class="filter-chip" data-cal="verifiche">Compiti & Verifiche</button>
+
+            <!-- Filtri Calendario + Selettore Vista -->
+            <div class="cal-controls-group">
+              <div class="calendar-filters">
+                <button class="filter-chip active" data-cal="all">Tutti</button>
+                <button class="filter-chip" data-cal="scuola">Scuola</button>
+                <button class="filter-chip" data-cal="personale">Personale</button>
+                <button class="filter-chip" data-cal="verifica">Compiti & Verifiche</button>
+              </div>
+
+              <div class="view-switcher">
+                <button class="view-btn active" data-view="week7">7 Giorni</button>
+                <button class="view-btn" data-view="week5">5 Giorni</button>
+                <button class="view-btn" data-view="month">Mensile</button>
+                <button class="view-btn" data-view="exams">Lista Verifiche</button>
+              </div>
             </div>
           </div>
 
-          <div class="weekly-planner-layout">
-            <div class="days-grid">
-              <div class="day-box">
-                <div class="day-header">MONDAY</div>
-                <div class="day-content planner-grid-bg">
-                  <div class="cal-event scuola">08:00 - 13:00 Lezioni</div>
-                </div>
-              </div>
-              <div class="day-box">
-                <div class="day-header">TUESDAY</div>
-                <div class="day-content planner-grid-bg">
-                  <div class="cal-event personale">16:30 Palestra / Studio</div>
-                </div>
-              </div>
-              <div class="day-box">
-                <div class="day-header">WEDNESDAY</div>
-                <div class="day-content planner-grid-bg"></div>
-              </div>
-              <div class="day-box">
-                <div class="day-header">THURSDAY</div>
-                <div class="day-content planner-grid-bg">
-                  <div class="cal-event verifica">Verifica Sistemi e Reti</div>
-                </div>
-              </div>
-              <div class="day-box">
-                <div class="day-header">FRIDAY</div>
-                <div class="day-content planner-grid-bg">
-                  <div class="cal-event scuola">Consegna GPOI</div>
-                </div>
-              </div>
-              <div class="day-box">
-                <div class="day-header">SATURDAY</div>
-                <div class="day-content planner-grid-bg"></div>
-              </div>
-              <div class="day-box">
-                <div class="day-header">SUNDAY</div>
-                <div class="day-content planner-grid-bg"></div>
-              </div>
-            </div>
+          <!-- Form Aggiungi Evento direttamente nel Calendario -->
+          <form id="add-event-form" class="add-event-bar">
+            <input type="text" id="ev-title" placeholder="Nuovo evento, verifica o impegno..." required />
+            <input type="date" id="ev-date" required />
+            <input type="time" id="ev-time" />
+            <select id="ev-type">
+              <option value="scuola">Scuola</option>
+              <option value="personale">Personale</option>
+              <option value="verifica">Compiti & Verifiche</option>
+            </select>
+            <button type="submit" class="btn-primary">+ Evento</button>
+          </form>
 
-            <div class="planner-side-notes">
-              <div class="day-box">
-                <div class="day-header">WEEKLY GOALS</div>
-                <div class="day-content planner-grid-bg">
-                  <p class="muted-text" style="font-size: 0.85rem;">• Finire ripasso reti<br>• Non sforare budget</p>
-                </div>
-              </div>
-              <div class="day-box">
-                <div class="day-header">NOTES</div>
-                <textarea id="weekly-notes-area" class="notes-area planner-grid-bg" placeholder="Appunti veloci della settimana..."></textarea>
-              </div>
-            </div>
-          </div>
+          <!-- Contenitore Viste Dinamiche (Settimana 7g / 5g / Mensile / Lista Verifiche) -->
+          <div id="calendar-view-container"></div>
         </div>
       </section>
 
@@ -278,7 +253,7 @@
               <option value="Svago">Svago</option>
               <option value="Altro">Altro</option>
             </select>
-            <input type="number" id="tx-amount" step="0.01" min="0.1" placeholder="€ 0.00" style="max-width: 110px;" required />
+            <input type="number" id="tx-amount" step="0.01" min="0.1" placeholder="€ 0.00" style="max-width: 120px;" required />
             <button type="submit" class="btn-primary">Aggiungi</button>
           </form>
 

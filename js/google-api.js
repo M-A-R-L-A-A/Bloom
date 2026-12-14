@@ -174,3 +174,43 @@ function detectCategory(text) {
   if (lower.includes('studiare') || lower.includes('compiti') || lower.includes('scuola')) return 'scuola';
   return 'personale';
 }
+
+
+async function createGoogleCalendarEvent(title, dateStr, timeStr, type) {
+  if (!gapiInited || !gapi.client.getToken()) return;
+  try {
+    const calListRes = await gapi.client.calendar.calendarList.list();
+    const calendars = calListRes.result.items || [];
+
+    let targetCalId = 'primary';
+    for (const cal of calendars) {
+      const name = cal.summary.toLowerCase();
+      if (type === 'scuola' && name.includes('scuola')) {
+        targetCalId = cal.id;
+        break;
+      }
+      if (type === 'verifica' && (name.includes('verific') || name.includes('compit'))) {
+        targetCalId = cal.id;
+        break;
+      }
+    }
+
+    const resource = { summary: title };
+    if (timeStr) {
+      const startIso = `${dateStr}T${timeStr}:00`;
+      const endDate = new Date(new Date(startIso).getTime() + 60 * 60 * 1000);
+      resource.start = { dateTime: new Date(startIso).toISOString() };
+      resource.end = { dateTime: endDate.toISOString() };
+    } else {
+      resource.start = { date: dateStr };
+      resource.end = { date: dateStr };
+    }
+
+    await gapi.client.calendar.events.insert({
+      calendarId: targetCalId,
+      resource: resource
+    });
+  } catch (err) {
+    console.error('Errore salvataggio evento su Google:', err);
+  }
+}
