@@ -243,7 +243,7 @@ window.toggleTask = async function(id) {
 };
 
 // ==========================================
-// 4. FESTIVITÀ & CALENDARI
+// 4. FESTIVITÀ, CALENDARI & CALENDARIO CELTICO
 // ==========================================
 function getItalianHoliday(dateStr) {
   const parts = dateStr.split('-');
@@ -338,13 +338,13 @@ if (addEventForm) {
 }
 
 document.getElementById('cal-prev-btn')?.addEventListener('click', () => {
-  if (currentCalView === 'month') monthOffset--;
+  if (currentCalView === 'month' || currentCalFilter === 'celtico') monthOffset--;
   else weekOffset--;
   renderCalendarSection();
 });
 
 document.getElementById('cal-next-btn')?.addEventListener('click', () => {
-  if (currentCalView === 'month') monthOffset++;
+  if (currentCalView === 'month' || currentCalFilter === 'celtico') monthOffset++;
   else weekOffset++;
   renderCalendarSection();
 });
@@ -361,7 +361,7 @@ window.openQuickEventModal = function(dateStr, timeStr = '') {
   document.getElementById('q-ev-date').value = dateStr;
   document.getElementById('q-ev-time').value = timeStr;
   document.getElementById('q-ev-title').value = '';
-  document.getElementById('q-ev-type').value = currentCalFilter !== 'all' ? currentCalFilter : 'personale';
+  document.getElementById('q-ev-type').value = (currentCalFilter !== 'all' && currentCalFilter !== 'celtico') ? currentCalFilter : 'personale';
 
   const niceDate = new Date(dateStr + 'T00:00:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'short' });
   document.getElementById('modal-slot-label').textContent = timeStr ? `${niceDate} • ore ${timeStr}` : `${niceDate} (Tutto il giorno)`;
@@ -410,7 +410,12 @@ document.querySelectorAll('.filter-chip[data-cal]').forEach(chip => {
     document.querySelectorAll('.filter-chip[data-cal]').forEach(c => c.classList.remove('active'));
     chip.classList.add('active');
     currentCalFilter = chip.getAttribute('data-cal');
-    if (currentCalFilter === 'scuola') setCalendarView('week5');
+
+    const viewSwitcher = document.getElementById('standard-view-switcher');
+    if (viewSwitcher) viewSwitcher.style.display = currentCalFilter === 'celtico' ? 'none' : 'flex';
+
+    if (currentCalFilter === 'celtico') renderCalendarSection();
+    else if (currentCalFilter === 'scuola') setCalendarView('week5');
     else if (currentCalFilter === 'personale') setCalendarView('month');
     else if (currentCalFilter === 'verifica') setCalendarView('exams');
     else setCalendarView('week7');
@@ -440,6 +445,14 @@ function renderCalendarSection() {
   const container = document.getElementById('calendar-view-container');
   const periodLabel = document.getElementById('cal-period-label');
   if (!container) return;
+
+  // SE È ATTIVO IL CALENDARIO CELTICO (WHEEL OF THE YEAR + LUNE PIENE)
+  if (currentCalFilter === 'celtico') {
+    if (typeof renderCelticCalendar === 'function') {
+      renderCelticCalendar(container, periodLabel, monthOffset);
+    }
+    return;
+  }
 
   const filtered = getAllCombinedEvents().filter(ev => currentCalFilter === 'all' ? true : ev.type === currentCalFilter);
 

@@ -183,7 +183,7 @@
       </section>
 
       <!-- =====================================
-           SCHEDA 2: CALENDARI
+           SCHEDA 2: CALENDARI & CALENDARIO CELTICO
            ===================================== -->
       <section id="tab-calendari" class="tab-content">
         <div class="card">
@@ -191,8 +191,8 @@
             <div class="title-with-img">
               <img src="assets/img/calendari.jpg" alt="" class="section-thumb" />
               <div>
-                <span class="kicker">ACADEMIC &amp; PERSONAL</span>
-                <h2>Weekly Planner &amp; Verifiche</h2>
+                <span class="kicker">ACADEMIC, PERSONAL &amp; WHEEL OF THE YEAR</span>
+                <h2>Weekly Planner &amp; Calendario Celtico</h2>
               </div>
             </div>
 
@@ -202,8 +202,9 @@
                 <button class="filter-chip" data-cal="scuola">Scuola</button>
                 <button class="filter-chip" data-cal="personale">Personale</button>
                 <button class="filter-chip" data-cal="verifica">Compiti &amp; Verifiche</button>
+                <button class="filter-chip" data-cal="celtico">☽ Calendario Celtico</button>
               </div>
-              <div class="view-switcher">
+              <div class="view-switcher" id="standard-view-switcher">
                 <button class="view-btn active" data-view="week7">7 Giorni</button>
                 <button class="view-btn" data-view="week5">5 Giorni</button>
                 <button class="view-btn" data-view="month">Mensile</button>
@@ -344,6 +345,23 @@
 
             <ul id="ritual-list" class="task-list"></ul>
           </div>
+        </div>
+
+        <!-- CORRISPONDENZE MAGIA: CANDELE, INCENSI E ACQUE -->
+        <div class="card" style="margin-bottom:1.6rem;">
+          <div class="card-header wrap-header">
+            <div>
+              <span class="kicker">ERBARIO, ELEMENTI &amp; CORRISPONDENZE</span>
+              <h2>Candele, Incensi &amp; Acque Magiche</h2>
+            </div>
+            <div class="calendar-filters">
+              <button type="button" class="filter-chip active" data-corresp="candele" onclick="setCorrespTab(this, 'candele')">🕯️ Colori Candele</button>
+              <button type="button" class="filter-chip" data-corresp="incensi" onclick="setCorrespTab(this, 'incensi')">🌿 Tipi di Incenso</button>
+              <button type="button" class="filter-chip" data-corresp="acque" onclick="setCorrespTab(this, 'acque')">💧 Tipi d'Acqua</button>
+            </div>
+          </div>
+
+          <div id="corresp-cards-grid" class="tarot-grid"></div>
         </div>
 
         <!-- Stesure Consigliate con Diagrammi Visivi -->
@@ -583,6 +601,21 @@
         </select>
         <button type="submit" class="btn-primary" style="margin-top:0.3rem;">Salva nel Calendario</button>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL DETTAGLIO SABBAT / LUNA PIENA (CALENDARIO CELTICO) -->
+  <div id="celtic-detail-modal" class="bloom-modal" style="display:none;" onclick="closeCelticDetailModal()">
+    <div class="bloom-modal-card" style="max-width:640px;" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; border-bottom:1px dashed var(--border-soft); padding-bottom:0.75rem; margin-bottom:0.95rem;">
+        <div>
+          <span class="kicker" id="celtic-modal-kicker">SABBAT • WHEEL OF THE YEAR</span>
+          <h3 id="celtic-modal-title" style="margin:0; font-size:1.5rem; color:var(--rose-blush);">Titolo Festività</h3>
+        </div>
+        <button type="button" class="delete-btn" onclick="closeCelticDetailModal()">✕</button>
+      </div>
+
+      <div id="celtic-modal-body" style="display:flex; flex-direction:column; gap:0.9rem; max-height:72vh; overflow-y:auto; padding-right:4px;"></div>
     </div>
   </div>
 

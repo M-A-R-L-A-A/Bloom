@@ -1,4 +1,441 @@
 // ==========================================
+// 0. CALENDARIO CELTICO: WHEEL OF THE YEAR & LUNE PIENE
+// ==========================================
+const CELTIC_SABBATS = [
+  {
+    mmdd: '02-01',
+    altMmdd: '02-02',
+    name: 'Imbolc',
+    subtitle: 'Festa della Luce Crescente & Brigid',
+    meaning: 'Segna il risveglio silenzioso della terra sotto la neve. È il momento della purificazione, della scintilla creativa e del ritorno graduale della luce.',
+    todo: [
+      'Accendi una candela bianca o verde chiaro per benedire nuovi progetti',
+      'Fai pulizia energetica della stanza e della scrivania con incenso al rosmarino o salvia',
+      'Scrivi su un foglio i semi (obiettivi di studio o personali) che vuoi far germogliare in primavera'
+    ],
+    questions: [
+      'Quale idea o progetto sta chiedendo di nascere dentro di me adesso?',
+      'Di quale peso mentale ho bisogno di liberarmi per fare spazio al nuovo?',
+      'Cosa nutre davvero la mia creatività in questo periodo?'
+    ],
+    meditation: 'Visualizza una piccola fiamma dorata al centro del petto che ad ogni inspiro si espande, sciogliendo stanchezza e torpore invernale (8–10 minuti).',
+    spreadTitle: 'Stesura della Scintilla di Brigid (3 Carte)',
+    spreadDesc: '1. Cosa si sta risvegliando in me • 2. Cosa va purificato o lasciato andare • 3. Come nutrire il mio nuovo inizio.',
+    spreadCount: 3
+  },
+  {
+    mmdd: '03-20',
+    altMmdd: '03-21',
+    name: 'Ostara',
+    subtitle: 'Equinozio di Primavera',
+    meaning: 'Giorno e notte sono in perfetto equilibrio, ma da oggi la luce prevale sul buio. Simboleggia rinascita, fertilità delle idee, equilibrio e fioritura.',
+    todo: [
+      'Pianta un seme o prenditi cura di una pianta in camera',
+      'Porta fiori freschi o colori pastello/verdi sul tuo spazio di lavoro',
+      'Riorganizza il piano di studi primaverile con obiettivi realistici e bilanciati'
+    ],
+    questions: [
+      'Dove ho bisogno di portare più equilibrio tra dovere e riposo?',
+      'Quali abitudini stanno finalmente dando i primi germogli?',
+      'Cosa voglio far fiorire entro l’estate?'
+    ],
+    meditation: 'Meditazione dell’Equilibrio: respira contando 4 secondi in entrata e 4 in uscita, immaginando radici profonde nella terra e rami protesi verso il sole.',
+    spreadTitle: 'Stesura dell’Equilibrio di Ostara (3 Carte)',
+    spreadDesc: '1. La mia luce (punti di forza attuali) • 2. La mia ombra (ciò che va armonizzato) • 3. Il frutto che sta per sbocciare.',
+    spreadCount: 3
+  },
+  {
+    mmdd: '05-01',
+    altMmdd: '04-30',
+    name: 'Beltane',
+    subtitle: 'Festa del Fuoco, Passione & Vitalità',
+    meaning: 'Celebra il culmine della primavera, l’energia vitale al massimo, la gioia del corpo, la passione creativa e l’abbondanza.',
+    todo: [
+      'Intreccia nastri colorati (rosso, bianco, verde) o indossa un dettaglio che ti fa sentire sicura',
+      'Dedica tempo a un’attività creativa o artistica senza giudicarti',
+      'Prepara una tisana floreale (rosa, camomilla o ibisco)'
+    ],
+    questions: [
+      'Cosa accende il mio entusiasmo e mi fa sentire pienamente viva?',
+      'Dove sto trattenendo la mia energia per paura del giudizio?',
+      'Come posso celebrare il mio corpo e i miei traguardi oggi?'
+    ],
+    meditation: 'Meditazione del Fuoco Vitale: porta l’attenzione al plesso solare, respira profondamente e visualizza un calore rosso-dorato che scioglie ogni blocco.',
+    spreadTitle: 'Stesura della Fiamma di Beltane (5 Carte)',
+    spreadDesc: 'Usa lo schema a 5 carte: 1. Il tuo desiderio centrale • 2. Energia che ti sostiene • 3. Ostacolo da bruciare • 4. Azione coraggiosa • 5. Fioritura.',
+    spreadCount: 5
+  },
+  {
+    mmdd: '06-21',
+    altMmdd: '06-20',
+    name: 'Litha',
+    subtitle: 'Solstizio d’Estate',
+    meaning: 'Il giorno più lungo dell’anno: il Sole raggiunge la sua massima potenza. È il tempo del trionfo, della chiarezza totale e della gratitudine.',
+    todo: [
+      'Carica cristalli, tarocchi o Acqua di Sole alla luce diretta del mattino',
+      'Fai una lista di tutto ciò che hai conquistato negli ultimi sei mesi',
+      'Trascorri tempo all’aria aperta nella natura o al tramonto'
+    ],
+    questions: [
+      'Qual è la mia più grande conquista di quest’anno finora?',
+      'Su cosa voglio puntare tutta la mia luce e attenzione adesso?',
+      'Cosa sono pronta a celebrare senza sminuirmi?'
+    ],
+    meditation: 'Meditazione Solare: immagina di assorbire luce calda dalla sommità del capo fino ai piedi, illuminando ogni dubbio con chiarezza.',
+    spreadTitle: 'Stesura del Sole di Litha (3 Carte)',
+    spreadDesc: '1. Il mio punto di massima forza • 2. Ciò che il Sole illumina con chiarezza • 3. Come mantenere viva questa energia.',
+    spreadCount: 3
+  },
+  {
+    mmdd: '08-01',
+    altMmdd: '08-02',
+    name: 'Lughnasadh (Lammas)',
+    subtitle: 'Primo Raccolto & Gratitudine',
+    meaning: 'Inizia il primo raccolto: si raccolgono i frutti del lavoro svolto ma si riconosce che le giornate iniziano lentamente ad accorciarsi.',
+    todo: [
+      'Cucina qualcosa con cereali, avena, miele o frutta di stagione',
+      'Fai un bilancio concreto dei tuoi progetti e conserva ciò che funziona',
+      'Ringrazia chi ti ha aiutata o sostenuta nel tuo percorso'
+    ],
+    questions: [
+      'Quali frutti sto raccogliendo dagli sforzi degli ultimi mesi?',
+      'Quali abitudini hanno dato buon raccolto e quali invece erano sterili?',
+      'Per cosa provo profonda gratitudine oggi?'
+    ],
+    meditation: 'Meditazione dell’Abbondanza: porta le mani al cuore e ripercorri mentalmente 3 momenti in cui hai superato una difficoltà.',
+    spreadTitle: 'Stesura del Primo Raccolto (5 Carte)',
+    spreadDesc: '1. Il frutto maturato • 2. La lezione appresa • 3. Ciò che va potato • 4. Risorse su cui contare • 5. Prossimo passo.',
+    spreadCount: 5
+  },
+  {
+    mmdd: '09-22',
+    altMmdd: '09-23',
+    name: 'Mabon',
+    subtitle: 'Equinozio d’Autunno',
+    meaning: 'Secondo equilibrio dell’anno tra luce e ombra, prima dell’ingresso nella metà oscura. È il momento del bilancio, della calma e della preparazione interiore.',
+    todo: [
+      'Sistema la scrivania, gli appunti e l’archivio digitale per la nuova stagione',
+      'Accendi una candela arancione, marrone o oro con incenso alla cannella/sandalo',
+      'Scrivi una pagina di bilancio sul diario prima dell’autunno'
+    ],
+    questions: [
+      'Cosa nella mia vita è in equilibrio e cosa pende troppo da un lato?',
+      'Quali energie voglio conservare per l’inverno e quali lasciare andare?',
+      'Come posso rendere la mia routine più accogliente e sostenibile?'
+    ],
+    meditation: 'Meditazione delle Foglie che Cadono: ad ogni espiro visualizza una preoccupazione che si stacca come una foglia d’autunno.',
+    spreadTitle: 'Stesura della Bilancia di Mabon (3 Carte)',
+    spreadDesc: '1. Ciò che ho raccolto • 2. Ciò che devo lasciare andare • 3. Come preparare la mia energia per l’autunno.',
+    spreadCount: 3
+  },
+  {
+    mmdd: '10-31',
+    altMmdd: '11-01',
+    name: 'Samhain',
+    subtitle: 'Capodanno Celtico & Velo Sottile',
+    meaning: 'La notte in cui il velo tra i mondi è più sottile. Segna la fine dell’anno streghesco, il ricordo degli antenati, l’introspezione profonda e la divinazione.',
+    todo: [
+      'Fai una lettura dei tarocchi approfondita (Croce Celtica o Ferro di Cavallo)',
+      'Accendi una candela bianca o nera in onore dei tuoi antenati o di chi non c’è più',
+      'Scrivi su un foglio ciò che chiudi definitivamente con questo ciclo annuale'
+    ],
+    questions: [
+      'Quale versione di me stessa sto lasciando andare in questa notte?',
+      'Quale verità interiore ho evitato di guardare finora?',
+      'Quale saggezza del passato voglio portare nel mio nuovo anno?'
+    ],
+    meditation: 'Meditazione del Silenzio Notturno: al buio con una sola candela, osserva la fiamma per 5 minuti e ascolta l’intuito senza giudicare.',
+    spreadTitle: 'Stesura del Velo Sottile (7 Carte)',
+    spreadDesc: 'Usa il Ferro di Cavallo a 7 carte per esplorare messaggi nascosti, intuizioni profonde e la direzione del nuovo anno.',
+    spreadCount: 7
+  },
+  {
+    mmdd: '12-21',
+    altMmdd: '12-22',
+    name: 'Yule',
+    subtitle: 'Solstizio d’Inverno & Rinascita del Sole',
+    meaning: 'La notte più lunga dell’anno, dal cui buio più profondo rinasce la luce del Sole. È una festa di speranza silenziosa, calore domestico e rinascita.',
+    todo: [
+      'Accendi luci calde o candele rosse, oro e verdi per dare il benvenuto al ritorno della luce',
+      'Prepara una tisana speziata (cannella, arancia, chiodi di garofano)',
+      'Concediti riposo vero e sogna in grande per l’anno che sta per iniziare'
+    ],
+    questions: [
+      'Cosa ho imparato attraversando i momenti più bui o faticosi di quest’anno?',
+      'Quale nuova luce voglio accendere nella mia vita?',
+      'Di quale tipo di cura e dolcezza ho bisogno adesso?'
+    ],
+    meditation: 'Meditazione della Stella d’Inverno: immagina un cielo notturno limpidissimo e una stella brillante che guida i tuoi passi nei mesi futuri.',
+    spreadTitle: 'Stesura della Rinascita di Yule (3 Carte)',
+    spreadDesc: '1. Il dono dell’oscurità (cosa ho imparato) • 2. La luce che rinasce • 3. Il mio faro per il nuovo ciclo.',
+    spreadCount: 3
+  }
+];
+
+const FULL_MOON_NAMES_BY_MONTH = [
+  {
+    name: 'Luna del Lupo',
+    meaning: 'Luna di protezione, istinto, resilienza e ascolto della propria voce interiore nel cuore dell’inverno.',
+    todo: 'Rafforza i tuoi confini energetici, carica acqua di luna e dedica tempo all’introspezione.',
+    questions: 'Dove ho bisogno di proteggere di più le mie energie? Cosa mi dice il mio istinto?',
+    meditation: 'Meditazione del Branco Interiore: visualizza un cerchio di luce protettiva intorno a te.',
+    spreadDesc: '1. Il mio istinto • 2. Ciò da cui proteggermi • 3. La mia forza nascosta.'
+  },
+  {
+    name: 'Luna della Neve',
+    meaning: 'Luna di quiete, purificazione profonda e pazienza sotto la superficie.',
+    todo: 'Purifica la stanza con incenso bianco, riposa e lascia sedimentare i piani prima di agire.',
+    questions: 'Cosa sta maturando silenziosamente dentro di me anche se non lo vedo ancora?',
+    meditation: 'Respira immaginando fiocchi di neve luminosi che calmano i pensieri frenetici.',
+    spreadDesc: '1. Cosa si sta purificando • 2. Cosa richiede pazienza • 3. Chiara visione.'
+  },
+  {
+    name: 'Luna del Verme (del Risveglio)',
+    meaning: 'Segna il disgelo della terra e il ritorno del movimento, della fertilità creativa e della rinascita.',
+    todo: 'Metti per iscritto i nuovi obiettivi primaverili e riattiva il corpo con una camminata.',
+    questions: 'Quali vecchie abitudini si stanno sciogliendo per lasciare spazio al nuovo?',
+    meditation: 'Visualizza la terra che si risveglia sotto i tuoi piedi e ti trasmette energia fresca.',
+    spreadDesc: '1. Il risveglio • 2. Il primo passo pratico • 3. L’energia che mi sostiene.'
+  },
+  {
+    name: 'Luna Rosa',
+    meaning: 'Prende il nome dai primi fiori primaverili: parla di fioritura, apertura del cuore e rinnovamento.',
+    todo: 'Usa acqua di rose, dedica cura a te stessa e celebra ciò che sta sbocciando.',
+    questions: 'In quale ambito della mia vita sto finalmente fiorendo?',
+    meditation: 'Meditazione sul chakra del cuore: espandi una luce rosa morbida ad ogni respiro.',
+    spreadDesc: '1. Ciò che sboccia • 2. Come prendermene cura • 3. Armonia emotiva.'
+  },
+  {
+    name: 'Luna dei Fiori',
+    meaning: 'Abbondanza, creatività esplosiva, bellezza e manifestazione concreta delle idee.',
+    todo: 'Crea qualcosa di artistico, indossa colori vivaci e ringrazia per l’abbondanza presente.',
+    questions: 'Come posso esprimere al meglio i miei talenti senza trattenermi?',
+    meditation: 'Visualizza un giardino in piena fioritura che rappresenta le tue potenzialità.',
+    spreadDesc: '1. Il mio talento in fiore • 2. Opportunità in arrivo • 3. Come manifestarla.'
+  },
+  {
+    name: 'Luna della Fragola',
+    meaning: 'Dolcezza, pienezza emotiva, legami sinceri e gioia di raccogliere i primi frutti estivi.',
+    todo: 'Condividi un momento speciale con chi ami e prepara un infuso ai frutti o fiori.',
+    questions: 'Cosa porta dolcezza autentica nelle mie giornate?',
+    meditation: 'Meditazione della Gratitudine: sorridi interiormente pensando a 3 persone o momenti felici.',
+    spreadDesc: '1. Gioia presente • 2. Legami e cuore • 3. Consiglio per l’estate.'
+  },
+  {
+    name: 'Luna del Cervo',
+    meaning: 'Crescita, coraggio, determinazione e fierezza nel perseguire i propri traguardi.',
+    todo: 'Definisci un obiettivo ambizioso e carica i tuoi strumenti divinatori alla luce lunare.',
+    questions: 'Dove sono chiamata a mostrare più coraggio e sicurezza in me stessa?',
+    meditation: 'Visualizzati ferma e maestosa in una radura illuminata dalla Luna Piena.',
+    spreadDesc: '1. La mia forza • 2. La sfida da affrontare • 3. Il traguardo.'
+  },
+  {
+    name: 'Luna dello Storione',
+    meaning: 'Abbondanza, profondità, saggezza pratica e capacità di nuotare anche nelle acque più intense.',
+    todo: 'Fai chiarezza sulle tue risorse (tempo, energie, budget) e lascia andare gli sprechi.',
+    questions: 'Dove sto disperdendo energie preziose senza ricevere nulla in cambio?',
+    meditation: 'Immagina di immergerti in un lago notturno calmo e trasparente.',
+    spreadDesc: '1. Risorse da valorizzare • 2. Dispersioni da chiudere • 3. Abbondanza.'
+  },
+  {
+    name: 'Luna del Raccolto',
+    meaning: 'La Luna Piena più vicina all’Equinozio d’Autunno: illumina il raccolto dell’anno e porta chiarezza.',
+    todo: 'Raccogli i risultati del tuo lavoro, ringrazia e organizza i prossimi mesi.',
+    questions: 'Di quali risultati sono davvero fiera in questo momento?',
+    meditation: 'Meditazione di ringraziamento sotto la luce argentata della Luna.',
+    spreadDesc: '1. Il raccolto principale • 2. Ciò che va completato • 3. Prossimo ciclo.'
+  },
+  {
+    name: 'Luna del Cacciatore',
+    meaning: 'Focus affilato, preparazione, verità senza filtri e capacità di puntare dritto all’essenziale.',
+    todo: 'Taglia le distrazioni, fai ordine nelle priorità e preparati alla stagione oscura.',
+    questions: 'Qual è l’unico bersaglio su cui vale davvero la pena concentrarmi adesso?',
+    meditation: 'Concentra lo sguardo su un punto fisso o sulla fiamma di una candela per 5 minuti.',
+    spreadDesc: '1. Obiettivo essenziale • 2. Distrazione da eliminare • 3. Strategia.'
+  },
+  {
+    name: 'Luna del Castoro',
+    meaning: 'Protezione del nido, cura della casa, preparazione e solidità interiore prima dell’inverno.',
+    todo: 'Rendi accogliente la tua camera, prepara tisane calde e consolida le tue abitudini.',
+    questions: 'Di cosa ho bisogno per sentirmi al sicuro, protetta e centrata?',
+    meditation: 'Visualizza una luce calda che avvolge la tua stanza come un rifugio sicuro.',
+    spreadDesc: '1. Il mio rifugio • 2. Cosa consolidare • 3. Cura di sé.'
+  },
+  {
+    name: 'Luna Fredda',
+    meaning: 'L’ultima Luna Piena dell’anno: chiusura, saggezza silenziosa, perdono e rinascita interiore.',
+    todo: 'Scrivi una lettera di chiusura dell’anno, purifica l’ambiente e prepara Acqua di Luna invernale.',
+    questions: 'Cosa lascio definitivamente in questo anno prima che inizi il prossimo?',
+    meditation: 'Meditazione del Rilascio: lascia andare ogni peso dell’anno trascorso.',
+    spreadDesc: '1. Ciò che si chiude • 2. L’insegnamento dell’anno • 3. Il seme per il futuro.'
+  }
+];
+
+function getFullMoonDaysInMonth(year, month) {
+  const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+  const synodicMonth = 29.53058867 * 24 * 60 * 60 * 1000;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const fullMoonDays = [];
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const t = Date.UTC(year, month, d, 12, 0, 0);
+    const ratio = (((t - knownNewMoon) % synodicMonth) + synodicMonth) % synodicMonth / synodicMonth;
+    const distFromFull = Math.abs(ratio - 0.5);
+    if (distFromFull < 0.017) {
+      fullMoonDays.push(d);
+    }
+  }
+  return fullMoonDays;
+}
+
+let activeCelticItemsCache = {};
+
+window.renderCelticCalendar = function(container, periodLabel, offsetMonths) {
+  const now = new Date();
+  const targetDate = new Date(now.getFullYear(), now.getMonth() + offsetMonths, 1);
+  const year = targetDate.getFullYear();
+  const month = targetDate.getMonth();
+
+  if (periodLabel) {
+    periodLabel.textContent = `Calendario Celtico • ${targetDate.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' })}`;
+  }
+
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const firstDay = new Date(year, month, 1).getDay();
+  const startOffset = firstDay === 0 ? 6 : firstDay - 1;
+  const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const fullMoonDays = getFullMoonDaysInMonth(year, month);
+
+  activeCelticItemsCache = {};
+
+  const weekLabels = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+  let html = `
+    <p class="muted-text" style="margin-bottom:0.85rem;">Clicca su un <strong>Sabbat (Wheel of the Year)</strong> o su una <strong>Luna Piena</strong> per aprire rituali, domande di journaling, meditazione e stesura consigliata.</p>
+    <div class="month-grid">
+  `;
+  weekLabels.forEach(w => { html += `<div class="month-weekday">${w}</div>`; });
+  for (let i = 0; i < startOffset; i++) html += `<div class="month-cell" style="opacity:0.35; cursor:default;"></div>`;
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const mmdd = `${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const dateStr = `${year}-${mmdd}`;
+    const isToday = dateStr === todayIso;
+
+    const sabbat = CELTIC_SABBATS.find(s => s.mmdd === mmdd);
+    const isFullMoon = fullMoonDays.includes(day);
+    const moonInfo = FULL_MOON_NAMES_BY_MONTH[month];
+
+    let badgesHtml = '';
+    if (sabbat) {
+      const key = `sabbat_${dateStr}`;
+      activeCelticItemsCache[key] = { kind: 'sabbat', dateStr, data: sabbat };
+      badgesHtml += `<div class="holiday-pill" style="cursor:pointer; font-weight:600;" onclick="event.stopPropagation(); openCelticDetailModal('${key}')">🔥 ${sabbat.name}</div>`;
+    }
+    if (isFullMoon) {
+      const key = `moon_${dateStr}`;
+      activeCelticItemsCache[key] = { kind: 'moon', dateStr, data: moonInfo };
+      badgesHtml += `<div class="cal-event personale" style="cursor:pointer; border-left-color:var(--gold-soft);" onclick="event.stopPropagation(); openCelticDetailModal('${key}')">🌕 ${moonInfo.name}</div>`;
+    }
+
+    const clickAttr = sabbat
+      ? `onclick="openCelticDetailModal('sabbat_${dateStr}')"`
+      : isFullMoon
+        ? `onclick="openCelticDetailModal('moon_${dateStr}')"`
+        : `onclick="openQuickEventModal('${dateStr}', '20:00')"`;
+
+    html += `
+      <div class="month-cell ${isToday ? 'today' : ''}" ${clickAttr}>
+        <span class="month-day-num">${day}</span>
+        ${badgesHtml}
+      </div>
+    `;
+  }
+  html += `</div>`;
+  container.innerHTML = html;
+};
+
+window.openCelticDetailModal = function(key) {
+  const item = activeCelticItemsCache[key];
+  const modal = document.getElementById('celtic-detail-modal');
+  if (!item || !modal) return;
+
+  const kickerEl = document.getElementById('celtic-modal-kicker');
+  const titleEl = document.getElementById('celtic-modal-title');
+  const bodyEl = document.getElementById('celtic-modal-body');
+
+  if (item.kind === 'sabbat') {
+    const s = item.data;
+    kickerEl.textContent = `WHEEL OF THE YEAR • ${item.dateStr}`;
+    titleEl.textContent = `🔥 ${s.name} — ${s.subtitle}`;
+    bodyEl.innerHTML = `
+      <div class="cycle-result-box">
+        <strong style="color:var(--rose-blush);">Significato del Sabbat</strong>
+        <p class="muted-text" style="margin-top:0.35rem; line-height:1.55;">${s.meaning}</p>
+      </div>
+      <div>
+        <strong style="color:var(--gold-soft); display:block; margin-bottom:0.4rem;">🕯️ Cosa fare in questa giornata</strong>
+        <ul class="mini-list">${s.todo.map(t => `<li><div><span class="dot personale"></span>${t}</div></li>`).join('')}</ul>
+      </div>
+      <div>
+        <strong style="color:var(--rose-blush); display:block; margin-bottom:0.4rem;">✒️ Domande da farsi (Journaling)</strong>
+        <ul class="mini-list">${s.questions.map(q => `<li><div>• ${q}</div></li>`).join('')}</ul>
+      </div>
+      <div class="cycle-result-box">
+        <strong style="color:var(--sage-muted);">🧘 Meditazione consigliata</strong>
+        <p class="muted-text" style="margin-top:0.35rem; line-height:1.55;">${s.meditation}</p>
+      </div>
+      <div class="cycle-result-box">
+        <strong style="color:var(--rose-blush);">🔮 ${s.spreadTitle}</strong>
+        <p class="muted-text" style="margin-top:0.35rem; margin-bottom:0.75rem; line-height:1.5;">${s.spreadDesc}</p>
+        <button type="button" class="btn-primary" onclick="closeCelticDetailModal(); jumpToTarotDraw(${s.spreadCount})">Fai questa stesura nel Grimorio</button>
+      </div>
+    `;
+  } else {
+    const m = item.data;
+    kickerEl.textContent = `PLENILUNIO • ${item.dateStr}`;
+    titleEl.textContent = `🌕 ${m.name}`;
+    bodyEl.innerHTML = `
+      <div class="cycle-result-box">
+        <strong style="color:var(--rose-blush);">Energia di questa Luna Piena</strong>
+        <p class="muted-text" style="margin-top:0.35rem; line-height:1.55;">${m.meaning}</p>
+      </div>
+      <div class="cycle-result-box">
+        <strong style="color:var(--gold-soft);">🕯️ Cosa fare</strong>
+        <p class="muted-text" style="margin-top:0.35rem; line-height:1.55;">${m.todo}</p>
+      </div>
+      <div class="cycle-result-box">
+        <strong style="color:var(--rose-blush);">✒️ Domande da farsi</strong>
+        <p class="muted-text" style="margin-top:0.35rem; line-height:1.55;">${m.questions}</p>
+      </div>
+      <div class="cycle-result-box">
+        <strong style="color:var(--sage-muted);">🧘 Meditazione Lunare</strong>
+        <p class="muted-text" style="margin-top:0.35rem; line-height:1.55;">${m.meditation}</p>
+      </div>
+      <div class="cycle-result-box">
+        <strong style="color:var(--rose-blush);">🔮 Stesura Plenilunio (3 Carte)</strong>
+        <p class="muted-text" style="margin-top:0.35rem; margin-bottom:0.75rem; line-height:1.5;">${m.spreadDesc}</p>
+        <button type="button" class="btn-primary" onclick="closeCelticDetailModal(); jumpToTarotDraw(3)">Estrai 3 Carte nel Grimorio</button>
+      </div>
+    `;
+  }
+
+  modal.style.display = 'flex';
+};
+
+window.closeCelticDetailModal = function() {
+  const modal = document.getElementById('celtic-detail-modal');
+  if (modal) modal.style.display = 'none';
+};
+
+window.jumpToTarotDraw = function(count) {
+  const grimorioTabBtn = document.querySelector('.nav-links li[data-tab="grimorio"]');
+  if (grimorioTabBtn) grimorioTabBtn.click();
+  if (typeof drawTarotCards === 'function') {
+    drawTarotCards(count, count === 3 ? 'ppf' : null);
+  }
+};
+
+// ==========================================
 // 1. LUNA DI OGGI: FASE LUNARE + SEGNO ZODIACALE + RITUALI
 // ==========================================
 const LUNAR_PHASES_GUIDE = [
@@ -115,7 +552,6 @@ function getDailyLunarDetails(dateObj = new Date()) {
   else if (phaseRatio < 0.8125) phaseIdx = 6;
   else phaseIdx = 7;
 
-  // Calcolo longitudine eclittica lunare approssimata (precisione entro ~1-2°)
   const daysSinceJ2000 = (dateObj.getTime() - Date.UTC(2000, 0, 1, 12, 0, 0)) / 86400000;
   const L = (218.316 + 13.176396 * daysSinceJ2000) % 360;
   const M = (134.963 + 13.064993 * daysSinceJ2000) % 360;
@@ -150,6 +586,75 @@ function renderLunarSection() {
   if (actionsEl) {
     actionsEl.innerHTML = info.phase.actions.map(act => `<li><div><span class="dot personale"></span>${act}</div></li>`).join('');
   }
+}
+
+// ==========================================
+// 1B. CORRISPONDENZE: CANDELE, INCENSI E ACQUE MAGICHE
+// ==========================================
+const CORRESPONDENCES_DATA = {
+  candele: [
+    { name: 'Candela Bianca', tag: 'Purezza • Luna', meaning: 'Protezione universale, pace mentale, purificazione e verità. Può sostituire qualsiasi altro colore in caso di necessità.', when: 'In Luna Nuova, all’inizio della settimana, durante la meditazione o per pulire l’energia della stanza.' },
+    { name: 'Candela Nera', tag: 'Protezione • Saturno', meaning: 'Assorbe e dissolve negatività, ansia, pensieri ossessivi e legami tossici. Crea uno scudo energetico saldo.', when: 'In Luna Calante, a Samhain, o quando ti senti scarica e vuoi tagliare ciò che ti appesantisce.' },
+    { name: 'Candela Rosa', tag: 'Amore di Sé • Venere', meaning: 'Dolcezza, guarigione emotiva, armonia nei rapporti, empatia e cura gentile verso se stessi.', when: 'Il venerdì, con la Luna Piena, o nei giorni in cui hai bisogno di calma e autocompassione.' },
+    { name: 'Candela Rossa', tag: 'Coraggio • Marte', meaning: 'Forza vitale, passione, determinazione, grinta e superamento della pigrizia o della paura.', when: 'Il martedì, a Beltane, o prima di affrontare una sfida impegnativa che richiede coraggio.' },
+    { name: 'Candela Verde', tag: 'Abbondanza • Terra', meaning: 'Prosperità materiale, crescita, fortuna nei progetti, equilibrio fisico e radicamento.', when: 'In Luna Crescente, per intenzioni legate a studio, lavoro, budget o nuovi progetti.' },
+    { name: 'Candela Gialla / Oro', tag: 'Mente & Successo • Sole', meaning: 'Chiarezza mentale, memoria, concentrazione nello studio, creatività, fiducia e gioia solare.', when: 'La domenica o il mercoledì, prima di studiare o sostenere un’interrogazione/esame.' },
+    { name: 'Candela Viola', tag: 'Intuito & Spirito • Giove', meaning: 'Connessione spirituale, sogni lucidi, saggezza superiore, divinazione e trasformazione interiore.', when: 'Prima di leggere i tarocchi, durante la meditazione o nelle notti di Luna Piena.' },
+    { name: 'Candela Azzurra / Blu', tag: 'Calma & Comunicazione', meaning: 'Serenità profonda, sonno ristoratore, comunicazione sincera e pacificazione dei conflitti.', when: 'La sera prima di dormire, o quando devi esprimere con chiarezza ciò che provi.' },
+    { name: 'Candela Arancione', tag: 'Creatività & Slancio', meaning: 'Entusiasmo, sblocco creativo, magnetismo personale, adattabilità e nuove opportunità.', when: 'Quando ti senti bloccata su un progetto creativo o vuoi attirare novità positive.' },
+    { name: 'Candela Marrone', tag: 'Radicamento & Casa', meaning: 'Stabilità concreta, protezione degli spazi domestici, concentrazione pratica e ordine.', when: 'A Mabon, o quando hai la testa tra le nuvole e vuoi tornare con i piedi per terra.' }
+  ],
+  incensi: [
+    { name: 'Salvia Bianca / Rosmarino', tag: 'Purificazione & Focus', meaning: 'Elimina le energie stagnanti, rinfresca l’aria e stimola la memoria e la lucidità mentale.', when: 'Prima di iniziare a studiare, dopo una giornata pesante o prima di una stesura di tarocchi.' },
+    { name: 'Lavanda', tag: 'Calma & Sonno', meaning: 'Rilassa il sistema nervoso, scioglie l’ansia, favorisce la pace interiore e sogni sereni.', when: 'La sera, durante la meditazione o nei momenti di sovraccarico mentale.' },
+    { name: 'Olibano (Incenso Puro)', tag: 'Elevazione & Protezione', meaning: 'Resina sacra che eleva le vibrazioni, purifica in profondità e favorisce la meditazione.', when: 'Durante rituali importanti, Sabbat, Luna Nuova o sessioni meditative profonde.' },
+    { name: 'Sandalo', tag: 'Intuito & Radicamento', meaning: 'Unisce calma terrestre e apertura spirituale; aiuta a silenziare il rumore mentale.', when: 'Prima di consultare i tarocchi, durante il journaling serale o lo yoga.' },
+    { name: 'Cannella', tag: 'Energia & Abbondanza', meaning: 'Accelera i risultati, porta calore, vitalità, protezione attiva e magnetismo.', when: 'In Luna Crescente, a Yule/Mabon o quando hai bisogno di una spinta di energia.' },
+    { name: 'Palo Santo', tag: 'Armonia & Luce', meaning: 'Purifica con dolcezza senza svuotare l’ambiente, attirando serenità e ispirazione.', when: 'Al mattino per iniziare la giornata con buonumore o dopo aver riordinato la camera.' },
+    { name: 'Mirra', tag: 'Guarigione & Ombra', meaning: 'Resina profonda che accompagna il lavoro interiore, il rilascio e la trasformazione emotiva.', when: 'In Luna Calante, a Samhain, o durante sessioni profonde di shadow work.' },
+    { name: 'Rosa / Gelsomino', tag: 'Cuore & Dolcezza', meaning: 'Apre il cuore, favorisce l’amore per se stessi, la sensibilità artistica e l’armonia.', when: 'Il venerdì, con Luna Rosa o quando vuoi creare un’atmosfera romantica e accogliente.' },
+    { name: 'Sangue di Drago', tag: 'Potenziamento & Scudo', meaning: 'Resina potentissima che amplifica l’intenzione di qualsiasi rituale e crea protezione forte.', when: 'Quando hai bisogno di protezione extra o vuoi dare forza a un’intenzione chiara.' },
+    { name: 'Menta / Eucalipto', tag: 'Chiarezza & Respiro', meaning: 'Libera la mente dalla nebbia, risveglia l’attenzione e porta freschezza immediata.', when: 'Durante le sessioni di studio pomeridiane o quando ti senti “fusa”.' }
+  ],
+  acque: [
+    { name: 'Acqua di Luna (Moon Water)', tag: 'Intuito • Notte', meaning: 'Acqua caricata dalla luce lunare: assorbe le qualità del segno zodiacale e della fase della Luna in cui viene preparata.', when: 'Lascia una bottiglia di vetro sul davanzale nella notte di Luna Piena (per potenziare) o Luna Nuova (per nuovi inizi). Usala per bagnare le piante, sulla fronte o nell’acqua del bagno.' },
+    { name: 'Acqua di Sole (Sun Water)', tag: 'Vitalità • Giorno', meaning: 'Acqua caricata dai raggi solari: porta energia attiva, gioia, chiarezza, forza e ottimismo.', when: 'Esponi una caraffa di vetro al sole del mattino per 3–4 ore (soprattutto a Litha o di domenica). Ottima per risvegliare l’energia.' },
+    { name: 'Acqua di Pioggia', tag: 'Rinascita & Pulizia', meaning: 'Acqua caduta direttamente dal cielo: porta rinnovamento, lavaggio energetico e trasformazione naturale.', when: 'Raccoglila durante un temporale estivo (per forza) o una pioggia leggera (per dolcezza) e usala per purificare oggetti o spazi.' },
+    { name: 'Acqua di Mare', tag: 'Purificazione Totale', meaning: 'Unisce acqua e sale naturale: scioglie blocchi profondi, protegge e riequilibra all’istante.', when: 'Per purificare cristalli resistenti (mai seleniti o malachite!), spruzzare negli angoli della stanza o scaricare tensioni.' },
+    { name: 'Acqua di Sorgente / Fiume', tag: 'Flusso & Movimento', meaning: 'Acqua viva in movimento continuo: aiuta a sbloccare situazioni stagnanti e portare avanti i progetti.', when: 'Quando ti senti ferma o bloccata nello studio o in una decisione.' },
+    { name: 'Acqua di Neve', tag: 'Quiete & Purezza', meaning: 'Acqua cristallizzata dal freddo invernale: porta silenzio mentale, purezza e protezione.', when: 'Raccolta in inverno o a Imbolc/Yule, lasciata sciogliere lentamente per benedire nuovi inizi.' },
+    { name: 'Acqua di Rose', tag: 'Amore & Armonia', meaning: 'Infusione o distillato di petali di rosa: addolcisce l’aura, calma l’emotività e favorisce la cura di sé.', when: 'Sul viso al mattino, prima di scrivere sul diario o nei momenti in cui hai bisogno di gentilezza.' },
+    { name: 'Acqua Florida (Colonia Ritualistica)', tag: 'Rinfresco & Protezione', meaning: 'Preparazione tradizionale a base di agrumi, lavanda e spezie usata per rinfrescare e pulire l’aura.', when: 'Sulle mani prima e dopo aver letto i tarocchi per azzerare le energie delle carte.' }
+  ]
+};
+
+let activeCorrespTab = 'candele';
+
+window.setCorrespTab = function(btn, tabKey) {
+  activeCorrespTab = tabKey;
+  document.querySelectorAll('.filter-chip[data-corresp]').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderCorrespondences();
+};
+
+function renderCorrespondences() {
+  const grid = document.getElementById('corresp-cards-grid');
+  if (!grid) return;
+  const items = CORRESPONDENCES_DATA[activeCorrespTab] || [];
+  grid.innerHTML = items.map(item => `
+    <div class="tarot-item-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+        <strong style="font-family:'Playfair Display', serif; font-size:1.05rem; color:var(--rose-blush);">${item.name}</strong>
+        <span class="tag">${item.tag}</span>
+      </div>
+      <div class="tarot-meaning-block">
+        <strong style="color:var(--gold-soft);">Significato:</strong> ${item.meaning}
+      </div>
+      <div class="tarot-meaning-block">
+        <strong style="color:var(--sage-muted);">Quando usarla:</strong> ${item.when}
+      </div>
+    </div>
+  `).join('');
 }
 
 // ==========================================
@@ -625,12 +1130,12 @@ window.resetFocusTimer = function() {
 };
 
 const RADIO_STATIONS = [
-  { name: '1. Lofi Girl • Beats to Study', sub: 'Live 24/7 Studio', embed: '[https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=1&rel=0](https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=1&rel=0)' },
-  { name: '2. Dark Academia Classical', sub: 'Pianoforte & Archi Notturni', embed: '[https://www.youtube.com/embed/4Tr0otuiQuU?autoplay=1&rel=0](https://www.youtube.com/embed/4Tr0otuiQuU?autoplay=1&rel=0)' },
-  { name: '3. Pioggia & Camino Scoppiettante', sub: 'Suoni Ambient Rilassanti', embed: '[https://www.youtube.com/embed/mPZkdNFkNps?autoplay=1&rel=0](https://www.youtube.com/embed/mPZkdNFkNps?autoplay=1&rel=0)' },
-  { name: '4. Synthwave & Chill Beats', sub: 'Focus Serale & Coding', embed: '[https://www.youtube.com/embed/4xDzrJKXOOY?autoplay=1&rel=0](https://www.youtube.com/embed/4xDzrJKXOOY?autoplay=1&rel=0)' },
-  { name: '5. Meditazione 432Hz • Campane', sub: 'Rilassamento & Respiro', embed: '[https://www.youtube.com/embed/1ZYbU82GVz4?autoplay=1&rel=0](https://www.youtube.com/embed/1ZYbU82GVz4?autoplay=1&rel=0)' },
-  { name: '6. Vintage Rainy Jazz Café', sub: 'Atmosfera Caffetteria', embed: '[https://www.youtube.com/embed/DSGyEsJ17cI?autoplay=1&rel=0](https://www.youtube.com/embed/DSGyEsJ17cI?autoplay=1&rel=0)' }
+  { name: '1. Lofi Girl • Beats to Study', sub: 'Live 24/7 Studio', embed: 'https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=1&rel=0' },
+  { name: '2. Dark Academia Classical', sub: 'Pianoforte & Archi Notturni', embed: 'https://www.youtube.com/embed/4Tr0otuiQuU?autoplay=1&rel=0' },
+  { name: '3. Pioggia & Camino Scoppiettante', sub: 'Suoni Ambient Rilassanti', embed: 'https://www.youtube.com/embed/mPZkdNFkNps?autoplay=1&rel=0' },
+  { name: '4. Synthwave & Chill Beats', sub: 'Focus Serale & Coding', embed: 'https://www.youtube.com/embed/4xDzrJKXOOY?autoplay=1&rel=0' },
+  { name: '5. Meditazione 432Hz • Campane', sub: 'Rilassamento & Respiro', embed: 'https://www.youtube.com/embed/1ZYbU82GVz4?autoplay=1&rel=0' },
+  { name: '6. Vintage Rainy Jazz Café', sub: 'Atmosfera Caffetteria', embed: 'https://www.youtube.com/embed/DSGyEsJ17cI?autoplay=1&rel=0' }
 ];
 
 function renderRadioStations() {
@@ -655,7 +1160,7 @@ function parseYouTubeEmbedUrl(rawUrl) {
   try {
     const url = new URL(rawUrl.trim());
     const listId = url.searchParams.get('list');
-    if (listId) return `[https://www.youtube.com/embed/videoseries?list=$](https://www.youtube.com/embed/videoseries?list=$){encodeURIComponent(listId)}&autoplay=1`;
+    if (listId) return `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(listId)}&autoplay=1`;
 
     let videoId = url.searchParams.get('v');
     if (!videoId && url.hostname.includes('youtu.be')) {
@@ -664,7 +1169,7 @@ function parseYouTubeEmbedUrl(rawUrl) {
     if (!videoId && url.pathname.includes('/live/')) {
       videoId = url.pathname.split('/live/')[1]?.split('/')[0];
     }
-    if (videoId) return `[https://www.youtube.com/embed/$](https://www.youtube.com/embed/$){encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+    if (videoId) return `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
   } catch (e) {}
   return null;
 }
@@ -674,7 +1179,7 @@ document.getElementById('custom-yt-form')?.addEventListener('submit', (e) => {
   const input = document.getElementById('custom-yt-url');
   const embed = parseYouTubeEmbedUrl(input.value);
   if (!embed) {
-    alert('Incolla un link YouTube valido (es. [https://www.youtube.com/watch?v=](https://www.youtube.com/watch?v=)... oppure .../playlist?list=...)');
+    alert('Incolla un link YouTube valido (es. https://www.youtube.com/watch?v=... oppure .../playlist?list=...)');
     return;
   }
   document.querySelectorAll('.radio-station-btn').forEach(b => b.classList.remove('active'));
@@ -746,6 +1251,7 @@ function renderMediaList() {
 // INIZIALIZZAZIONE MODULI GRIMORIO & FOCUS
 // ==========================================
 renderLunarSection();
+renderCorrespondences();
 renderRituals();
 renderTarotSpreads();
 renderTarotDeck();
