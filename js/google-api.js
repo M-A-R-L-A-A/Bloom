@@ -375,16 +375,20 @@ async function deleteGoogleCalendarEvent(eventId) {
   try {
     const calListRes = await gapi.client.calendar.calendarList.list();
     const calendars = calListRes.result.items || [];
+    const baseId = String(eventId).split('_')[0];
+    const idsToTry = baseId !== String(eventId) ? [String(eventId), baseId] : [String(eventId)];
 
     for (const cal of calendars) {
-      try {
-        await gapi.client.calendar.events.delete({
-          calendarId: cal.id,
-          eventId: eventId
-        });
-        return true;
-      } catch (e) {
-        // Prova il calendario successivo
+      for (const idCandidate of idsToTry) {
+        try {
+          await gapi.client.calendar.events.delete({
+            calendarId: cal.id,
+            eventId: idCandidate
+          });
+          return true;
+        } catch (e) {
+          // Prova il prossimo ID o calendario
+        }
       }
     }
   } catch (err) {
@@ -399,4 +403,3 @@ function detectCategory(text) {
   if (lower.includes('studiare') || lower.includes('compiti') || lower.includes('scuola')) return 'scuola';
   return 'personale';
 }
-
