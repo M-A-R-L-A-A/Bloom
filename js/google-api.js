@@ -370,9 +370,33 @@ async function createGoogleCalendarEvent(title, dateStr, timeStr, type) {
   }
 }
 
+async function deleteGoogleCalendarEvent(eventId) {
+  if (!isUserAuthenticated || !gapi.client.getToken() || !eventId) return false;
+  try {
+    const calListRes = await gapi.client.calendar.calendarList.list();
+    const calendars = calListRes.result.items || [];
+
+    for (const cal of calendars) {
+      try {
+        await gapi.client.calendar.events.delete({
+          calendarId: cal.id,
+          eventId: eventId
+        });
+        return true;
+      } catch (e) {
+        // Prova il calendario successivo
+      }
+    }
+  } catch (err) {
+    console.error('Errore eliminazione evento Google Calendar:', err);
+  }
+  return false;
+}
+
 function detectCategory(text) {
   const lower = text.toLowerCase();
   if (lower.includes('verifica') || lower.includes('interrogazione')) return 'verifica';
   if (lower.includes('studiare') || lower.includes('compiti') || lower.includes('scuola')) return 'scuola';
   return 'personale';
 }
+

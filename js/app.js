@@ -403,10 +403,16 @@ if (quickEventForm) {
 
 window.deleteLocalEvent = async function(event, id) {
   if (event) event.stopPropagation();
-  localEvents = localEvents.filter(e => e.id !== id);
-  await BloomDB.set('bloom_events', localEvents);
-  renderCalendarSection();
-  renderUpcomingWidget(getAllCombinedEvents());
+  const target = localEvents.find(e => String(e.id) === String(id));
+  localEvents = localEvents.filter(e => String(e.id) !== String(id));
+
+  if (typeof renderCalendarSection === 'function') renderCalendarSection();
+  if (typeof renderUpcomingEvents === 'function') renderUpcomingEvents();
+  if (typeof saveCloudBackupToDrive === 'function') saveCloudBackupToDrive();
+
+  if (target && target.isGoogle && typeof deleteGoogleCalendarEvent === 'function') {
+    await deleteGoogleCalendarEvent(target.id);
+  }
 };
 
 document.querySelectorAll('.filter-chip').forEach(chip => {
@@ -493,7 +499,7 @@ function renderCalendarSection() {
       const allDayEvs = filtered.filter(ev => ev.start === wd.iso);
       const holPill = wd.holiday ? `<div class="holiday-pill">${wd.holiday}</div>` : '';
       const evPills = allDayEvs.map(ev => {
-        const delBtn = ev.isLocal ? `<button class="delete-btn" onclick="deleteLocalEvent(event, '${ev.id}')">✕</button>` : '';
+        const delBtn = `<button class="delete-btn" onclick="deleteLocalEvent(event, '${ev.id}')">×</button>`;
         return `<div class="cal-event ${ev.type}" onclick="event.stopPropagation()"><span>${ev.title}</span>${delBtn}</div>`;
       }).join('');
       html += `<div class="sched-allday-cell" onclick="openQuickEventModal('${wd.iso}', '')">${holPill}${evPills}</div>`;
@@ -513,7 +519,7 @@ function renderCalendarSection() {
         const evHtml = slotEvs.map(ev => {
           const d = new Date(ev.start);
           const mins = String(d.getMinutes()).padStart(2, '0');
-          const delBtn = ev.isLocal ? `<button class="delete-btn" onclick="deleteLocalEvent(event, '${ev.id}')">✕</button>` : '';
+          const delBtn = `<button class="delete-btn" onclick="deleteLocalEvent(event, '${ev.id}')">×</button>`;
           return `<div class="cal-event ${ev.type}" onclick="event.stopPropagation()"><span>${hour}:${mins} ${ev.title}</span>${delBtn}</div>`;
         }).join('');
 
