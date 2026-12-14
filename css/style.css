@@ -17,7 +17,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-  font-size: 17px; /* Leggero zoom su PC per riempire meglio lo schermo */
+  font-size: 17px;
 }
 
 body {
@@ -33,6 +33,29 @@ body {
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+/* --- SCHERMATA DI ACCESSO GOOGLE (AUTH GATE) --- */
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1.2rem;
+}
+
+.auth-gate-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--rose-primary);
+  border-radius: 24px;
+  padding: 2.4rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
 }
 
 /* --- SIDEBAR PC --- */
@@ -124,7 +147,7 @@ body {
 .tab-content.active { display: block; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-/* --- HERO CON FRANCOBOLLO --- */
+/* --- HERO CON FLIP CLOCK, CALENDARIO VINTAGE E FRANCOBOLLO --- */
 .hero-card {
   background: linear-gradient(135deg, #25191f 0%, #1b1317 100%);
   border: 1px solid var(--border-soft);
@@ -153,6 +176,146 @@ h1 { font-family: 'Playfair Display', serif; font-size: 2.25rem; font-weight: 60
 h1 .italic { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--rose-primary); font-weight: 500; }
 h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; color: var(--text-main); }
 
+.hero-right-cluster {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* Flip Clock */
+.flip-clock {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.flip-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.flip-card {
+  position: relative;
+  background: linear-gradient(180deg, #2b1f25 0%, #22171c 49%, #1a1115 51%, #251a20 100%);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  width: 52px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--rose-blush);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.flip-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.flip-unit.small .flip-card {
+  width: 40px;
+  height: 48px;
+  font-size: 1.15rem;
+  color: var(--rose-primary);
+}
+
+.flip-label {
+  font-size: 0.56rem;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+}
+
+.flip-sep {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--rose-primary);
+  margin-bottom: 14px;
+}
+
+.flip-animate {
+  animation: flipTick 0.35s ease;
+}
+
+@keyframes flipTick {
+  0% { transform: rotateX(0deg); }
+  50% { transform: rotateX(-25deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+/* Calendario Vintage stile Pinterest accanto al francobollo */
+.editorial-month-card {
+  position: relative;
+  background: rgba(216, 140, 154, 0.13);
+  border: 1px solid rgba(216, 140, 154, 0.32);
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+  min-width: 178px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.editorial-month-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  letter-spacing: 2.5px;
+  color: var(--rose-blush);
+  margin-bottom: 0.45rem;
+  font-weight: 600;
+}
+
+.editorial-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px 4px;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.ed-cal-head {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--rose-primary);
+  padding-bottom: 2px;
+}
+
+.ed-cal-num {
+  font-size: 0.78rem;
+  color: var(--text-main);
+  padding: 1px 2px;
+  border-radius: 50%;
+  line-height: 1.35;
+}
+
+.ed-cal-num.today {
+  background: var(--rose-primary);
+  color: #161013;
+  font-weight: 700;
+  box-shadow: 0 0 8px rgba(216, 140, 154, 0.7);
+}
+
+.editorial-star {
+  position: absolute;
+  bottom: 4px;
+  right: 8px;
+  font-size: 0.85rem;
+  color: var(--rose-primary);
+  opacity: 0.8;
+}
+
+/* Francobollo */
 .stamp-frame {
   position: relative;
   width: 120px;
@@ -311,7 +474,7 @@ textarea { width: 100%; resize: vertical; }
 .spent { font-weight: 600; font-size: 1.05rem; color: var(--rose-blush); }
 .remaining { font-size: 0.82rem; color: var(--text-muted); }
 
-/* --- CALENDARI POTENZIATI --- */
+/* --- CALENDARI POTENZIATI & GRIGLIA ORARIA A N COLONNE --- */
 .cal-controls-group {
   display: flex;
   flex-direction: column;
@@ -320,6 +483,18 @@ textarea { width: 100%; resize: vertical; }
 }
 
 .calendar-filters, .view-switcher { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+
+.cal-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+  background: var(--bg-elevated);
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+}
 
 .add-event-bar {
   display: flex;
@@ -333,249 +508,6 @@ textarea { width: 100%; resize: vertical; }
 }
 .add-event-bar input[type="text"] { flex: 1; min-width: 190px; }
 
-.weekly-planner-layout {
-  display: grid;
-  grid-template-columns: 3.2fr 1fr;
-  gap: 1.1rem;
-}
-
-.days-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.9rem;
-}
-
-.days-grid.five-days {
-  grid-template-columns: repeat(5, 1fr);
-}
-
-.planner-side-notes {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.day-box {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-soft);
-  border-radius: 14px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  min-height: 170px;
-}
-
-.day-header {
-  background: rgba(216, 140, 154, 0.12);
-  color: var(--rose-blush);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 1.2px;
-  padding: 0.55rem 0.75rem;
-  text-align: center;
-  border-bottom: 1px solid var(--border-soft);
-}
-
-.day-content { padding: 0.65rem; flex: 1; display: flex; flex-direction: column; gap: 0.45rem; }
-
-.cal-event {
-  font-size: 0.76rem;
-  padding: 0.45rem 0.6rem;
-  border-radius: 8px;
-  border-left: 3px solid var(--rose-primary);
-  background: rgba(255, 255, 255, 0.04);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 4px;
-}
-.cal-event.scuola { border-left-color: #8fa399; }
-.cal-event.verifica { border-left-color: #e06d7d; background: rgba(224, 109, 125, 0.12); }
-
-.notes-area {
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  min-height: 150px;
-  font-size: 0.85rem;
-}
-
-/* Vista Mensile */
-.month-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 0.5rem;
-}
-.month-weekday {
-  text-align: center;
-  font-size: 0.72rem;
-  color: var(--rose-primary);
-  font-weight: 600;
-  padding: 0.35rem 0;
-}
-.month-cell {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-soft);
-  border-radius: 10px;
-  min-height: 92px;
-  padding: 0.45rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-.month-cell.today { border-color: var(--rose-primary); background: rgba(216, 140, 154, 0.08); }
-.month-day-num { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
-
-/* --- BUDGET, DIARIO & CICLO --- */
-.budget-limit-box { display: flex; align-items: center; gap: 0.5rem; }
-.budget-limit-box input { width: 95px; }
-.cycle-form { display: flex; flex-direction: column; gap: 0.65rem; }
-.cycle-form input { width: 100%; }
-
-.budget-summary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 0.9rem;
-  margin-top: 0.5rem;
-}
-.summary-pill {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-soft);
-  padding: 1.05rem 1.25rem;
-  border-radius: 14px;
-}
-.summary-pill strong {
-  font-size: 1.4rem;
-  font-family: 'Playfair Display', serif;
-  color: var(--rose-blush);
-}
-
-.delete-btn {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-size: 0.85rem;
-  padding: 0.15rem 0.4rem;
-  border-radius: 6px;
-}
-.delete-btn:hover { color: #e06d7d; background: rgba(224, 109, 125, 0.12); }
-
-.journal-history {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  max-height: 340px;
-  overflow-y: auto;
-}
-.journal-card {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-soft);
-  border-radius: 12px;
-  padding: 0.9rem 1.1rem;
-}
-.journal-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.45rem;
-  font-size: 0.78rem;
-  color: var(--rose-primary);
-}
-.cycle-result-box {
-  background: var(--bg-elevated);
-  border: 1px solid rgba(216, 140, 154, 0.35);
-  border-radius: 14px;
-  padding: 1.1rem;
-}
-.adhd-tip {
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px dashed var(--border-soft);
-  font-size: 0.85rem;
-  color: var(--rose-blush);
-  line-height: 1.45;
-}
-
-/* --- RESPONSIVE IPAD & TELEFONO CON MENU A TENDINA --- */
-@media (max-width: 1024px) {
-  .dashboard-grid, .weekly-planner-layout { grid-template-columns: 1fr; }
-  .days-grid, .days-grid.five-days { grid-template-columns: repeat(2, 1fr); }
-  .cal-controls-group { align-items: flex-start; }
-}
-
-@media (max-width: 860px) {
-  html { font-size: 16px; }
-  body { flex-direction: column; }
-
-  .navbar {
-    position: sticky;
-    top: 0;
-    width: 100%;
-    height: auto;
-    padding: 0.85rem 1.1rem;
-    border-right: none;
-    border-bottom: 1px solid var(--border-soft);
-    background: rgba(24, 17, 20, 0.96);
-    backdrop-filter: blur(12px);
-  }
-
-  .brand-box {
-    text-align: left;
-    margin-bottom: 0;
-    width: auto;
-  }
-  .brand { font-size: 1.65rem; }
-  .brand-sub { display: none; }
-
-  .mobile-dropdown-btn {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: var(--bg-elevated);
-    color: var(--rose-blush);
-    border: 1px solid var(--border-soft);
-    padding: 0.5rem 0.95rem;
-    border-radius: 12px;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .nav-collapsible {
-    display: none;
-    flex-direction: column;
-    margin-top: 0.85rem;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--border-soft);
-  }
-
-  .nav-collapsible.open {
-    display: flex;
-    animation: fadeIn 0.2s ease;
-  }
-
-  .nav-links {
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .nav-actions {
-    flex-direction: row;
-    gap: 0.5rem;
-    margin-top: 0.85rem;
-  }
-  .nav-actions button { flex: 1; }
-
-  .main-wrapper { padding: 1.2rem 1rem 2.5rem; }
-  .hero-card { flex-direction: column; align-items: flex-start; padding: 1.4rem; }
-  .stamp-frame { display: none; }
-  .days-grid, .days-grid.five-days { grid-template-columns: 1fr; }
-  .month-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* --- GRIGLIA ORARIA A N COLONNE & FESTIVI --- */
 .schedule-scroll-wrap {
   width: 100%;
   overflow-x: auto;
@@ -658,6 +590,28 @@ textarea { width: 100%; resize: vertical; }
   gap: 3px;
 }
 
+.sched-slot, .sched-allday-cell, .month-cell {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.sched-slot:hover, .sched-allday-cell:hover, .month-cell:hover {
+  background: rgba(216, 140, 154, 0.08);
+}
+
+.cal-event {
+  font-size: 0.74rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 7px;
+  border-left: 3px solid var(--rose-primary);
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.cal-event.scuola { border-left-color: #8fa399; }
+.cal-event.verifica { border-left-color: #e06d7d; background: rgba(224, 109, 125, 0.14); }
+
 .holiday-pill {
   font-size: 0.66rem;
   padding: 2px 5px;
@@ -667,206 +621,68 @@ textarea { width: 100%; resize: vertical; }
   border-left: 2px solid #e6be8a;
 }
 
-
-/* --- CELLE CLICCABILI & MODAL RAPIDO --- */
-.sched-slot, .sched-allday-cell, .month-cell {
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-.sched-slot:hover, .sched-allday-cell:hover, .month-cell:hover {
-  background: rgba(216, 140, 154, 0.08);
-}
-
-.bloom-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(12, 8, 10, 0.78);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 999;
-  padding: 1rem;
-}
-
-.bloom-modal-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--rose-primary);
-  border-radius: 20px;
-  padding: 1.5rem;
-  width: 100%;
-  max-width: 400px;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
-}
-
-.bloom-modal-card input, .bloom-modal-card select {
-  padding: 0.65rem 0.9rem;
-  border: 1px solid var(--border-soft);
-  border-radius: 12px;
-  background: var(--bg-elevated);
-  color: var(--text-main);
-  font-family: inherit;
-  outline: none;
-}
-
-
-/* --- HERO RIGHT CLUSTER: FLIP CLOCK + CALENDARIO EDITORIAL + FRANCOBOLLO --- */
-.hero-right-cluster {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  flex-shrink: 0;
-}
-
-/* Flip Clock */
-.flip-clock {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.flip-unit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.flip-card {
-  position: relative;
-  background: linear-gradient(180deg, #2b1f25 0%, #22171c 49%, #1a1115 51%, #251a20 100%);
-  border: 1px solid var(--border-soft);
-  border-radius: 10px;
-  width: 52px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Playfair Display', serif;
-  font-size: 1.65rem;
-  font-weight: 600;
-  color: var(--rose-blush);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-  font-variant-numeric: tabular-nums;
-}
-
-.flip-card::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: rgba(0, 0, 0, 0.55);
-}
-
-.flip-unit.small .flip-card {
-  width: 40px;
-  height: 48px;
-  font-size: 1.15rem;
-  color: var(--rose-primary);
-}
-
-.flip-label {
-  font-size: 0.56rem;
-  letter-spacing: 1.2px;
-  color: var(--text-muted);
-}
-
-.flip-sep {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.4rem;
-  color: var(--rose-primary);
-  margin-bottom: 14px;
-}
-
-.flip-animate {
-  animation: flipTick 0.35s ease;
-}
-
-@keyframes flipTick {
-  0% { transform: rotateX(0deg); }
-  50% { transform: rotateX(-25deg); }
-  100% { transform: rotateX(0deg); }
-}
-
-/* Calendario Vintage stile Pinterest accanto al francobollo */
-.editorial-month-card {
-  position: relative;
-  background: rgba(216, 140, 154, 0.13);
-  border: 1px solid rgba(216, 140, 154, 0.32);
-  border-radius: 14px;
-  padding: 0.75rem 0.9rem;
-  min-width: 178px;
-  text-align: center;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-}
-
-.editorial-month-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.05rem;
-  letter-spacing: 2.5px;
-  color: var(--rose-blush);
-  margin-bottom: 0.45rem;
-  font-weight: 600;
-}
-
-.editorial-month-grid {
+/* Vista Mensile */
+.month-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 2px 4px;
-  font-family: 'Cormorant Garamond', serif;
+  gap: 0.5rem;
 }
-
-.ed-cal-head {
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.6px;
+.month-weekday {
+  text-align: center;
+  font-size: 0.72rem;
   color: var(--rose-primary);
-  padding-bottom: 2px;
+  font-weight: 600;
+  padding: 0.35rem 0;
+}
+.month-cell {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  min-height: 92px;
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.month-cell.today { border-color: var(--rose-primary); background: rgba(216, 140, 154, 0.08); }
+.month-day-num { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+/* --- BUDGET --- */
+.budget-limit-box { display: flex; align-items: center; gap: 0.5rem; }
+.budget-limit-box input { width: 95px; }
+.cycle-form { display: flex; flex-direction: column; gap: 0.65rem; }
+.cycle-form input { width: 100%; }
+
+.budget-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+}
+.summary-pill {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  padding: 1.05rem 1.25rem;
+  border-radius: 14px;
+}
+.summary-pill strong {
+  font-size: 1.4rem;
+  font-family: 'Playfair Display', serif;
+  color: var(--rose-blush);
 }
 
-.ed-cal-num {
-  font-size: 0.78rem;
-  color: var(--text-main);
-  padding: 1px 2px;
-  border-radius: 50%;
-  line-height: 1.35;
-}
-
-.ed-cal-num.today {
-  background: var(--rose-primary);
-  color: #161013;
-  font-weight: 700;
-  box-shadow: 0 0 8px rgba(216, 140, 154, 0.7);
-}
-
-.editorial-star {
-  position: absolute;
-  bottom: 4px;
-  right: 8px;
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
   font-size: 0.85rem;
-  color: var(--rose-primary);
-  opacity: 0.8;
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
 }
+.delete-btn:hover { color: #e06d7d; background: rgba(224, 109, 125, 0.12); }
 
-@media (max-width: 1100px) {
-  .hero-right-cluster {
-    flex-wrap: wrap;
-  }
-}
-
-@media (max-width: 860px) {
-  .hero-right-cluster {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .stamp-frame {
-    display: none;
-  }
-}
-
-/* --- CALENDARIO DIARIO & BADGE MOOD / CICLO / LUNA --- */
+/* --- DIARIO, CALENDARIO DIARIO & PREVISIONE CICLO --- */
 .journal-cal-box {
   background: var(--bg-elevated);
   border: 1px solid var(--border-soft);
@@ -950,7 +766,75 @@ textarea { width: 100%; resize: vertical; }
   border-color: rgba(143, 163, 153, 0.3);
 }
 
-/* --- FOGLIO DI QUADERNO A QUADRETTI (MODAL DIARIO) --- */
+.journal-history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.journal-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+}
+.journal-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--rose-primary);
+}
+.cycle-result-box {
+  background: var(--bg-elevated);
+  border: 1px solid rgba(216, 140, 154, 0.35);
+  border-radius: 14px;
+  padding: 1.1rem;
+}
+.adhd-tip {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-soft);
+  font-size: 0.85rem;
+  color: var(--rose-blush);
+  line-height: 1.45;
+}
+
+/* --- MODALS (EVENTO RAPIDO & QUADERNO A QUADRETTI) --- */
+.bloom-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 8, 10, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 1rem;
+}
+
+.bloom-modal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--rose-primary);
+  border-radius: 20px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+}
+
+.bloom-modal-card input, .bloom-modal-card select {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-family: inherit;
+  outline: none;
+}
+
 .notebook-sheet {
   position: relative;
   width: 100%;
@@ -967,7 +851,6 @@ textarea { width: 100%; resize: vertical; }
   animation: fadeIn 0.22s ease;
 }
 
-/* Linea verticale rossa stile quaderno vintage */
 .notebook-margin-line {
   position: absolute;
   top: 0;
@@ -998,7 +881,7 @@ textarea { width: 100%; resize: vertical; }
   color: var(--text-main);
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.25rem;
-  line-height: 22px; /* Allineato ai quadretti da 22px! */
+  line-height: 22px;
   padding: 2px 4px;
   outline: none;
   resize: vertical;
@@ -1009,27 +892,80 @@ textarea { width: 100%; resize: vertical; }
   font-style: italic;
 }
 
-
-
-/* --- SCHERMATA DI ACCESSO GOOGLE (AUTH GATE) --- */
-.auth-gate {
-  position: fixed;
-  inset: 0;
-  background: var(--bg-page);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2000;
-  padding: 1.2rem;
+/* --- RESPONSIVE IPAD & TELEFONO --- */
+@media (max-width: 1100px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .cal-controls-group { align-items: flex-start; }
+  .hero-right-cluster { flex-wrap: wrap; }
 }
 
-.auth-gate-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--rose-primary);
-  border-radius: 24px;
-  padding: 2.4rem 2rem;
-  max-width: 420px;
-  width: 100%;
-  text-align: center;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+@media (max-width: 860px) {
+  html { font-size: 16px; }
+  body { flex-direction: column; }
+
+  .navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: auto;
+    padding: 0.85rem 1.1rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    background: rgba(24, 17, 20, 0.96);
+    backdrop-filter: blur(12px);
+  }
+
+  .brand-box {
+    text-align: left;
+    margin-bottom: 0;
+    width: auto;
+  }
+  .brand { font-size: 1.65rem; }
+  .brand-sub { display: none; }
+
+  .mobile-dropdown-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg-elevated);
+    color: var(--rose-blush);
+    border: 1px solid var(--border-soft);
+    padding: 0.5rem 0.95rem;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav-collapsible {
+    display: none;
+    flex-direction: column;
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .nav-collapsible.open {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .nav-actions {
+    flex-direction: row;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+  }
+  .nav-actions button { flex: 1; }
+
+  .main-wrapper { padding: 1.2rem 1rem 2.5rem; }
+  .hero-card { flex-direction: column; align-items: flex-start; padding: 1.4rem; }
+  .hero-right-cluster { width: 100%; justify-content: space-between; }
+  .stamp-frame { display: none; }
+  .month-grid { grid-template-columns: repeat(2, 1fr); }
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bloom-planner-v1';
+const CACHE_NAME = 'bloom-planner-v9';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
