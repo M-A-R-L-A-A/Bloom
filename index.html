@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>Bloom — Whimsigoth & Vintage Coquette Archive</title>
+  <title>Bloom — Botanical &amp; Vintage Archive</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#120b0e" />
+  <meta name="theme-color" content="#140e12" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -158,7 +158,7 @@
             <div class="card">
               <div class="card-header">
                 <div class="title-with-img">
-                  <div style="width:42px; height:42px; border-radius:10px; background:var(--bg-elevated); border:1px dashed var(--gold-soft); display:flex; align-items:center; justify-content:center; font-size:1.35rem;" id="weather-now-icon">☁️</div>
+                  <div style="width:42px; height:42px; border-radius:10px; background:var(--bg-elevated); border:1px solid var(--border-soft); display:flex; align-items:center; justify-content:center; font-size:1.35rem;" id="weather-now-icon">☁️</div>
                   <div>
                     <span class="kicker" id="weather-city-label">CLIMA DI OGGI</span>
                     <h3 id="weather-now-temp">--°C</h3>
@@ -720,7 +720,7 @@
        ===================================== -->
   <div id="settings-modal" class="bloom-modal" style="display:none;" onclick="closeSettingsModal()">
     <div class="bloom-modal-card" style="max-width:580px;" onclick="event.stopPropagation()">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px dashed var(--border-soft); padding-bottom:0.75rem; margin-bottom:1rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-soft); padding-bottom:0.75rem; margin-bottom:1rem;">
         <div>
           <span class="kicker">PREFERENZE &amp; ARCHIVIO</span>
           <h3 style="margin:0; font-size:1.45rem;">Impostazioni</h3>
@@ -744,7 +744,7 @@
       <div id="settings-panel-account" style="display:flex; flex-direction:column; gap:1rem;">
         <div class="cycle-result-box">
           <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
-            <div style="width:42px; height:42px; border-radius:50%; background:var(--bg-surface); border:1px dashed var(--gold-soft); display:flex; align-items:center; justify-content:center; color:var(--rose-primary);">
+            <div style="width:42px; height:42px; border-radius:50%; background:var(--bg-surface); border:1px solid var(--border-soft); display:flex; align-items:center; justify-content:center; color:var(--rose-primary);">
               <svg class="svg-icon" style="width:21px; height:21px;" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
             <div>
@@ -783,12 +783,12 @@
 
         <!-- Generatore Palette dal colore preferito (Anteprima Chiara + Scura) -->
         <div class="cycle-result-box">
-          <strong style="color:var(--gold-soft); display:block; margin-bottom:0.35rem;">✦ Qual è il tuo colore preferito?</strong>
+          <strong style="color:var(--rose-primary); display:block; margin-bottom:0.35rem;">✦ Qual è il tuo colore preferito?</strong>
           <p class="muted-text" style="font-size:0.8rem; margin-bottom:0.65rem;">Scrivi un colore (es. <em>lilla, salvia, bordeaux, pesca, blu notte, lavanda</em>) o usa il selettore per creare la palette chiara e scura:</p>
 
           <div style="display:flex; gap:0.5rem; align-items:center;">
-            <input type="color" id="fav-color-picker" value="#b84b62" oninput="syncFavColorFromPicker(this.value)" style="width:48px; height:42px; padding:2px; cursor:pointer;" />
-            <input type="text" id="fav-color-text" placeholder="Es. Lilla, Salvia, #b84b62..." value="#b84b62" oninput="previewCustomColorPalette()" style="flex:1;" />
+            <input type="color" id="fav-color-picker" value="#c4687f" oninput="syncFavColorFromPicker(this.value)" style="width:48px; height:42px; padding:2px; cursor:pointer;" />
+            <input type="text" id="fav-color-text" placeholder="Es. Lilla, Salvia, #c4687f..." value="#c4687f" oninput="previewCustomColorPalette()" style="flex:1;" />
           </div>
 
           <div class="dual-palette-grid">
@@ -877,7 +877,7 @@
   <!-- MODAL DETTAGLIO SABBAT / LUNA PIENA (CALENDARIO CELTICO) -->
   <div id="celtic-detail-modal" class="bloom-modal" style="display:none;" onclick="closeCelticDetailModal()">
     <div class="bloom-modal-card" style="max-width:640px;" onclick="event.stopPropagation()">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; border-bottom:1px dashed var(--border-soft); padding-bottom:0.75rem; margin-bottom:0.95rem;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; border-bottom:1px solid var(--border-soft); padding-bottom:0.75rem; margin-bottom:0.95rem;">
         <div>
           <span class="kicker" id="celtic-modal-kicker">SABBAT • WHEEL OF THE YEAR</span>
           <h3 id="celtic-modal-title" style="margin:0; font-size:1.5rem; color:var(--rose-blush);">Titolo Festività</h3>
@@ -929,7 +929,10 @@
   <script src="https://apis.google.com/js/api.js"></script>
   <script src="https://accounts.google.com/gsi/client"></script>
   <script src="js/google-api.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/grimorio-focus.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/focus-meditation.js"></script>
+  <script src="js/grimoire.js"></script>
+  <script src="js/life-archive.js"></script>
 </body>
 </html>
