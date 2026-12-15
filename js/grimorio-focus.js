@@ -4,7 +4,6 @@
 const CELTIC_SABBATS = [
   {
     mmdd: '02-01',
-    altMmdd: '02-02',
     name: 'Imbolc',
     subtitle: 'Festa della Luce Crescente & Brigid',
     meaning: 'Segna il risveglio silenzioso della terra sotto la neve. È il momento della purificazione, della scintilla creativa e del ritorno graduale della luce.',
@@ -25,7 +24,6 @@ const CELTIC_SABBATS = [
   },
   {
     mmdd: '03-20',
-    altMmdd: '03-21',
     name: 'Ostara',
     subtitle: 'Equinozio di Primavera',
     meaning: 'Giorno e notte sono in perfetto equilibrio, ma da oggi la luce prevale sul buio. Simboleggia rinascita, fertilità delle idee, equilibrio e fioritura.',
@@ -46,7 +44,6 @@ const CELTIC_SABBATS = [
   },
   {
     mmdd: '05-01',
-    altMmdd: '04-30',
     name: 'Beltane',
     subtitle: 'Festa del Fuoco, Passione & Vitalità',
     meaning: 'Celebra il culmine della primavera, l’energia vitale al massimo, la gioia del corpo, la passione creativa e l’abbondanza.',
@@ -67,7 +64,6 @@ const CELTIC_SABBATS = [
   },
   {
     mmdd: '06-21',
-    altMmdd: '06-20',
     name: 'Litha',
     subtitle: 'Solstizio d’Estate',
     meaning: 'Il giorno più lungo dell’anno: il Sole raggiunge la sua massima potenza. È il tempo del trionfo, della chiarezza totale e della gratitudine.',
@@ -88,7 +84,6 @@ const CELTIC_SABBATS = [
   },
   {
     mmdd: '08-01',
-    altMmdd: '08-02',
     name: 'Lughnasadh (Lammas)',
     subtitle: 'Primo Raccolto & Gratitudine',
     meaning: 'Inizia il primo raccolto: si raccolgono i frutti del lavoro svolto ma si riconosce che le giornate iniziano lentamente ad accorciarsi.',
@@ -109,7 +104,6 @@ const CELTIC_SABBATS = [
   },
   {
     mmdd: '09-22',
-    altMmdd: '09-23',
     name: 'Mabon',
     subtitle: 'Equinozio d’Autunno',
     meaning: 'Secondo equilibrio dell’anno tra luce e ombra, prima dell’ingresso nella metà oscura. È il momento del bilancio, della calma e della preparazione interiore.',
@@ -130,7 +124,6 @@ const CELTIC_SABBATS = [
   },
   {
     mmdd: '10-31',
-    altMmdd: '11-01',
     name: 'Samhain',
     subtitle: 'Capodanno Celtico & Velo Sottile',
     meaning: 'La notte in cui il velo tra i mondi è più sottile. Segna la fine dell’anno streghesco, il ricordo degli antenati, l’introspezione profonda e la divinazione.',
@@ -151,7 +144,6 @@ const CELTIC_SABBATS = [
   },
   {
     mmdd: '12-21',
-    altMmdd: '12-22',
     name: 'Yule',
     subtitle: 'Solstizio d’Inverno & Rinascita del Sole',
     meaning: 'La notte più lunga dell’anno, dal cui buio più profondo rinasce la luce del Sole. È una festa di speranza silenziosa, calore domestico e rinascita.',
@@ -173,102 +165,18 @@ const CELTIC_SABBATS = [
 ];
 
 const FULL_MOON_NAMES_BY_MONTH = [
-  {
-    name: 'Luna del Lupo',
-    meaning: 'Luna di protezione, istinto, resilienza e ascolto della propria voce interiore nel cuore dell’inverno.',
-    todo: 'Rafforza i tuoi confini energetici, carica acqua di luna e dedica tempo all’introspezione.',
-    questions: 'Dove ho bisogno di proteggere di più le mie energie? Cosa mi dice il mio istinto?',
-    meditation: 'Meditazione del Branco Interiore: visualizza un cerchio di luce protettiva intorno a te.',
-    spreadDesc: '1. Il mio istinto • 2. Ciò da cui proteggermi • 3. La mia forza nascosta.'
-  },
-  {
-    name: 'Luna della Neve',
-    meaning: 'Luna di quiete, purificazione profonda e pazienza sotto la superficie.',
-    todo: 'Purifica la stanza con incenso bianco, riposa e lascia sedimentare i piani prima di agire.',
-    questions: 'Cosa sta maturando silenziosamente dentro di me anche se non lo vedo ancora?',
-    meditation: 'Respira immaginando fiocchi di neve luminosi che calmano i pensieri frenetici.',
-    spreadDesc: '1. Cosa si sta purificando • 2. Cosa richiede pazienza • 3. Chiara visione.'
-  },
-  {
-    name: 'Luna del Verme (del Risveglio)',
-    meaning: 'Segna il disgelo della terra e il ritorno del movimento, della fertilità creativa e della rinascita.',
-    todo: 'Metti per iscritto i nuovi obiettivi primaverili e riattiva il corpo con una camminata.',
-    questions: 'Quali vecchie abitudini si stanno sciogliendo per lasciare spazio al nuovo?',
-    meditation: 'Visualizza la terra che si risveglia sotto i tuoi piedi e ti trasmette energia fresca.',
-    spreadDesc: '1. Il risveglio • 2. Il primo passo pratico • 3. L’energia che mi sostiene.'
-  },
-  {
-    name: 'Luna Rosa',
-    meaning: 'Prende il nome dai primi fiori primaverili: parla di fioritura, apertura del cuore e rinnovamento.',
-    todo: 'Usa acqua di rose, dedica cura a te stessa e celebra ciò che sta sbocciando.',
-    questions: 'In quale ambito della mia vita sto finalmente fiorendo?',
-    meditation: 'Meditazione sul chakra del cuore: espandi una luce rosa morbida ad ogni respiro.',
-    spreadDesc: '1. Ciò che sboccia • 2. Come prendermene cura • 3. Armonia emotiva.'
-  },
-  {
-    name: 'Luna dei Fiori',
-    meaning: 'Abbondanza, creatività esplosiva, bellezza e manifestazione concreta delle idee.',
-    todo: 'Crea qualcosa di artistico, indossa colori vivaci e ringrazia per l’abbondanza presente.',
-    questions: 'Come posso esprimere al meglio i miei talenti senza trattenermi?',
-    meditation: 'Visualizza un giardino in piena fioritura che rappresenta le tue potenzialità.',
-    spreadDesc: '1. Il mio talento in fiore • 2. Opportunità in arrivo • 3. Come manifestarla.'
-  },
-  {
-    name: 'Luna della Fragola',
-    meaning: 'Dolcezza, pienezza emotiva, legami sinceri e gioia di raccogliere i primi frutti estivi.',
-    todo: 'Condividi un momento speciale con chi ami e prepara un infuso ai frutti o fiori.',
-    questions: 'Cosa porta dolcezza autentica nelle mie giornate?',
-    meditation: 'Meditazione della Gratitudine: sorridi interiormente pensando a 3 persone o momenti felici.',
-    spreadDesc: '1. Gioia presente • 2. Legami e cuore • 3. Consiglio per l’estate.'
-  },
-  {
-    name: 'Luna del Cervo',
-    meaning: 'Crescita, coraggio, determinazione e fierezza nel perseguire i propri traguardi.',
-    todo: 'Definisci un obiettivo ambizioso e carica i tuoi strumenti divinatori alla luce lunare.',
-    questions: 'Dove sono chiamata a mostrare più coraggio e sicurezza in me stessa?',
-    meditation: 'Visualizzati ferma e maestosa in una radura illuminata dalla Luna Piena.',
-    spreadDesc: '1. La mia forza • 2. La sfida da affrontare • 3. Il traguardo.'
-  },
-  {
-    name: 'Luna dello Storione',
-    meaning: 'Abbondanza, profondità, saggezza pratica e capacità di nuotare anche nelle acque più intense.',
-    todo: 'Fai chiarezza sulle tue risorse (tempo, energie, budget) e lascia andare gli sprechi.',
-    questions: 'Dove sto disperdendo energie preziose senza ricevere nulla in cambio?',
-    meditation: 'Immagina di immergerti in un lago notturno calmo e trasparente.',
-    spreadDesc: '1. Risorse da valorizzare • 2. Dispersioni da chiudere • 3. Abbondanza.'
-  },
-  {
-    name: 'Luna del Raccolto',
-    meaning: 'La Luna Piena più vicina all’Equinozio d’Autunno: illumina il raccolto dell’anno e porta chiarezza.',
-    todo: 'Raccogli i risultati del tuo lavoro, ringrazia e organizza i prossimi mesi.',
-    questions: 'Di quali risultati sono davvero fiera in questo momento?',
-    meditation: 'Meditazione di ringraziamento sotto la luce argentata della Luna.',
-    spreadDesc: '1. Il raccolto principale • 2. Ciò che va completato • 3. Prossimo ciclo.'
-  },
-  {
-    name: 'Luna del Cacciatore',
-    meaning: 'Focus affilato, preparazione, verità senza filtri e capacità di puntare dritto all’essenziale.',
-    todo: 'Taglia le distrazioni, fai ordine nelle priorità e preparati alla stagione oscura.',
-    questions: 'Qual è l’unico bersaglio su cui vale davvero la pena concentrarmi adesso?',
-    meditation: 'Concentra lo sguardo su un punto fisso o sulla fiamma di una candela per 5 minuti.',
-    spreadDesc: '1. Obiettivo essenziale • 2. Distrazione da eliminare • 3. Strategia.'
-  },
-  {
-    name: 'Luna del Castoro',
-    meaning: 'Protezione del nido, cura della casa, preparazione e solidità interiore prima dell’inverno.',
-    todo: 'Rendi accogliente la tua camera, prepara tisane calde e consolida le tue abitudini.',
-    questions: 'Di cosa ho bisogno per sentirmi al sicuro, protetta e centrata?',
-    meditation: 'Visualizza una luce calda che avvolge la tua stanza come un rifugio sicuro.',
-    spreadDesc: '1. Il mio rifugio • 2. Cosa consolidare • 3. Cura di sé.'
-  },
-  {
-    name: 'Luna Fredda',
-    meaning: 'L’ultima Luna Piena dell’anno: chiusura, saggezza silenziosa, perdono e rinascita interiore.',
-    todo: 'Scrivi una lettera di chiusura dell’anno, purifica l’ambiente e prepara Acqua di Luna invernale.',
-    questions: 'Cosa lascio definitivamente in questo anno prima che inizi il prossimo?',
-    meditation: 'Meditazione del Rilascio: lascia andare ogni peso dell’anno trascorso.',
-    spreadDesc: '1. Ciò che si chiude • 2. L’insegnamento dell’anno • 3. Il seme per il futuro.'
-  }
+  { name: 'Luna del Lupo', meaning: 'Luna di protezione, istinto, resilienza e ascolto della propria voce interiore nel cuore dell’inverno.', todo: 'Rafforza i tuoi confini energetici, carica acqua di luna e dedica tempo all’introspezione.', questions: 'Dove ho bisogno di proteggere di più le mie energie? Cosa mi dice il mio istinto?', meditation: 'Meditazione del Branco Interiore: visualizza un cerchio di luce protettiva intorno a te.', spreadDesc: '1. Il mio istinto • 2. Ciò da cui proteggermi • 3. La mia forza nascosta.' },
+  { name: 'Luna della Neve', meaning: 'Luna di quiete, purificazione profonda e pazienza sotto la superficie.', todo: 'Purifica la stanza con incenso bianco, riposa e lascia sedimentare i piani prima di agire.', questions: 'Cosa sta maturando silenziosamente dentro di me anche se non lo vedo ancora?', meditation: 'Respira immaginando fiocchi di neve luminosi che calmano i pensieri frenetici.', spreadDesc: '1. Cosa si sta purificando • 2. Cosa richiede pazienza • 3. Chiara visione.' },
+  { name: 'Luna del Verme (del Risveglio)', meaning: 'Segna il disgelo della terra e il ritorno del movimento, della fertilità creativa e della rinascita.', todo: 'Metti per iscritto i nuovi obiettivi primaverili e riattiva il corpo con una camminata.', questions: 'Quali vecchie abitudini si stanno sciogliendo per lasciare spazio al nuovo?', meditation: 'Visualizza la terra che si risveglia sotto i tuoi piedi e ti trasmette energia fresca.', spreadDesc: '1. Il risveglio • 2. Il primo passo pratico • 3. L’energia che mi sostiene.' },
+  { name: 'Luna Rosa', meaning: 'Prende il nome dai primi fiori primaverili: parla di fioritura, apertura del cuore e rinnovamento.', todo: 'Usa acqua di rose, dedica cura a te stessa e celebra ciò che sta sbocciando.', questions: 'In quale ambito della mia vita sto finalmente fiorendo?', meditation: 'Meditazione sul chakra del cuore: espandi una luce rosa morbida ad ogni respiro.', spreadDesc: '1. Ciò che sboccia • 2. Come prendermene cura • 3. Armonia emotiva.' },
+  { name: 'Luna dei Fiori', meaning: 'Abbondanza, creatività esplosiva, bellezza e manifestazione concreta delle idee.', todo: 'Crea qualcosa di artistico, indossa colori vivaci e ringrazia per l’abbondanza presente.', questions: 'Come posso esprimere al meglio i miei talenti senza trattenermi?', meditation: 'Visualizza un giardino in piena fioritura che rappresenta le tue potenzialità.', spreadDesc: '1. Il mio talento in fiore • 2. Opportunità in arrivo • 3. Come manifestarla.' },
+  { name: 'Luna della Fragola', meaning: 'Dolcezza, pienezza emotiva, legami sinceri e gioia di raccogliere i primi frutti estivi.', todo: 'Condividi un momento speciale con chi ami e prepara un infuso ai frutti o fiori.', questions: 'Cosa porta dolcezza autentica nelle mie giornate?', meditation: 'Meditazione della Gratitudine: sorridi interiormente pensando a 3 persone o momenti felici.', spreadDesc: '1. Gioia presente • 2. Legami e cuore • 3. Consiglio per l’estate.' },
+  { name: 'Luna del Cervo', meaning: 'Crescita, coraggio, determinazione e fierezza nel perseguire i propri traguardi.', todo: 'Definisci un obiettivo ambizioso e carica i tuoi strumenti divinatori alla luce lunare.', questions: 'Dove sono chiamata a mostrare più coraggio e sicurezza in me stessa?', meditation: 'Visualizzati ferma e maestosa in una radura illuminata dalla Luna Piena.', spreadDesc: '1. La mia forza • 2. La sfida da affrontare • 3. Il traguardo.' },
+  { name: 'Luna dello Storione', meaning: 'Abbondanza, profondità, saggezza pratica e capacità di nuotare anche nelle acque più intense.', todo: 'Fai chiarezza sulle tue risorse (tempo, energie, budget) e lascia andare gli sprechi.', questions: 'Dove sto disperdendo energie preziose senza ricevere nulla in cambio?', meditation: 'Immagina di immergerti in un lago notturno calmo e trasparente.', spreadDesc: '1. Risorse da valorizzare • 2. Dispersioni da chiudere • 3. Abbondanza.' },
+  { name: 'Luna del Raccolto', meaning: 'La Luna Piena più vicina all’Equinozio d’Autunno: illumina il raccolto dell’anno e porta chiarezza.', todo: 'Raccogli i risultati del tuo lavoro, ringrazia e organizza i prossimi mesi.', questions: 'Di quali risultati sono davvero fiera in questo momento?', meditation: 'Meditazione di ringraziamento sotto la luce argentata della Luna.', spreadDesc: '1. Il raccolto principale • 2. Ciò che va completato • 3. Prossimo ciclo.' },
+  { name: 'Luna del Cacciatore', meaning: 'Focus affilato, preparazione, verità senza filtri e capacità di puntare dritto all’essenziale.', todo: 'Taglia le distrazioni, fai ordine nelle priorità e preparati alla stagione oscura.', questions: 'Qual è l’unico bersaglio su cui vale davvero la pena concentrarmi adesso?', meditation: 'Concentra lo sguardo su un punto fisso o sulla fiamma di una candela per 5 minuti.', spreadDesc: '1. Obiettivo essenziale • 2. Distrazione da eliminare • 3. Strategia.' },
+  { name: 'Luna del Castoro', meaning: 'Protezione del nido, cura della casa, preparazione e solidità interiore prima dell’inverno.', todo: 'Rendi accogliente la tua camera, prepara tisane calde e consolida le tue abitudini.', questions: 'Di cosa ho bisogno per sentirmi al sicuro, protetta e centrata?', meditation: 'Visualizza una luce calda che avvolge la tua stanza come un rifugio sicuro.', spreadDesc: '1. Il mio rifugio • 2. Cosa consolidare • 3. Cura di sé.' },
+  { name: 'Luna Fredda', meaning: 'L’ultima Luna Piena dell’anno: chiusura, saggezza silenziosa, perdono e rinascita interiore.', todo: 'Scrivi una lettera di chiusura dell’anno, purifica l’ambiente e prepara Acqua di Luna invernale.', questions: 'Cosa lascio definitivamente in questo anno prima che inizi il prossimo?', meditation: 'Meditazione del Rilascio: lascia andare ogni peso dell’anno trascorso.', spreadDesc: '1. Ciò che si chiude • 2. L’insegnamento dell’anno • 3. Il seme per il futuro.' }
 ];
 
 function getFullMoonDaysInMonth(year, month) {
@@ -280,10 +188,7 @@ function getFullMoonDaysInMonth(year, month) {
   for (let d = 1; d <= daysInMonth; d++) {
     const t = Date.UTC(year, month, d, 12, 0, 0);
     const ratio = (((t - knownNewMoon) % synodicMonth) + synodicMonth) % synodicMonth / synodicMonth;
-    const distFromFull = Math.abs(ratio - 0.5);
-    if (distFromFull < 0.017) {
-      fullMoonDays.push(d);
-    }
+    if (Math.abs(ratio - 0.5) < 0.017) fullMoonDays.push(d);
   }
   return fullMoonDays;
 }
@@ -439,86 +344,14 @@ window.jumpToTarotDraw = function(count) {
 // 1. LUNA DI OGGI: FASE LUNARE + SEGNO ZODIACALE + RITUALI
 // ==========================================
 const LUNAR_PHASES_GUIDE = [
-  {
-    name: 'Luna Nuova',
-    icon: '🌑',
-    meaning: 'È il momento del buio fertile e dei nuovi inizi. L’energia è rivolta verso l’interno: ideale per piantare intenzioni, chiudere un capitolo e progettare ciò che vuoi far crescere nelle prossime settimane.',
-    actions: [
-      'Scrivi 3 intenzioni chiare nel Diario per il nuovo ciclo lunare',
-      'Purifica i tuoi mazzi di tarocchi e i cristalli con incenso o sale',
-      'Concediti silenzio, riposo e riduci gli stimoli esterni'
-    ]
-  },
-  {
-    name: 'Luna Crescente',
-    icon: '🌒',
-    meaning: 'La luce torna a crescere e porta slancio, curiosità e coraggio. È la fase in cui le idee iniziano a prendere forma concreta e richiedono i primi passi pratici.',
-    actions: [
-      'Inizia un nuovo progetto di studio o una nuova abitudine',
-      'Raccogli informazioni, appunti e risorse utili',
-      'Fai una stesura a 3 carte per orientare le scelte della settimana'
-    ]
-  },
-  {
-    name: 'Primo Quarto',
-    icon: '🌓',
-    meaning: 'Fase di azione, decisione e superamento degli ostacoli. Potresti sentire attrito o dubbi: serve determinazione per correggere la rotta senza mollare.',
-    actions: [
-      'Affronta una task rimandata usando una sessione Focus da 25 minuti',
-      'Prendi una decisione netta su ciò che non ti convince',
-      'Rafforza la concentrazione con una tisana energizzante (rosmarino o menta)'
-    ]
-  },
-  {
-    name: 'Gibbosa Crescente',
-    icon: '🌔',
-    meaning: 'L’energia è quasi al culmine: è il tempo del perfezionamento, della revisione e dell’allineamento ai dettagli prima del raccolto.',
-    actions: [
-      'Rivedi gli appunti, rifinisci un lavoro o prepara una verifica',
-      'Ascolta l’intuito: nota quali segnali o sogni si ripetono',
-      'Prepara l’altare o la scrivania eliminando il disordine superfluo'
-    ]
-  },
-  {
-    name: 'Luna Piena',
-    icon: '🌕',
-    meaning: 'Massima illuminazione, emotività intensa e rivelazione. Tutto ciò che era nascosto viene a galla: è il momento della gratitudine, della celebrazione e del rilascio.',
-    actions: [
-      'Prepara Acqua di Luna lasciando una bottiglia di vetro sul davanzale',
-      'Fai una stesura completa (Croce Celtica o Ferro di Cavallo)',
-      'Scrivi ciò che vuoi lasciare andare e ringrazia per i traguardi raggiunti'
-    ]
-  },
-  {
-    name: 'Gibbosa Calante',
-    icon: '🌖',
-    meaning: 'Dopo il picco della Luna Piena arriva il momento di condividere ciò che hai imparato, integrare le intuizioni e rallentare il ritmo.',
-    actions: [
-      'Condividi idee, appunti o riflessioni con qualcuno di fidato',
-      'Dedica tempo alla lettura o a un film nella tua Watchlist',
-      'Rifletti sui messaggi ricevuti nelle ultime estrazioni dei tarocchi'
-    ]
-  },
-  {
-    name: 'Ultimo Quarto',
-    icon: '🌗',
-    meaning: 'Fase di pulizia, distacco e chiusura. È il momento perfetto per tagliare rami secchi, liberare spazio mentale e lasciare andare vecchie abitudini.',
-    actions: [
-      'Fai decluttering digitale o riordina la camera e lo zaino',
-      'Chiudi le questioni in sospeso ed evita di iniziare nuovi impegni',
-      'Fai un bagno o una doccia purificante con lavanda o sale'
-    ]
-  },
-  {
-    name: 'Luna Calante (Balsamica)',
-    icon: '🌘',
-    meaning: 'Energia di resa, introspezione profonda e recupero. La Luna si ritira nel buio per rigenerarsi: ascolta il corpo e proteggi le tue energie.',
-    actions: [
-      'Usa la modalità Meditazione per 10 minuti di respiro profondo',
-      'Annota i sogni appena sveglia sul quaderno',
-      'Riposa senza sensi di colpa e prepara il terreno per la prossima Luna Nuova'
-    ]
-  }
+  { name: 'Luna Nuova', icon: '🌑', meaning: 'È il momento del buio fertile e dei nuovi inizi. L’energia è rivolta verso l’interno: ideale per piantare intenzioni, chiudere un capitolo e progettare ciò che vuoi far crescere nelle prossime settimane.', actions: ['Scrivi 3 intenzioni chiare nel Diario per il nuovo ciclo lunare', 'Purifica i tuoi mazzi di tarocchi e i cristalli con incenso o sale', 'Concediti silenzio, riposo e riduci gli stimoli esterni'] },
+  { name: 'Luna Crescente', icon: '🌒', meaning: 'La luce torna a crescere e porta slancio, curiosità e coraggio. È la fase in cui le idee iniziano a prendere forma concreta e richiedono i primi passi pratici.', actions: ['Inizia un nuovo progetto di studio o una nuova abitudine', 'Raccogli informazioni, appunti e risorse utili', 'Fai una stesura a 3 carte per orientare le scelte della settimana'] },
+  { name: 'Primo Quarto', icon: '🌓', meaning: 'Fase di azione, decisione e superamento degli ostacoli. Potresti sentire attrito o dubbi: serve determinazione per correggere la rotta senza mollare.', actions: ['Affronta una task rimandata usando una sessione Focus da 25 minuti', 'Prendi una decisione netta su ciò che non ti convince', 'Rafforza la concentrazione con una tisana energizzante (rosmarino o menta)'] },
+  { name: 'Gibbosa Crescente', icon: '🌔', meaning: 'L’energia è quasi al culmine: è il tempo del perfezionamento, della revisione e dell’allineamento ai dettagli prima del raccolto.', actions: ['Rivedi gli appunti, rifinisci un lavoro o prepara una verifica', 'Ascolta l’intuito: nota quali segnali o sogni si ripetono', 'Prepara l’altare o la scrivania eliminando il disordine superfluo'] },
+  { name: 'Luna Piena', icon: '🌕', meaning: 'Massima illuminazione, emotività intensa e rivelazione. Tutto ciò che era nascosto viene a galla: è il momento della gratitudine, della celebrazione e del rilascio.', actions: ['Prepara Acqua di Luna lasciando una bottiglia di vetro sul davanzale', 'Fai una stesura completa (Croce Celtica o Ferro di Cavallo)', 'Scrivi ciò che vuoi lasciare andare e ringrazia per i traguardi raggiunti'] },
+  { name: 'Gibbosa Calante', icon: '🌖', meaning: 'Dopo il picco della Luna Piena arriva il momento di condividere ciò che hai imparato, integrare le intuizioni e rallentare il ritmo.', actions: ['Condividi idee, appunti o riflessioni con qualcuno di fidato', 'Dedica tempo alla lettura o a un film nella tua Watchlist', 'Rifletti sui messaggi ricevuti nelle ultime estrazioni dei tarocchi'] },
+  { name: 'Ultimo Quarto', icon: '🌗', meaning: 'Fase di pulizia, distacco e chiusura. È il momento perfetto per tagliare rami secchi, liberare spazio mentale e lasciare andare vecchie abitudini.', actions: ['Fai decluttering digitale o riordina la camera e lo zaino', 'Chiudi le questioni in sospeso ed evita di iniziare nuovi impegni', 'Fai un bagno o una doccia purificante con lavanda o sale'] },
+  { name: 'Luna Calante (Balsamica)', icon: '🌘', meaning: 'Energia di resa, introspezione profonda e recupero. La Luna si ritira nel buio per rigenerarsi: ascolta il corpo e proteggi le tue energie.', actions: ['Usa la scheda Meditazione per 10 minuti di respiro profondo', 'Annota i sogni appena sveglia sul quaderno', 'Riposa senza sensi di colpa e prepara il terreno per la prossima Luna Nuova'] }
 ];
 
 const ZODIAC_MOON_SIGNS = [
@@ -713,140 +546,12 @@ function renderRituals() {
 // 3. STESURE TAROCCHI CON DIAGRAMMI ILLUSTRATI
 // ==========================================
 const TAROT_SPREADS = [
-  {
-    id: 'daily',
-    name: '1. Carta del Giorno',
-    cardsCount: 1,
-    when: 'Ogni mattina o prima di iniziare a studiare per cogliere l’energia dominante della giornata.',
-    positions: ['1. L’energia guida e il consiglio centrale di oggi'],
-    diagramHtml: `<div style="display:flex; justify-content:center;"><div class="tarot-card-slot"><strong>I</strong><span style="font-size:0.6rem;">Guida</span></div></div>`
-  },
-  {
-    id: 'ppf',
-    name: '2. Passato • Presente • Futuro',
-    cardsCount: 3,
-    when: 'Per capire l’evoluzione di una situazione scolastica, personale o relazionale nel tempo.',
-    positions: [
-      '1. Passato: ciò che ha generato la situazione attuale',
-      '2. Presente: dove ti trovi adesso e cosa stai vivendo',
-      '3. Futuro prossimo: la direzione verso cui stai andando'
-    ],
-    diagramHtml: `
-      <div style="display:flex; gap:14px; justify-content:center; align-items:center;">
-        <div class="tarot-card-slot"><strong>I</strong><span style="font-size:0.58rem;">Passato</span></div>
-        <div class="tarot-card-slot"><strong>II</strong><span style="font-size:0.58rem;">Presente</span></div>
-        <div class="tarot-card-slot"><strong>III</strong><span style="font-size:0.58rem;">Futuro</span></div>
-      </div>`
-  },
-  {
-    id: 'mcs',
-    name: '3. Mente • Corpo • Spirito',
-    cardsCount: 3,
-    when: 'Quando ti senti sovraccarica o confusa e vuoi fare un check-in interiore completo.',
-    positions: [
-      '1. Mente: pensieri dominanti, blocchi mentali o chiarezza',
-      '2. Corpo: livello di energia fisica e bisogni pratici',
-      '3. Spirito: intuizione profonda e messaggio dell’anima'
-    ],
-    diagramHtml: `
-      <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
-        <div class="tarot-card-slot"><strong>III</strong><span style="font-size:0.58rem;">Spirito</span></div>
-        <div style="display:flex; gap:28px;">
-          <div class="tarot-card-slot"><strong>I</strong><span style="font-size:0.58rem;">Mente</span></div>
-          <div class="tarot-card-slot"><strong>II</strong><span style="font-size:0.58rem;">Corpo</span></div>
-        </div>
-      </div>`
-  },
-  {
-    id: 'choice',
-    name: '4. La Scelta tra Due Strade',
-    cardsCount: 5,
-    when: 'Quando sei indecisa tra due opzioni (es. due progetti, due decisioni o due percorsi).',
-    positions: [
-      '1. Il cuore del dilemma attuale',
-      '2. Energia e sviluppo della Strada A',
-      '3. Conseguenza / esito della Strada A',
-      '4. Energia e sviluppo della Strada B',
-      '5. Conseguenza / esito della Strada B'
-    ],
-    diagramHtml: `
-      <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
-        <div style="display:flex; gap:64px;">
-          <div class="tarot-card-slot"><strong>III</strong><span style="font-size:0.55rem;">Esito A</span></div>
-          <div class="tarot-card-slot"><strong>V</strong><span style="font-size:0.55rem;">Esito B</span></div>
-        </div>
-        <div style="display:flex; gap:34px;">
-          <div class="tarot-card-slot"><strong>II</strong><span style="font-size:0.55rem;">Strada A</span></div>
-          <div class="tarot-card-slot"><strong>IV</strong><span style="font-size:0.55rem;">Strada B</span></div>
-        </div>
-        <div class="tarot-card-slot"><strong>I</strong><span style="font-size:0.55rem;">Scelta</span></div>
-      </div>`
-  },
-  {
-    id: 'horseshoe',
-    name: '5. Il Ferro di Cavallo (7 Carte)',
-    cardsCount: 7,
-    when: 'Per analizzare in profondità una situazione complessa con ostacoli e fattori nascosti.',
-    positions: [
-      '1. Passato recente',
-      '2. Situazione presente',
-      '3. Influenze nascoste o inattese',
-      '4. Ostacoli da affrontare',
-      '5. Ambiente e persone intorno a te',
-      '6. Azione migliore da compiere',
-      '7. Esito probabile'
-    ],
-    diagramHtml: `
-      <div style="display:grid; grid-template-columns:repeat(5, 52px); gap:8px; justify-items:center; align-items:center;">
-        <div class="tarot-card-slot" style="width:48px; height:76px;"><strong>I</strong></div>
-        <div></div>
-        <div class="tarot-card-slot" style="width:48px; height:76px;"><strong>IV</strong></div>
-        <div></div>
-        <div class="tarot-card-slot" style="width:48px; height:76px;"><strong>VII</strong></div>
-        <div class="tarot-card-slot" style="width:48px; height:76px;"><strong>II</strong></div>
-        <div class="tarot-card-slot" style="width:48px; height:76px;"><strong>III</strong></div>
-        <div></div>
-        <div class="tarot-card-slot" style="width:48px; height:76px;"><strong>V</strong></div>
-        <div class="tarot-card-slot" style="width:48px; height:76px;"><strong>VI</strong></div>
-      </div>`
-  },
-  {
-    id: 'celtic',
-    name: '6. La Croce Celtica (10 Carte)',
-    cardsCount: 10,
-    when: 'La stesura tradizionale più completa per una visione totale di una grande questione di vita.',
-    positions: [
-      '1. Il Presente (il cuore della questione)',
-      '2. L’Ostacolo / Ciò che attraversa la situazione',
-      '3. La Radice (inconscio e base del problema)',
-      '4. Il Passato recente che sta sfumando',
-      '5. Il Coronamento (ciò a cui aspiri / potenziale)',
-      '6. Il Futuro immediato',
-      '7. Tu stessa (atteggiamento ed energia personale)',
-      '8. L’Ambiente esterno e gli altri',
-      '9. Speranze e timori',
-      '10. Sintesi ed esito finale'
-    ],
-    diagramHtml: `
-      <div style="display:flex; gap:20px; align-items:center; justify-content:center;">
-        <div style="display:grid; grid-template-columns:repeat(3, 52px); gap:6px; justify-items:center; align-items:center;">
-          <div></div><div class="tarot-card-slot" style="width:46px; height:72px;"><strong>V</strong></div><div></div>
-          <div class="tarot-card-slot" style="width:46px; height:72px;"><strong>IV</strong></div>
-          <div style="position:relative; width:46px; height:72px;">
-            <div class="tarot-card-slot" style="width:46px; height:72px;"><strong>I</strong></div>
-            <div class="tarot-card-slot crossed" style="width:42px; height:64px; position:absolute; top:4px; left:2px;"><strong>II</strong></div>
-          </div>
-          <div class="tarot-card-slot" style="width:46px; height:72px;"><strong>VI</strong></div>
-          <div></div><div class="tarot-card-slot" style="width:46px; height:72px;"><strong>III</strong></div><div></div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:5px;">
-          <div class="tarot-card-slot" style="width:44px; height:56px;"><strong>X</strong></div>
-          <div class="tarot-card-slot" style="width:44px; height:56px;"><strong>IX</strong></div>
-          <div class="tarot-card-slot" style="width:44px; height:56px;"><strong>VIII</strong></div>
-          <div class="tarot-card-slot" style="width:44px; height:56px;"><strong>VII</strong></div>
-        </div>
-      </div>`
-  }
+  { id: 'daily', name: '1. Carta del Giorno', cardsCount: 1, when: 'Ogni mattina o prima di iniziare a studiare per cogliere l’energia dominante della giornata.', positions: ['1. L’energia guida e il consiglio centrale di oggi'], diagramHtml: `<div style="display:flex; justify-content:center;"><div class="tarot-card-slot"><strong>I</strong><span style="font-size:0.6rem;">Guida</span></div></div>` },
+  { id: 'ppf', name: '2. Passato • Presente • Futuro', cardsCount: 3, when: 'Per capire l’evoluzione di una situazione scolastica, personale o relazionale nel tempo.', positions: ['1. Passato: ciò che ha generato la situazione attuale', '2. Presente: dove ti trovi adesso e cosa stai vivendo', '3. Futuro prossimo: la direzione verso cui stai andando'], diagramHtml: `<div style="display:flex; gap:14px; justify-content:center; align-items:center;"><div class="tarot-card-slot"><strong>I</strong><span style="font-size:0.58rem;">Passato</span></div><div class="tarot-card-slot"><strong>II</strong><span style="font-size:0.58rem;">Presente</span></div><div class="tarot-card-slot"><strong>III</strong><span style="font-size:0.58rem;">Futuro</span></div></div>` },
+  { id: 'mcs', name: '3. Mente • Corpo • Spirito', cardsCount: 3, when: 'Quando ti senti sovraccarica o confusa e vuoi fare un check-in interiore completo.', positions: ['1. Mente: pensieri dominanti, blocchi mentali o chiarezza', '2. Corpo: livello di energia fisica e bisogni pratici', '3. Spirito: intuizione profonda e messaggio dell’anima'], diagramHtml: `<div style="display:flex; flex-direction:column; align-items:center; gap:10px;"><div class="tarot-card-slot"><strong>III</strong><span style="font-size:0.58rem;">Spirito</span></div><div style="display:flex; gap:28px;"><div class="tarot-card-slot"><strong>I</strong><span style="font-size:0.58rem;">Mente</span></div><div class="tarot-card-slot"><strong>II</strong><span style="font-size:0.58rem;">Corpo</span></div></div></div>` },
+  { id: 'choice', name: '4. La Scelta tra Due Strade', cardsCount: 5, when: 'Quando sei indecisa tra due opzioni (es. due progetti, due decisioni o due percorsi).', positions: ['1. Il cuore del dilemma attuale', '2. Energia e sviluppo della Strada A', '3. Conseguenza / esito della Strada A', '4. Energia e sviluppo della Strada B', '5. Conseguenza / esito della Strada B'], diagramHtml: `<div style="display:flex; flex-direction:column; align-items:center; gap:10px;"><div style="display:flex; gap:64px;"><div class="tarot-card-slot"><strong>III</strong><span style="font-size:0.55rem;">Esito A</span></div><div class="tarot-card-slot"><strong>V</strong><span style="font-size:0.55rem;">Esito B</span></div></div><div style="display:flex; gap:34px;"><div class="tarot-card-slot"><strong>II</strong><span style="font-size:0.55rem;">Strada A</span></div><div class="tarot-card-slot"><strong>IV</strong><span style="font-size:0.55rem;">Strada B</span></div></div><div class="tarot-card-slot"><strong>I</strong><span style="font-size:0.55rem;">Scelta</span></div></div>` },
+  { id: 'horseshoe', name: '5. Il Ferro di Cavallo (7 Carte)', cardsCount: 7, when: 'Per analizzare in profondità una situazione complessa con ostacoli e fattori nascosti.', positions: ['1. Passato recente', '2. Situazione presente', '3. Influenze nascoste o inattese', '4. Ostacoli da affrontare', '5. Ambiente e persone intorno a te', '6. Azione migliore da compiere', '7. Esito probabile'], diagramHtml: `<div style="display:grid; grid-template-columns:repeat(5, 52px); gap:8px; justify-items:center; align-items:center;"><div class="tarot-card-slot" style="width:48px; height:76px;"><strong>I</strong></div><div></div><div class="tarot-card-slot" style="width:48px; height:76px;"><strong>IV</strong></div><div></div><div class="tarot-card-slot" style="width:48px; height:76px;"><strong>VII</strong></div><div class="tarot-card-slot" style="width:48px; height:76px;"><strong>II</strong></div><div class="tarot-card-slot" style="width:48px; height:76px;"><strong>III</strong></div><div></div><div class="tarot-card-slot" style="width:48px; height:76px;"><strong>V</strong></div><div class="tarot-card-slot" style="width:48px; height:76px;"><strong>VI</strong></div></div>` },
+  { id: 'celtic', name: '6. La Croce Celtica (10 Carte)', cardsCount: 10, when: 'La stesura tradizionale più completa per una visione totale di una grande questione di vita.', positions: ['1. Il Presente (il cuore della questione)', '2. L’Ostacolo / Ciò che attraversa la situazione', '3. La Radice (inconscio e base del problema)', '4. Il Passato recente che sta sfumando', '5. Il Coronamento (ciò a cui aspiri / potenziale)', '6. Il Futuro immediato', '7. Tu stessa (atteggiamento ed energia personale)', '8. L’Ambiente esterno e gli altri', '9. Speranze e timori', '10. Sintesi ed esito finale'], diagramHtml: `<div style="display:flex; gap:20px; align-items:center; justify-content:center;"><div style="display:grid; grid-template-columns:repeat(3, 52px); gap:6px; justify-items:center; align-items:center;"><div></div><div class="tarot-card-slot" style="width:46px; height:72px;"><strong>V</strong></div><div></div><div class="tarot-card-slot" style="width:46px; height:72px;"><strong>IV</strong></div><div style="position:relative; width:46px; height:72px;"><div class="tarot-card-slot" style="width:46px; height:72px;"><strong>I</strong></div><div class="tarot-card-slot crossed" style="width:42px; height:64px; position:absolute; top:4px; left:2px;"><strong>II</strong></div></div><div class="tarot-card-slot" style="width:46px; height:72px;"><strong>VI</strong></div><div></div><div class="tarot-card-slot" style="width:46px; height:72px;"><strong>III</strong></div><div></div></div><div style="display:flex; flex-direction:column; gap:5px;"><div class="tarot-card-slot" style="width:44px; height:56px;"><strong>X</strong></div><div class="tarot-card-slot" style="width:44px; height:56px;"><strong>IX</strong></div><div class="tarot-card-slot" style="width:44px; height:56px;"><strong>VIII</strong></div><div class="tarot-card-slot" style="width:44px; height:56px;"><strong>VII</strong></div></div></div>` }
 ];
 
 let activeSpreadId = 'ppf';
@@ -1010,33 +715,14 @@ window.drawTarotCards = function(count = 1, spreadId = null) {
 };
 
 // ==========================================
-// 5. TIMER STUDIO & MEDITAZIONE + 6 RADIO + YOUTUBE
+// 5A. TIMER STUDIO (3 MODALITÀ: POMODORO 25/5×5->15, DEEP 50/15, CUSTOM)
 // ==========================================
-let timerMode = 'study';
-let timerSecondsLeft = 25 * 60;
-let timerInterval = null;
-let timerRunning = false;
-
-const TIMER_CONFIG = {
-  study: {
-    kicker: 'SESSIONE DI STUDIO • FOCUS',
-    guidance: 'Scegli un blocco di tempo, avvia la radio in sottofondo e concentrati su un solo obiettivo.',
-    presets: [
-      { label: '15 min (Micro-start)', mins: 15 },
-      { label: '25 min (Pomodoro)', mins: 25 },
-      { label: '50 min (Deep Work)', mins: 50 }
-    ]
-  },
-  meditate: {
-    kicker: 'MEDITAZIONE & RESPIRO • CALMA',
-    guidance: 'Chiudi gli occhi, rallenta il respiro e lascia andare il rumore mentale. Al termine suonerà una campana dolce.',
-    presets: [
-      { label: '5 min (Reset)', mins: 5 },
-      { label: '10 min (Calma)', mins: 10 },
-      { label: '20 min (Profonda)', mins: 20 }
-    ]
-  }
-};
+let studyPreset = 'pomodoro';
+let studyPhase = 'work'; // 'work' | 'short_break' | 'long_break'
+let studyCycleCount = 1;
+let studySecondsLeft = 25 * 60;
+let studyInterval = null;
+let studyRunning = false;
 
 function playSoftBell() {
   try {
@@ -1046,95 +732,192 @@ function playSoftBell() {
     osc.type = 'sine';
     osc.frequency.setValueAtTime(528, ctx.currentTime);
     gain.gain.setValueAtTime(0.18, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2.5);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2.4);
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start();
-    osc.stop(ctx.currentTime + 2.5);
+    osc.stop(ctx.currentTime + 2.4);
   } catch (e) {}
 }
 
-function updateTimerDisplay() {
-  const el = document.getElementById('focus-timer-clock');
-  if (!el) return;
-  const mins = String(Math.floor(timerSecondsLeft / 60)).padStart(2, '0');
-  const secs = String(timerSecondsLeft % 60).padStart(2, '0');
-  el.textContent = `${mins}:${secs}`;
-}
+window.syncCustomStudyInputs = function() {
+  const sInp = document.getElementById('custom-study-mins');
+  const bInp = document.getElementById('custom-break-mins');
+  if (sInp && typeof customStudySettings !== 'undefined') sInp.value = customStudySettings.study || 35;
+  if (bInp && typeof customStudySettings !== 'undefined') bInp.value = customStudySettings.break || 10;
+};
 
-window.setTimerMode = function(mode) {
-  timerMode = mode;
-  clearInterval(timerInterval);
-  timerRunning = false;
-  const startBtn = document.getElementById('timer-start-btn');
-  if (startBtn) startBtn.textContent = 'Avvia Sessione';
+function updateStudyUI() {
+  const clockEl = document.getElementById('study-timer-clock');
+  const badgeEl = document.getElementById('study-cycle-badge');
+  const kickerEl = document.getElementById('study-phase-kicker');
+  const guideEl = document.getElementById('study-guidance-text');
 
-  document.getElementById('mode-study-btn')?.classList.toggle('active', mode === 'study');
-  document.getElementById('mode-meditate-btn')?.classList.toggle('active', mode === 'meditate');
-
-  const cfg = TIMER_CONFIG[mode];
-  document.getElementById('timer-mode-kicker').textContent = cfg.kicker;
-  document.getElementById('timer-guidance-text').textContent = cfg.guidance;
-
-  const presetsEl = document.getElementById('timer-presets');
-  if (presetsEl) {
-    presetsEl.innerHTML = cfg.presets.map((p, idx) => `
-      <button class="filter-chip ${idx === 1 ? 'active' : ''}" onclick="setTimerPreset(this, ${p.mins})">${p.label}</button>
-    `).join('');
+  if (clockEl) {
+    const mins = String(Math.floor(studySecondsLeft / 60)).padStart(2, '0');
+    const secs = String(studySecondsLeft % 60).padStart(2, '0');
+    clockEl.textContent = `${mins}:${secs}`;
   }
 
-  timerSecondsLeft = cfg.presets[1].mins * 60;
-  updateTimerDisplay();
+  if (studyPreset === 'pomodoro') {
+    if (badgeEl) badgeEl.textContent = `Pomodoro • Ciclo ${studyCycleCount} / 5`;
+    if (studyPhase === 'work') {
+      if (kickerEl) kickerEl.textContent = `FASE DI STUDIO • CICLO ${studyCycleCount} DI 5`;
+      if (guideEl) guideEl.textContent = '25 minuti di studio concentrato, seguiti da 5 minuti di pausa. Dopo 5 cicli avrai una pausa lunga di 15 minuti.';
+    } else if (studyPhase === 'short_break') {
+      if (kickerEl) kickerEl.textContent = `PAUSA BREVE (5 MIN) • DOPO CICLO ${studyCycleCount}`;
+      if (guideEl) guideEl.textContent = 'Alzati, bevi un sorso d’acqua e riposa gli occhi per 5 minuti prima del prossimo ciclo.';
+    } else {
+      if (kickerEl) kickerEl.textContent = `PAUSA LUNGA (15 MIN) • 5 CICLI COMPLETATI!`;
+      if (guideEl) guideEl.textContent = 'Hai completato tutti e 5 i cicli Pomodoro! Rilassati 15 minuti prima di ricominciare.';
+    }
+  } else if (studyPreset === 'deep') {
+    if (badgeEl) badgeEl.textContent = `Deep Work • Ciclo ${studyCycleCount}`;
+    if (studyPhase === 'work') {
+      if (kickerEl) kickerEl.textContent = `DEEP WORK • 50 MINUTI DI STUDIO`;
+      if (guideEl) guideEl.textContent = '50 minuti di immersione profonda, seguiti sempre da 15 minuti di pausa rigenerante.';
+    } else {
+      if (kickerEl) kickerEl.textContent = `PAUSA DEEP WORK • 15 MINUTI`;
+      if (guideEl) guideEl.textContent = 'Pausa di 15 minuti: stacca completamente dalla scrivania.';
+    }
+  } else {
+    const sMin = customStudySettings.study || 35;
+    const bMin = customStudySettings.break || 10;
+    if (badgeEl) badgeEl.textContent = `Personalizzato (${sMin}m / ${bMin}m)`;
+    if (studyPhase === 'work') {
+      if (kickerEl) kickerEl.textContent = `STUDIO PERSONALIZZATO • ${sMin} MINUTI`;
+      if (guideEl) guideEl.textContent = `Sessione personalizzata da ${sMin} minuti di studio e ${bMin} minuti di pausa (salvata automaticamente).`;
+    } else {
+      if (kickerEl) kickerEl.textContent = `PAUSA PERSONALIZZATA • ${bMin} MINUTI`;
+      if (guideEl) guideEl.textContent = `Pausa personalizzata di ${bMin} minuti.`;
+    }
+  }
+}
+
+window.selectStudyPreset = function(preset) {
+  studyPreset = preset;
+  clearInterval(studyInterval);
+  studyRunning = false;
+  studyPhase = 'work';
+  studyCycleCount = 1;
+
+  const startBtn = document.getElementById('study-start-btn');
+  if (startBtn) startBtn.textContent = 'Avvia Studio';
+
+  document.getElementById('study-preset-pomodoro')?.classList.toggle('active', preset === 'pomodoro');
+  document.getElementById('study-preset-deep')?.classList.toggle('active', preset === 'deep');
+  document.getElementById('study-preset-custom')?.classList.toggle('active', preset === 'custom');
+
+  const customForm = document.getElementById('custom-study-form');
+  if (customForm) customForm.style.display = preset === 'custom' ? 'flex' : 'none';
+
+  if (preset === 'pomodoro') studySecondsLeft = 25 * 60;
+  else if (preset === 'deep') studySecondsLeft = 50 * 60;
+  else studySecondsLeft = (customStudySettings.study || 35) * 60;
+
+  syncCustomStudyInputs();
+  updateStudyUI();
 };
 
-window.setTimerPreset = function(btn, mins) {
-  clearInterval(timerInterval);
-  timerRunning = false;
-  const startBtn = document.getElementById('timer-start-btn');
-  if (startBtn) startBtn.textContent = 'Avvia Sessione';
-  document.querySelectorAll('#timer-presets .filter-chip').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  timerSecondsLeft = mins * 60;
-  updateTimerDisplay();
-};
+document.getElementById('custom-study-form')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const sVal = parseInt(document.getElementById('custom-study-mins').value, 10) || 35;
+  const bVal = parseInt(document.getElementById('custom-break-mins').value, 10) || 10;
+  customStudySettings = { study: sVal, break: bVal };
+  localStorage.setItem('bloom_custom_study', JSON.stringify(customStudySettings));
+  if (typeof saveCloudBackupToDrive === 'function') await saveCloudBackupToDrive();
+  selectStudyPreset('custom');
+});
 
-window.toggleFocusTimer = function() {
-  const startBtn = document.getElementById('timer-start-btn');
-  if (timerRunning) {
-    clearInterval(timerInterval);
-    timerRunning = false;
+function advanceStudyPhase(notifyUser = true) {
+  playSoftBell();
+  if (studyPreset === 'pomodoro') {
+    if (studyPhase === 'work') {
+      if (studyCycleCount < 5) {
+        studyPhase = 'short_break';
+        studySecondsLeft = 5 * 60;
+        if (notifyUser) alert(`Ciclo ${studyCycleCount}/5 completato! Partono 5 minuti di pausa.`);
+      } else {
+        studyPhase = 'long_break';
+        studySecondsLeft = 15 * 60;
+        if (notifyUser) alert('5 cicli Pomodoro completati! Partono 15 minuti di pausa lunga.');
+      }
+    } else if (studyPhase === 'short_break') {
+      studyCycleCount++;
+      studyPhase = 'work';
+      studySecondsLeft = 25 * 60;
+      if (notifyUser) alert(`Pausa terminata! Inizia il ciclo ${studyCycleCount} di 5 (25 minuti).`);
+    } else {
+      studyCycleCount = 1;
+      studyPhase = 'work';
+      studySecondsLeft = 25 * 60;
+      if (notifyUser) alert('Pausa lunga terminata! Nuovo ciclo Pomodoro 1/5 pronto.');
+    }
+  } else if (studyPreset === 'deep') {
+    if (studyPhase === 'work') {
+      studyPhase = 'short_break';
+      studySecondsLeft = 15 * 60;
+      if (notifyUser) alert('50 minuti di Deep Work completati! Partono 15 minuti di pausa.');
+    } else {
+      studyCycleCount++;
+      studyPhase = 'work';
+      studySecondsLeft = 50 * 60;
+      if (notifyUser) alert('Pausa terminata! Nuovo blocco Deep Work da 50 minuti.');
+    }
+  } else {
+    const sMin = customStudySettings.study || 35;
+    const bMin = customStudySettings.break || 10;
+    if (studyPhase === 'work') {
+      studyPhase = 'short_break';
+      studySecondsLeft = bMin * 60;
+      if (notifyUser) alert(`Studio completato! Partono ${bMin} minuti di pausa.`);
+    } else {
+      studyCycleCount++;
+      studyPhase = 'work';
+      studySecondsLeft = sMin * 60;
+      if (notifyUser) alert(`Pausa terminata! Riprendi lo studio per ${sMin} minuti.`);
+    }
+  }
+  updateStudyUI();
+}
+
+window.toggleStudyTimer = function() {
+  const startBtn = document.getElementById('study-start-btn');
+  if (studyRunning) {
+    clearInterval(studyInterval);
+    studyRunning = false;
     if (startBtn) startBtn.textContent = 'Riprendi';
     return;
   }
-
-  if (timerMode === 'meditate') playSoftBell();
-  timerRunning = true;
+  studyRunning = true;
   if (startBtn) startBtn.textContent = 'Pausa';
-
-  timerInterval = setInterval(() => {
-    if (timerSecondsLeft > 0) {
-      timerSecondsLeft--;
-      updateTimerDisplay();
+  studyInterval = setInterval(() => {
+    if (studySecondsLeft > 0) {
+      studySecondsLeft--;
+      updateStudyUI();
     } else {
-      clearInterval(timerInterval);
-      timerRunning = false;
-      if (startBtn) startBtn.textContent = 'Avvia Sessione';
-      playSoftBell();
-      alert(timerMode === 'study' ? 'Sessione di studio completata! Fai una piccola pausa.' : 'Meditazione completata. Bentornata nel presente.');
+      advanceStudyPhase(true);
     }
   }, 1000);
 };
 
-window.resetFocusTimer = function() {
-  setTimerMode(timerMode);
+window.skipStudyPhase = function() {
+  advanceStudyPhase(false);
 };
 
+window.resetStudyTimer = function() {
+  selectStudyPreset(studyPreset);
+};
+
+// ==========================================
+// 5B. 6 RADIO STUDIO & PLAYLIST YOUTUBE
+// ==========================================
 const RADIO_STATIONS = [
   { name: '1. Lofi Girl • Beats to Study', sub: 'Live 24/7 Studio', embed: 'https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=1&rel=0' },
   { name: '2. Dark Academia Classical', sub: 'Pianoforte & Archi Notturni', embed: 'https://www.youtube.com/embed/4Tr0otuiQuU?autoplay=1&rel=0' },
   { name: '3. Pioggia & Camino Scoppiettante', sub: 'Suoni Ambient Rilassanti', embed: 'https://www.youtube.com/embed/mPZkdNFkNps?autoplay=1&rel=0' },
   { name: '4. Synthwave & Chill Beats', sub: 'Focus Serale & Coding', embed: 'https://www.youtube.com/embed/4xDzrJKXOOY?autoplay=1&rel=0' },
-  { name: '5. Meditazione 432Hz • Campane', sub: 'Rilassamento & Respiro', embed: 'https://www.youtube.com/embed/1ZYbU82GVz4?autoplay=1&rel=0' },
+  { name: '5. Brown Noise & Pioggia Profonda', sub: 'Zero Distrazioni ADHD', embed: 'https://www.youtube.com/embed/RqzGzwTY-6w?autoplay=1&rel=0' },
   { name: '6. Vintage Rainy Jazz Café', sub: 'Atmosfera Caffetteria', embed: 'https://www.youtube.com/embed/DSGyEsJ17cI?autoplay=1&rel=0' }
 ];
 
@@ -1163,12 +946,8 @@ function parseYouTubeEmbedUrl(rawUrl) {
     if (listId) return `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(listId)}&autoplay=1`;
 
     let videoId = url.searchParams.get('v');
-    if (!videoId && url.hostname.includes('youtu.be')) {
-      videoId = url.pathname.replace('/', '');
-    }
-    if (!videoId && url.pathname.includes('/live/')) {
-      videoId = url.pathname.split('/live/')[1]?.split('/')[0];
-    }
+    if (!videoId && url.hostname.includes('youtu.be')) videoId = url.pathname.replace('/', '');
+    if (!videoId && url.pathname.includes('/live/')) videoId = url.pathname.split('/live/')[1]?.split('/')[0];
     if (videoId) return `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
   } catch (e) {}
   return null;
@@ -1187,6 +966,123 @@ document.getElementById('custom-yt-form')?.addEventListener('submit', (e) => {
   if (iframe) iframe.src = embed;
   input.value = '';
 });
+
+// ==========================================
+// 5C. MEDITAZIONE SEPARATA (3 MODALITÀ + TRACCIA RILASSANTE DEDICATA)
+// ==========================================
+const MEDITATION_MODES = {
+  reset: {
+    mins: 5,
+    badge: 'Campane 432Hz',
+    kicker: 'MEDITAZIONE RESET • 5 MINUTI',
+    guidance: 'Chiudi gli occhi, appoggia i piedi a terra e fai respiri lenti (4 secondi inspiro, 6 secondi espiro) per sciogliere lo stress immediato.',
+    trackTitle: 'Campane Tibetane & Frequenza 432Hz',
+    trackDesc: 'Suono cristallino a 432Hz abbinato alla modalità Reset di 5 minuti per azzerare il sovraccarico mentale.',
+    embed: 'https://www.youtube.com/embed/1ZYbU82GVz4?rel=0',
+    embedAutoplay: 'https://www.youtube.com/embed/1ZYbU82GVz4?autoplay=1&rel=0'
+  },
+  calma: {
+    mins: 10,
+    badge: 'Pioggia & Foresta',
+    kicker: 'MEDITAZIONE CALMA • 10 MINUTI',
+    guidance: 'Immagina di camminare in un bosco silenzioso sotto una pioggia leggera. Ad ogni espiro lascia scivolare via le tensioni dalle spalle.',
+    trackTitle: 'Pioggia Dolce nella Foresta Notturna',
+    trackDesc: 'Suoni naturali di pioggia e vento tra gli alberi abbinati alla modalità Calma di 10 minuti.',
+    embed: 'https://www.youtube.com/embed/q76bMs-NwRk?rel=0',
+    embedAutoplay: 'https://www.youtube.com/embed/q76bMs-NwRk?autoplay=1&rel=0'
+  },
+  profonda: {
+    mins: 20,
+    badge: 'Deep Ether Ambient',
+    kicker: 'MEDITAZIONE PROFONDA • 20 MINUTI',
+    guidance: 'Rilassa ogni muscolo dalla fronte fino ai piedi. Resta in ascolto silenzioso del respiro e delle intuizioni che emergono.',
+    trackTitle: 'Musica Meditativa Profonda & Onde Theta',
+    trackDesc: 'Atmosfera eterea lenta abbinata alla modalità Profonda di 20 minuti per introspezione e visualizzazione.',
+    embed: 'https://www.youtube.com/embed/lFcSrYw-ARY?rel=0',
+    embedAutoplay: 'https://www.youtube.com/embed/lFcSrYw-ARY?autoplay=1&rel=0'
+  }
+};
+
+let activeMedMode = 'reset';
+let medSecondsLeft = 5 * 60;
+let medInterval = null;
+let medRunning = false;
+
+function updateMedDisplay() {
+  const el = document.getElementById('med-timer-clock');
+  if (!el) return;
+  const mins = String(Math.floor(medSecondsLeft / 60)).padStart(2, '0');
+  const secs = String(medSecondsLeft % 60).padStart(2, '0');
+  el.textContent = `${mins}:${secs}`;
+}
+
+window.selectMeditationMode = function(modeKey, autoPlayTrack = false) {
+  activeMedMode = modeKey;
+  clearInterval(medInterval);
+  medRunning = false;
+
+  const startBtn = document.getElementById('med-start-btn');
+  if (startBtn) startBtn.textContent = 'Inizia Meditazione';
+
+  document.getElementById('med-mode-reset')?.classList.toggle('active', modeKey === 'reset');
+  document.getElementById('med-mode-calma')?.classList.toggle('active', modeKey === 'calma');
+  document.getElementById('med-mode-profonda')?.classList.toggle('active', modeKey === 'profonda');
+
+  const cfg = MEDITATION_MODES[modeKey];
+  medSecondsLeft = cfg.mins * 60;
+  updateMedDisplay();
+
+  const badgeEl = document.getElementById('med-sound-badge');
+  const kickerEl = document.getElementById('med-kicker');
+  const guideEl = document.getElementById('med-guidance-text');
+  const trackTitleEl = document.getElementById('med-track-title');
+  const trackDescEl = document.getElementById('med-track-desc');
+  const iframe = document.getElementById('meditation-yt-iframe');
+
+  if (badgeEl) badgeEl.textContent = cfg.badge;
+  if (kickerEl) kickerEl.textContent = cfg.kicker;
+  if (guideEl) guideEl.textContent = cfg.guidance;
+  if (trackTitleEl) trackTitleEl.textContent = cfg.trackTitle;
+  if (trackDescEl) trackDescEl.textContent = cfg.trackDesc;
+  if (iframe) iframe.src = autoPlayTrack ? cfg.embedAutoplay : cfg.embed;
+};
+
+window.toggleMedTimer = function() {
+  const startBtn = document.getElementById('med-start-btn');
+  if (medRunning) {
+    clearInterval(medInterval);
+    medRunning = false;
+    if (startBtn) startBtn.textContent = 'Riprendi';
+    return;
+  }
+
+  playSoftBell();
+  const cfg = MEDITATION_MODES[activeMedMode];
+  const iframe = document.getElementById('meditation-yt-iframe');
+  if (iframe && !iframe.src.includes('autoplay=1')) {
+    iframe.src = cfg.embedAutoplay;
+  }
+
+  medRunning = true;
+  if (startBtn) startBtn.textContent = 'Pausa';
+
+  medInterval = setInterval(() => {
+    if (medSecondsLeft > 0) {
+      medSecondsLeft--;
+      updateMedDisplay();
+    } else {
+      clearInterval(medInterval);
+      medRunning = false;
+      if (startBtn) startBtn.textContent = 'Inizia Meditazione';
+      playSoftBell();
+      alert('Meditazione completata. Bentornata nel presente.');
+    }
+  }, 1000);
+};
+
+window.resetMedTimer = function() {
+  selectMeditationMode(activeMedMode, false);
+};
 
 // ==========================================
 // 6. LIBRERIA, WATCHLIST & MEDIA TRACKER
@@ -1248,13 +1144,14 @@ function renderMediaList() {
 }
 
 // ==========================================
-// INIZIALIZZAZIONE MODULI GRIMORIO & FOCUS
+// INIZIALIZZAZIONE MODULI GRIMORIO, STUDIO & MEDITAZIONE
 // ==========================================
 renderLunarSection();
 renderCorrespondences();
 renderRituals();
 renderTarotSpreads();
 renderTarotDeck();
-setTimerMode('study');
+selectStudyPreset('pomodoro');
 renderRadioStations();
+selectMeditationMode('reset', false);
 renderMediaList();

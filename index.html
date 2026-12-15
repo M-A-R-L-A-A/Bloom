@@ -48,8 +48,11 @@
         <li data-tab="calendari" data-label="Calendari">
           <img src="assets/img/calendari.jpg" alt="" class="nav-thumb" /> Calendari
         </li>
-        <li data-tab="focus" data-label="Focus & Radio">
-          <img src="assets/img/oggi.jpg" alt="" class="nav-thumb" /> Focus &amp; Radio
+        <li data-tab="studio" data-label="Studio & Radio">
+          <img src="assets/img/oggi.jpg" alt="" class="nav-thumb" /> Studio &amp; Radio
+        </li>
+        <li data-tab="meditazione" data-label="Meditazione">
+          <img src="assets/img/ciclo.jpg" alt="" class="nav-thumb" /> Meditazione
         </li>
         <li data-tab="grimorio" data-label="Grimorio & Tarocchi">
           <img src="assets/img/diario.jpg" alt="" class="nav-thumb" /> Grimorio &amp; Tarocchi
@@ -93,7 +96,7 @@
             <div class="flip-clock">
               <div class="flip-unit">
                 <div class="flip-card" id="flip-hours">00</div>
-                <span class="flip-label">ORE</span>
+                <span class="flip-label" id="flip-hours-label">ORE</span>
               </div>
               <span class="flip-sep">:</span>
               <div class="flip-unit">
@@ -103,7 +106,7 @@
               <span class="flip-sep">:</span>
               <div class="flip-unit small">
                 <div class="flip-card" id="flip-seconds">00</div>
-                <span class="flip-label">SEC</span>
+                <span class="flip-label" id="flip-ampm-label">SEC</span>
               </div>
             </div>
 
@@ -144,7 +147,7 @@
             <div class="card">
               <div class="card-header">
                 <div class="title-with-img">
-                  <img src="assets/img/diario.jpg" alt="" class="widget-thumb" />
+                  <img src="assets/img/ciclo.jpg" alt="" class="widget-thumb" />
                   <h3>Ritmo &amp; Ciclo</h3>
                 </div>
                 <span class="badge" id="home-cycle-badge">Imposta data</span>
@@ -204,11 +207,17 @@
                 <button class="filter-chip" data-cal="verifica">Compiti &amp; Verifiche</button>
                 <button class="filter-chip" data-cal="celtico">☽ Calendario Celtico</button>
               </div>
-              <div class="view-switcher" id="standard-view-switcher">
-                <button class="view-btn active" data-view="week7">7 Giorni</button>
-                <button class="view-btn" data-view="week5">5 Giorni</button>
-                <button class="view-btn" data-view="month">Mensile</button>
-                <button class="view-btn" data-view="exams">Lista Verifiche</button>
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+                <div class="view-switcher" id="standard-view-switcher">
+                  <button class="view-btn active" data-view="week7">7 Giorni</button>
+                  <button class="view-btn" data-view="week5">5 Giorni</button>
+                  <button class="view-btn" data-view="month">Mensile</button>
+                  <button class="view-btn" data-view="exams">Lista Verifiche</button>
+                </div>
+                <div class="view-switcher">
+                  <button type="button" class="view-btn active" id="fmt-24h-btn" onclick="setClockFormat(true)">24h</button>
+                  <button type="button" class="view-btn" id="fmt-12h-btn" onclick="setClockFormat(false)">12h</button>
+                </div>
               </div>
             </div>
           </div>
@@ -225,7 +234,14 @@
           <form id="add-event-form" class="add-event-bar">
             <input type="text" id="ev-title" placeholder="Nuovo evento, verifica o impegno..." required />
             <input type="date" id="ev-date" required />
-            <input type="time" id="ev-time" />
+            <div style="display:flex; align-items:center; gap:0.35rem;">
+              <span class="muted-text" style="font-size:0.78rem;">Inizio:</span>
+              <input type="time" id="ev-time" />
+            </div>
+            <div style="display:flex; align-items:center; gap:0.35rem;">
+              <span class="muted-text" style="font-size:0.78rem;">Fine:</span>
+              <input type="time" id="ev-end-time" />
+            </div>
             <select id="ev-type">
               <option value="scuola">Scuola</option>
               <option value="verifica">Verifica / Interrogazione</option>
@@ -239,34 +255,49 @@
       </section>
 
       <!-- =====================================
-           SCHEDA 3: FOCUS STUDIO, MEDITAZIONE & RADIO
+           SCHEDA 3A: STUDIO & RADIO
            ===================================== -->
-      <section id="tab-focus" class="tab-content">
+      <section id="tab-studio" class="tab-content">
         <div class="dashboard-grid">
           <div class="card">
-            <div class="card-header">
+            <div class="card-header wrap-header">
               <div>
-                <span class="kicker">TEMPO SACRO &amp; CONCENTRAZIONE</span>
-                <h2>Timer Studio &amp; Meditazione</h2>
+                <span class="kicker">POMODORO &amp; DEEP WORK</span>
+                <h2>Timer Studio</h2>
               </div>
-              <div class="view-switcher">
-                <button type="button" id="mode-study-btn" class="view-btn active" onclick="setTimerMode('study')">Studio</button>
-                <button type="button" id="mode-meditate-btn" class="view-btn" onclick="setTimerMode('meditate')">Meditazione</button>
-              </div>
+              <span class="badge" id="study-cycle-badge">Pomodoro • Ciclo 1 / 5</span>
             </div>
 
+            <div class="calendar-filters" style="margin-bottom:1rem;">
+              <button type="button" class="filter-chip active" id="study-preset-pomodoro" onclick="selectStudyPreset('pomodoro')">1. 25m Studio / 5m Pausa (×5 → 15m)</button>
+              <button type="button" class="filter-chip" id="study-preset-deep" onclick="selectStudyPreset('deep')">2. 50m Studio / 15m Pausa</button>
+              <button type="button" class="filter-chip" id="study-preset-custom" onclick="selectStudyPreset('custom')">3. Personalizzato</button>
+            </div>
+
+            <!-- Box impostazioni timer personalizzato -->
+            <form id="custom-study-form" class="add-event-bar" style="display:none; margin-bottom:1rem;">
+              <div style="display:flex; align-items:center; gap:0.4rem; flex:1;">
+                <span class="muted-text" style="font-size:0.82rem;">Studio (min):</span>
+                <input type="number" id="custom-study-mins" min="1" max="180" value="35" style="width:85px;" required />
+              </div>
+              <div style="display:flex; align-items:center; gap:0.4rem; flex:1;">
+                <span class="muted-text" style="font-size:0.82rem;">Pausa (min):</span>
+                <input type="number" id="custom-break-mins" min="1" max="60" value="10" style="width:85px;" required />
+              </div>
+              <button type="submit" class="btn-soft">Salva &amp; Applica</button>
+            </form>
+
             <div class="timer-display-box">
-              <span class="kicker" id="timer-mode-kicker">SESSIONE DI STUDIO • FOCUS</span>
-              <div class="timer-big-digits" id="focus-timer-clock">25:00</div>
-              <p id="timer-guidance-text" class="muted-text" style="max-width:460px; margin:0 auto 1.2rem;">
-                Scegli un blocco di tempo, avvia la radio in sottofondo e concentrati su un solo obiettivo.
+              <span class="kicker" id="study-phase-kicker">FASE DI STUDIO • CICLO 1 DI 5</span>
+              <div class="timer-big-digits" id="study-timer-clock">25:00</div>
+              <p id="study-guidance-text" class="muted-text" style="max-width:460px; margin:0 auto 1.2rem;">
+                25 minuti di studio concentrato, seguiti da 5 minuti di pausa. Dopo 5 cicli avrai una pausa lunga di 15 minuti.
               </p>
 
-              <div id="timer-presets" class="calendar-filters" style="justify-content:center; margin-bottom:1.3rem;"></div>
-
               <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
-                <button type="button" id="timer-start-btn" class="btn-primary" onclick="toggleFocusTimer()">Avvia Sessione</button>
-                <button type="button" class="btn-soft" onclick="resetFocusTimer()">Azzera</button>
+                <button type="button" id="study-start-btn" class="btn-primary" onclick="toggleStudyTimer()">Avvia Studio</button>
+                <button type="button" class="btn-soft" onclick="skipStudyPhase()">Salta Fase</button>
+                <button type="button" class="btn-soft" onclick="resetStudyTimer()">Azzera</button>
               </div>
             </div>
           </div>
@@ -274,12 +305,12 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <span class="kicker">ATMOSFERA SONORA</span>
-                <h2>Radio &amp; Playlist YouTube</h2>
+                <span class="kicker">ATMOSFERA SONORA STUDIO</span>
+                <h2>6 Radio &amp; Playlist YouTube</h2>
               </div>
             </div>
 
-            <p class="muted-text" style="margin-bottom:0.85rem;">Scegli una delle 6 stazioni pronte oppure incolla la tua playlist YouTube:</p>
+            <p class="muted-text" style="margin-bottom:0.85rem;">Scegli una delle 6 radio pronte oppure incolla la tua playlist YouTube:</p>
             <div id="radio-stations-grid" class="radio-grid" style="margin-bottom:1rem;"></div>
 
             <form id="custom-yt-form" class="add-task-form" style="margin-bottom:1rem;">
@@ -292,6 +323,64 @@
                 id="bloom-yt-iframe"
                 src="https://www.youtube.com/embed/jfKfPfyJRdk?rel=0"
                 title="Bloom Radio Player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+           SCHEDA 3B: MEDITAZIONE GUIDATA & SUONI
+           ===================================== -->
+      <section id="tab-meditazione" class="tab-content">
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header wrap-header">
+              <div>
+                <span class="kicker">RESPIRO, PRESENZA &amp; QUIETE</span>
+                <h2>Spazio Meditazione</h2>
+              </div>
+              <span class="badge" id="med-sound-badge">Campane 432Hz</span>
+            </div>
+
+            <div class="calendar-filters" style="margin-bottom:1.1rem;">
+              <button type="button" class="filter-chip active" id="med-mode-reset" onclick="selectMeditationMode('reset')">Reset (5 min)</button>
+              <button type="button" class="filter-chip" id="med-mode-calma" onclick="selectMeditationMode('calma')">Calma (10 min)</button>
+              <button type="button" class="filter-chip" id="med-mode-profonda" onclick="selectMeditationMode('profonda')">Profonda (20 min)</button>
+            </div>
+
+            <div class="timer-display-box">
+              <span class="kicker" id="med-kicker">MEDITAZIONE RESET • 5 MINUTI</span>
+              <div class="timer-big-digits" id="med-timer-clock">05:00</div>
+              <p id="med-guidance-text" class="muted-text" style="max-width:480px; margin:0 auto 1.2rem; line-height:1.55;">
+                Chiudi gli occhi, appoggia i piedi a terra e fai respiri lenti (4 secondi inspiro, 6 secondi espiro) accompagnati dalle campane tibetane.
+              </p>
+
+              <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+                <button type="button" id="med-start-btn" class="btn-primary" onclick="toggleMedTimer()">Inizia Meditazione</button>
+                <button type="button" class="btn-soft" onclick="resetMedTimer()">Azzera</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="kicker">SOTTOFONDO DEDICATO ALLA MODALITÀ</span>
+                <h2 id="med-track-title">Campane Tibetane &amp; Frequenza 432Hz</h2>
+              </div>
+            </div>
+            <p id="med-track-desc" class="muted-text" style="margin-bottom:1rem;">
+              Ogni modalità di meditazione carica automaticamente la sua traccia sonora rilassante dedicata. Premi play o avvia il timer.
+            </p>
+            <div class="yt-player-frame">
+              <iframe
+                id="meditation-yt-iframe"
+                src="https://www.youtube.com/embed/1ZYbU82GVz4?rel=0"
+                title="Bloom Meditation Audio"
                 frameborder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen>
@@ -506,7 +595,7 @@
           <div class="card">
             <div class="card-header">
               <div class="title-with-img">
-                <img src="assets/img/diario.jpg" alt="" class="section-thumb" />
+                <img src="assets/img/ciclo.jpg" alt="" class="section-thumb" />
                 <div>
                   <span class="kicker">CYCLE SYNCING</span>
                   <h2>Monitoraggio Ciclo</h2>
@@ -590,9 +679,16 @@
       <p id="modal-slot-label" class="muted-text" style="margin-bottom:1rem; font-size:0.85rem;"></p>
       <form id="quick-event-form" style="display:flex; flex-direction:column; gap:0.75rem;">
         <input type="text" id="q-ev-title" placeholder="Es. Interrogazione Storia, Palestra..." required />
+        <input type="date" id="q-ev-date" required />
         <div style="display:flex; gap:0.5rem;">
-          <input type="date" id="q-ev-date" required style="flex:1;" />
-          <input type="time" id="q-ev-time" style="width:115px;" />
+          <div style="flex:1;">
+            <span class="muted-text" style="font-size:0.75rem; display:block; margin-bottom:3px;">Ora Inizio:</span>
+            <input type="time" id="q-ev-time" style="width:100%;" />
+          </div>
+          <div style="flex:1;">
+            <span class="muted-text" style="font-size:0.75rem; display:block; margin-bottom:3px;">Ora Fine:</span>
+            <input type="time" id="q-ev-end-time" style="width:100%;" />
+          </div>
         </div>
         <select id="q-ev-type">
           <option value="scuola">Scuola</option>

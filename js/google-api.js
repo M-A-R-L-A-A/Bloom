@@ -325,7 +325,7 @@ async function syncGoogleCalendars() {
   }
 }
 
-async function createGoogleCalendarEvent(title, dateStr, timeStr, type) {
+async function createGoogleCalendarEvent(title, dateStr, timeStr, type, endTimeStr = null) {
   if (!isUserAuthenticated || !gapi.client.getToken()) return false;
   try {
     const calListRes = await gapi.client.calendar.calendarList.list();
@@ -351,7 +351,9 @@ async function createGoogleCalendarEvent(title, dateStr, timeStr, type) {
     const resource = { summary: title };
     if (timeStr) {
       const startObj = new Date(`${dateStr}T${timeStr}:00`);
-      const endObj = new Date(startObj.getTime() + 60 * 60 * 1000);
+      const endObj = endTimeStr
+        ? new Date(`${dateStr}T${endTimeStr}:00`)
+        : new Date(startObj.getTime() + 60 * 60 * 1000);
       resource.start = { dateTime: startObj.toISOString() };
       resource.end = { dateTime: endObj.toISOString() };
     } else {
