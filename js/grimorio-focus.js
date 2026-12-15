@@ -491,6 +491,110 @@ function renderCorrespondences() {
 }
 
 // ==========================================
+// 1C. RUNE DEL FUTHARK ANTICO (DRITTA & ROVESCIA / MERKSTAVE)
+// ==========================================
+const ELDER_FUTHARK_RUNES = [
+  { glyph: 'ᚠ', name: 'Fehu', phon: 'F • Ricchezza', reversible: true, up: 'Abbondanza, energia vitale, nuovi guadagni, fertilità creativa e realizzazione materiale.', rev: 'Perdita di energia, spese avventate, avidità, blocco materiale o stanchezza fisica.' },
+  { glyph: 'ᚢ', name: 'Uruz', phon: 'U • Forza Vitale', reversible: true, up: 'Forza primordiale, salute, coraggio, determinazione fisica e rinascita dopo una prova.', rev: 'Debolezza momentanea, impulsività cieca, testardaggine o energia usata male.' },
+  { glyph: 'ᚦ', name: 'Thurisaz', phon: 'TH • Difesa & Soglia', reversible: true, up: 'Protezione attiva, tagliare ciò che non serve, decisione netta prima di varcare una soglia.', rev: 'Conflitto interiore, reazioni difensive eccessive, sentirsi attaccati o vulnerabili.' },
+  { glyph: 'ᚨ', name: 'Ansuz', phon: 'A • Parola & Saggezza', reversible: true, up: 'Ispirazione, comunicazione chiara, studio brillante, segni dell’universo e guida saggia.', rev: 'Incomprensioni, blocchi nello studio o nel parlare, consigli ingannevoli o mente confusa.' },
+  { glyph: 'ᚱ', name: 'Raidho', phon: 'R • Viaggio & Ritmo', reversible: true, up: 'Movimento, viaggio fisico o interiore, progresso fluido, allineamento al proprio cammino.', rev: 'Ritardi, imprevisti negli spostamenti, sensazione di essere fuori rotta o stallo.' },
+  { glyph: 'ᚲ', name: 'Kenaz', phon: 'K • Torcia & Fuoco', reversible: true, up: 'Chiarezza improvvisa, creatività accesa, passione, talento tecnico e illuminazione.', rev: 'Senso di spegnimento creativo, freddo emotivo, qualcosa che viene nascosto o confusione.' },
+  { glyph: 'ᚷ', name: 'Gebo', phon: 'G • Dono & Scambio', reversible: false, up: 'Dono inatteso, equilibrio nel dare e ricevere, alleanza sincera, armonia nei legami.', rev: 'Runa simmetrica (non si capovolge): in polarità bloccata indica squilibrio tra ciò che dai e ciò che ricevi.' },
+  { glyph: 'ᚹ', name: 'Wunjo', phon: 'W • Gioia & Armonia', reversible: true, up: 'Felicità autentica, successo condiviso, serenità interiore e compimento di un desiderio.', rev: 'Malinconia passeggera, insoddisfazione, difficoltà a godersi il momento presente.' },
+  { glyph: 'ᚺ', name: 'Hagalaz', phon: 'H • Grandine & Rottura', reversible: false, up: 'Evento improvviso che rompe gli schemi vecchi per liberarti; purificazione radicale.', rev: 'Runa simmetrica: indica resistenza al cambiamento necessario o tempesta emotiva da attraversare.' },
+  { glyph: 'ᚾ', name: 'Nauthiz', phon: 'N • Necessità & Resistenza', reversible: true, up: 'Forza interiore nata dal bisogno, pazienza, autodisciplina e capacità di cavarsela.', rev: 'Senso di restrizione, ansia da scarsità, fretta di forzare eventi non ancora maturi.' },
+  { glyph: 'ᛁ', name: 'Isa', phon: 'I • Ghiaccio & Quiete', reversible: false, up: 'Pausa sacra, concentrazione immobile, attesa lucida prima che il ghiaccio si sciolga.', rev: 'Runa simmetrica: in ombra indica blocco prolungato, freddezza emotiva o immobilismo.' },
+  { glyph: 'ᛃ', name: 'Jera', phon: 'J • Raccolto & Cicli', reversible: false, up: 'Raccolto meritato dopo l’impegno, cicli naturali che si compiono a tuo favore, giustizia.', rev: 'Runa simmetrica: impazienza verso i tempi naturali o risultati che richiedono ancora cura.' },
+  { glyph: 'ᛇ', name: 'Eihwaz', phon: 'EI • Tasso & Trasformazione', reversible: false, up: 'Protezione profonda, connessione tra cielo e terra, resilienza e trasformazione spirituale.', rev: 'Runa simmetrica: paura di cambiare pelle o sensazione di essere sospesi tra due fasi.' },
+  { glyph: 'ᛈ', name: 'Perthro', phon: 'P • Mistero & Destino', reversible: true, up: 'Intuito magico, sincronicità, segreti svelati, fiducia nel mistero della vita.', rev: 'Segreti pesanti, rifiuto di accettare l’imprevedibile, disillusioni momentanee.' },
+  { glyph: 'ᛉ', name: 'Algiz', phon: 'Z • Protezione Divina', reversible: true, up: 'Scudo spirituale altissimo, risveglio dell’istinto, protezione da energie esterne.', rev: 'Vulnerabilità energetica, confini personali troppo deboli, bisogno di riposo e centratura.' },
+  { glyph: 'ᛊ', name: 'Sowilo', phon: 'S • Sole & Vittoria', reversible: false, up: 'Luce solare, successo pieno, vitalità, chiarezza mentale e guida sicura.', rev: 'Runa simmetrica: calo di batterie o necessità di non bruciarsi lavorando troppo.' },
+  { glyph: 'ᛏ', name: 'Tiwaz', phon: 'T • Giustizia & Coraggio', reversible: true, up: 'Determinazione, vittoria giusta, lealtà ai propri principi, coraggio e focus.', rev: 'Sforzi mal indirizzati, esitazione, ingiustizia percepita o calo di motivazione.' },
+  { glyph: 'ᛒ', name: 'Berkano', phon: 'B • Betulla & Rinascita', reversible: true, up: 'Nuova nascita, crescita dolce, cura di sé, fertilità creativa e guarigione.', rev: 'Crescita rallentata, bisogno di prendersi più cura del proprio corpo ed emozioni.' },
+  { glyph: 'ᛖ', name: 'Ehwaz', phon: 'E • Cavallo & Collaborazione', reversible: true, up: 'Progresso rapido, fiducia reciproca, lavoro di squadra armonioso, cambiamento positivo.', rev: 'Irrequietezza, mancata sintonia con gli altri o voglia di scappare senza meta.' },
+  { glyph: 'ᛗ', name: 'Mannaz', phon: 'M • Sé & Umanità', reversible: true, up: 'Consapevolezza di sé, intelligenza lucida, supporto dagli amici e crescita personale.', rev: 'Senso di isolamento, autocritica eccessiva o difficoltà a chiedere aiuto.' },
+  { glyph: 'ᛚ', name: 'Laguz', phon: 'L • Acqua & Intuito', reversible: true, up: 'Flusso emotivo, sogni profetici, intuito femminile, adattabilità e creatività fluida.', rev: 'Paura di lasciarsi andare alle emozioni, confusione interiore o ristagno.' },
+  { glyph: 'ᛜ', name: 'Ingwaz', phon: 'NG • Seme Interiore', reversible: false, up: 'Gestazione silenziosa di un grande progetto, pace interiore e compimento naturale.', rev: 'Runa simmetrica: energie trattenute che hanno bisogno di essere espresse al momento giusto.' },
+  { glyph: 'ᛞ', name: 'Dagaz', phon: 'D • Alba & Svolta', reversible: false, up: 'Risveglio improvviso, luce dopo il buio, trasformazione positiva e chiarezza totale.', rev: 'Runa simmetrica: difficoltà a vedere la luce in fondo al tunnel per stanchezza momentanea.' },
+  { glyph: 'ᛟ', name: 'Othala', phon: 'O • Casa & Radici', reversible: true, up: 'Senso di appartenenza, protezione della casa, eredità spirituale e stabilità.', rev: 'Senso di sradicamento, attaccamento a vecchi schemi familiari o disordine domestico.' }
+];
+
+function renderRunesDeck() {
+  const grid = document.getElementById('runes-cards-grid');
+  if (!grid) return;
+  const query = (document.getElementById('rune-search')?.value || '').toLowerCase().trim();
+
+  const filtered = ELDER_FUTHARK_RUNES.filter(r =>
+    !query ||
+    r.name.toLowerCase().includes(query) ||
+    r.phon.toLowerCase().includes(query) ||
+    r.up.toLowerCase().includes(query) ||
+    r.rev.toLowerCase().includes(query)
+  );
+
+  grid.innerHTML = filtered.map(r => `
+    <div class="tarot-item-card">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div class="rune-glyph-badge">${r.glyph}</div>
+        <div>
+          <strong style="font-family:'Playfair Display', serif; font-size:1.1rem; color:var(--rose-blush); display:block;">${r.name}</strong>
+          <span class="tag">${r.phon}</span>
+        </div>
+      </div>
+      <div class="tarot-meaning-block">
+        <strong style="color:var(--sage-muted);">↑ Dritta:</strong> ${r.up}
+      </div>
+      <div class="tarot-meaning-block">
+        <strong style="color:#e06d7d;">${r.reversible ? '↓ Rovescia (Merkstave):' : '◈ Polarità Inversa:'}</strong> ${r.rev}
+      </div>
+    </div>
+  `).join('');
+}
+
+window.drawRunes = function(count = 1) {
+  const area = document.getElementById('rune-drawn-area');
+  if (!area) return;
+
+  const pool = [...ELDER_FUTHARK_RUNES];
+  const drawn = [];
+  for (let i = 0; i < count; i++) {
+    const idx = Math.floor(Math.random() * pool.length);
+    const rune = pool.splice(idx, 1)[0];
+    const isReversed = rune.reversible ? Math.random() < 0.42 : false;
+    drawn.push({ ...rune, isReversed });
+  }
+
+  const nornsLabels = ['1. Urd (Passato / Radice)', '2. Verdandi (Presente / Azione)', '3. Skuld (Futuro / Esito)'];
+
+  area.style.display = 'block';
+  area.innerHTML = `
+    <div class="cycle-result-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+        <span class="kicker">${count === 3 ? 'LETTURA DELLE TRE NORNE' : 'RUNA ESTRATTA DAL SACCHETTO'}</span>
+        <button class="delete-btn" onclick="document.getElementById('rune-drawn-area').style.display='none'">✕ Chiudi</button>
+      </div>
+      <div class="tarot-grid" style="max-height:none;">
+        ${drawn.map((r, idx) => `
+          <div class="tarot-item-card ${r.isReversed ? 'reversed-card' : ''}">
+            ${count === 3 ? `<span class="kicker" style="color:var(--gold-soft);">${nornsLabels[idx]}</span>` : ''}
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.6rem;">
+              <div style="display:flex; align-items:center; gap:0.7rem;">
+                <div class="rune-glyph-badge ${r.isReversed ? 'reversed' : ''}">${r.glyph}</div>
+                <strong style="font-family:'Playfair Display', serif; font-size:1.15rem; color:var(--rose-blush);">${r.name}</strong>
+              </div>
+              <span class="badge">${r.isReversed ? '↓ Rovescia' : '↑ Dritta'}</span>
+            </div>
+            <p style="font-size:0.88rem; line-height:1.5;">${r.isReversed ? r.rev : r.up}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+};
+
+// ==========================================
 // 2. HABIT & RITUAL TRACKER STREGHESCO
 // ==========================================
 let witchRituals = [];
@@ -918,7 +1022,7 @@ window.resetStudyTimer = function() {
 };
 
 // ==========================================
-// 5B. 6 RADIO STUDIO & PLAYLIST YOUTUBE (VIDEO EMBEDDABILI STABILI)
+// 5B. 6 RADIO STUDIO & PLAYLIST YOUTUBE
 // ==========================================
 const RADIO_STATIONS = [
   { name: '1. Lofi Girl • Beats to Study', sub: 'Radio Studio 24/7', embed: 'https://www.youtube.com/embed/jfKfPfyJRdk?rel=0' },
@@ -1155,10 +1259,11 @@ function renderMediaList() {
 }
 
 // ==========================================
-// INIZIALIZZAZIONE MODULI GRIMORIO, STUDIO & MEDITAZIONE
+// INIZIALIZZAZIONE MODULI GRIMORIO, RUNE, STUDIO & MEDITAZIONE
 // ==========================================
 renderLunarSection();
 renderCorrespondences();
+renderRunesDeck();
 renderRituals();
 renderTarotSpreads();
 renderTarotDeck();
