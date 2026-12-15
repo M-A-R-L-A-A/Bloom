@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>Bloom — Vintage Dark Academic & Life Planner</title>
+  <title>Bloom — Whimsigoth & Vintage Coquette Archive</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#130d10" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@
   <div id="auth-gate-screen" class="auth-gate">
     <div class="auth-gate-card">
       <div class="brand" style="font-size:2.8rem;">Bloom<span>.</span></div>
-      <div class="brand-sub" style="margin-bottom:1.5rem;">EST. 2026 • PERSONAL ARCHIVE</div>
+      <div class="brand-sub" style="margin-bottom:1.5rem;">✦ EST. 2026 • BOTANICAL ARCHIVE ✦</div>
       <p class="muted-text" style="margin-bottom:1.6rem; line-height:1.55;">
         Accedi con il tuo account Google per sincronizzare il tuo diario, i tarocchi, il calendario, le task e la libreria direttamente sul tuo spazio privato.
       </p>
@@ -33,7 +33,7 @@
     <div class="nav-top-row">
       <div class="brand-box">
         <div class="brand">Bloom<span>.</span></div>
-        <div class="brand-sub">EST. 2026 • PERSONAL ARCHIVE</div>
+        <div class="brand-sub">✦ GRIMOIRE &amp; PLANNER ✦</div>
       </div>
       <button type="button" id="mobile-menu-toggle" class="mobile-dropdown-btn">
         <span id="mobile-current-tab">Oggi</span> ▾
@@ -66,6 +66,10 @@
       </ul>
 
       <div class="nav-actions">
+        <button type="button" class="btn-outline" onclick="openSettingsModal()">
+          <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Impostazioni
+        </button>
         <button id="notify-btn" class="btn-outline" onclick="requestNotificationPermission()">Attiva Promemoria</button>
         <button id="google-sync-btn" class="btn-outline" onclick="logoutGoogleAccount()">Esci da Google</button>
       </div>
@@ -82,7 +86,13 @@
       <section id="tab-oggi" class="tab-content active">
         <header class="hero-card">
           <div class="hero-text">
-            <span class="postmark" id="current-date">LUNEDÌ • CARICAMENTO...</span>
+            <div class="hero-top-pills">
+              <span class="postmark" id="current-date">☽ LUNEDÌ • CARICAMENTO...</span>
+              <button type="button" class="hero-weather-pill" id="hero-weather-pill" onclick="changeWeatherCity()" title="Clicca per cambiare città">
+                <span id="hero-weather-icon">☁️</span>
+                <span id="hero-weather-text">--°C • Caricamento clima...</span>
+              </button>
+            </div>
             <h1>Un passo alla volta,<br><span class="italic">senza fretta.</span></h1>
             <div class="energy-bar">
               <span>Energia di oggi:</span>
@@ -144,6 +154,22 @@
           </div>
 
           <div class="side-widgets">
+            <!-- WIDGET METEO & PREVISIONI PROSSIMI GIORNI -->
+            <div class="card">
+              <div class="card-header">
+                <div class="title-with-img">
+                  <div style="width:42px; height:42px; border-radius:10px; background:var(--bg-elevated); border:1px dashed var(--rose-primary); display:flex; align-items:center; justify-content:center; font-size:1.35rem;" id="weather-now-icon">☁️</div>
+                  <div>
+                    <span class="kicker" id="weather-city-label">CLIMA DI OGGI</span>
+                    <h3 id="weather-now-temp">--°C</h3>
+                  </div>
+                </div>
+                <button type="button" class="btn-soft" onclick="changeWeatherCity()">Cambia città</button>
+              </div>
+              <p id="weather-now-desc" class="muted-text">Caricamento condizioni meteo e prossimi giorni...</p>
+              <div id="weather-forecast-grid" class="weather-forecast-strip"></div>
+            </div>
+
             <div class="card">
               <div class="card-header">
                 <div class="title-with-img">
@@ -274,7 +300,6 @@
               <button type="button" class="filter-chip" id="study-preset-custom" onclick="selectStudyPreset('custom')">3. Personalizzato</button>
             </div>
 
-            <!-- Box impostazioni timer personalizzato -->
             <form id="custom-study-form" class="add-event-bar" style="display:none; margin-bottom:1rem;">
               <div style="display:flex; align-items:center; gap:0.4rem; flex:1;">
                 <span class="muted-text" style="font-size:0.82rem;">Studio (min):</span>
@@ -395,7 +420,6 @@
            ===================================== -->
       <section id="tab-grimorio" class="tab-content">
         <div class="dashboard-grid" style="margin-bottom:1.6rem;">
-          <!-- Fasi Lunari + Segno Zodiacale -->
           <div class="card">
             <div class="card-header">
               <div>
@@ -417,7 +441,6 @@
             <ul id="lunar-actions-list" class="mini-list"></ul>
           </div>
 
-          <!-- Habit & Routine Streghesca -->
           <div class="card">
             <div class="card-header">
               <div>
@@ -436,7 +459,6 @@
           </div>
         </div>
 
-        <!-- CORRISPONDENZE MAGIA: CANDELE, INCENSI E ACQUE -->
         <div class="card" style="margin-bottom:1.6rem;">
           <div class="card-header wrap-header">
             <div>
@@ -453,7 +475,6 @@
           <div id="corresp-cards-grid" class="tarot-grid"></div>
         </div>
 
-        <!-- Stesure Consigliate con Diagrammi Visivi -->
         <div class="card" style="margin-bottom:1.6rem;">
           <div class="card-header wrap-header">
             <div>
@@ -465,7 +486,6 @@
           <div id="spread-detail-container" class="spread-showcase"></div>
         </div>
 
-        <!-- Estrazione & Enciclopedia 78 Tarocchi -->
         <div class="card">
           <div class="card-header wrap-header">
             <div>
@@ -622,7 +642,6 @@
           </div>
         </div>
 
-        <!-- Libreria, Watchlist & Media Tracker -->
         <div class="card">
           <div class="card-header wrap-header">
             <div>
@@ -667,6 +686,136 @@
       </section>
 
     </main>
+  </div>
+
+  <!-- =====================================
+       MODAL IMPOSTAZIONI CON SOTTOCATEGORIE:
+       1. ACCOUNT (CON ICONA OMINO SVG)
+       2. PERSONALIZZA (ROSA CHIARO/SCURO, PALETTE DAL COLORE PREFERITO, 12H/24H, CITTÀ)
+       ===================================== -->
+  <div id="settings-modal" class="bloom-modal" style="display:none;" onclick="closeSettingsModal()">
+    <div class="bloom-modal-card" style="max-width:580px;" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px dashed var(--border-soft); padding-bottom:0.75rem; margin-bottom:1rem;">
+        <div>
+          <span class="kicker">PREFERENZE &amp; ARCHIVIO</span>
+          <h3 style="margin:0; font-size:1.45rem;">Impostazioni</h3>
+        </div>
+        <button type="button" class="delete-btn" onclick="closeSettingsModal()">✕</button>
+      </div>
+
+      <!-- Sottocategorie -->
+      <div class="calendar-filters" style="margin-bottom:1rem;">
+        <button type="button" class="filter-chip active" id="settings-tab-account" onclick="switchSettingsSubtab('account')">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Account
+        </button>
+        <button type="button" class="filter-chip" id="settings-tab-personalizza" onclick="switchSettingsSubtab('personalizza')">
+          <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          Personalizza
+        </button>
+      </div>
+
+      <!-- SOTTOCATEGORIA 1: ACCOUNT -->
+      <div id="settings-panel-account" style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="cycle-result-box">
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+            <div style="width:42px; height:42px; border-radius:50%; background:var(--bg-surface); border:1px dashed var(--rose-primary); display:flex; align-items:center; justify-content:center; color:var(--rose-primary);">
+              <svg class="svg-icon" style="width:21px; height:21px;" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div>
+              <span class="kicker">PROFILO COLLEGATO</span>
+              <strong id="settings-user-email" style="font-size:1rem; color:var(--text-main);">Caricamento email...</strong>
+            </div>
+          </div>
+          <p class="muted-text" style="font-size:0.82rem; line-height:1.5;">
+            Tutti i tuoi dati (diario, budget, tarocchi, calendario e preferenze) sono salvati sul tuo spazio personale Google Drive.
+          </p>
+        </div>
+
+        <div class="cycle-result-box" style="border-color:rgba(224, 109, 125, 0.5);">
+          <strong style="color:#e06d7d; display:block; margin-bottom:0.35rem;">Zona Pericolosa • Reset Completo</strong>
+          <p class="muted-text" style="font-size:0.82rem; margin-bottom:0.85rem; line-height:1.45;">
+            Eliminando l'account verranno cancellati tutti i tuoi dati locali e sul cloud, riportando Bloom allo stato iniziale.
+          </p>
+          <button type="button" class="btn-danger" style="width:100%;" onclick="deleteAccountAndResetAll()">
+            Elimina Account &amp; Resetta Tutto
+          </button>
+        </div>
+      </div>
+
+      <!-- SOTTOCATEGORIA 2: PERSONALIZZA -->
+      <div id="settings-panel-personalizza" style="display:none; flex-direction:column; gap:1rem; max-height:68vh; overflow-y:auto; padding-right:4px;">
+
+        <!-- Tema Rosa Chiaro / Rosa Scuro -->
+        <div class="cycle-result-box">
+          <strong style="color:var(--rose-blush); display:block; margin-bottom:0.35rem;">Tema Rosa Predefinito</strong>
+          <p class="muted-text" style="font-size:0.8rem; margin-bottom:0.7rem;">Passa dalla carta botanica rosa chiaro alla versione notturna scura:</p>
+          <div class="calendar-filters">
+            <button type="button" class="filter-chip" id="theme-btn-light" onclick="applyPresetTheme('light')">Rosa Chiaro (Botanico)</button>
+            <button type="button" class="filter-chip active" id="theme-btn-dark" onclick="applyPresetTheme('dark')">Rosa Scuro (Notturno)</button>
+          </div>
+        </div>
+
+        <!-- Generatore Palette dal colore preferito (Anteprima Chiara + Scura) -->
+        <div class="cycle-result-box">
+          <strong style="color:var(--gold-soft); display:block; margin-bottom:0.35rem;">✦ Qual è il tuo colore preferito?</strong>
+          <p class="muted-text" style="font-size:0.8rem; margin-bottom:0.65rem;">Scrivi un colore (es. <em>lilla, salvia, bordeaux, pesca, blu notte, lavanda</em>) o usa il selettore per creare la palette chiara e scura:</p>
+
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <input type="color" id="fav-color-picker" value="#c45d76" oninput="syncFavColorFromPicker(this.value)" style="width:48px; height:42px; padding:2px; cursor:pointer;" />
+            <input type="text" id="fav-color-text" placeholder="Es. Lilla, Salvia, #c45d76..." value="#c45d76" oninput="previewCustomColorPalette()" style="flex:1;" />
+          </div>
+
+          <div class="dual-palette-grid">
+            <!-- Anteprima Variante Chiara -->
+            <div id="preview-light-card" class="palette-preview-box">
+              <div>
+                <strong id="preview-light-title" style="font-family:'Playfair Display', serif; font-size:0.95rem;">Palette Chiara</strong>
+                <p id="preview-light-desc" style="font-size:0.75rem; margin-top:3px;">Sfondo chiaro armonizzato</p>
+                <div class="palette-swatches" id="preview-light-swatches"></div>
+              </div>
+              <button type="button" class="btn-primary" style="padding:0.45rem 0.7rem; font-size:0.78rem; margin-top:0.5rem;" onclick="applyGeneratedPalette('light')">Usa Chiara</button>
+            </div>
+
+            <!-- Anteprima Variante Scura -->
+            <div id="preview-dark-card" class="palette-preview-box">
+              <div>
+                <strong id="preview-dark-title" style="font-family:'Playfair Display', serif; font-size:0.95rem;">Palette Scura</strong>
+                <p id="preview-dark-desc" style="font-size:0.75rem; margin-top:3px;">Sfondo notturno armonizzato</p>
+                <div class="palette-swatches" id="preview-dark-swatches"></div>
+              </div>
+              <button type="button" class="btn-primary" style="padding:0.45rem 0.7rem; font-size:0.78rem; margin-top:0.5rem;" onclick="applyGeneratedPalette('dark')">Usa Scura</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formato Orario 12h / 24h -->
+        <div class="cycle-result-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <div>
+              <strong style="color:var(--rose-blush);">Formato Orario (Home &amp; Calendari)</strong>
+              <p class="muted-text" style="font-size:0.78rem;">Cambia tra 24 ore e 12 ore AM/PM su tutto il sito.</p>
+            </div>
+            <div class="view-switcher">
+              <button type="button" class="view-btn active" id="settings-24h-btn" onclick="setClockFormat(true)">24h</button>
+              <button type="button" class="view-btn" id="settings-12h-btn" onclick="setClockFormat(false)">12h</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Città & Clima -->
+        <div class="cycle-result-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <div>
+              <strong style="color:var(--rose-blush);">Città &amp; Previsioni Meteo</strong>
+              <p class="muted-text" style="font-size:0.78rem;">Attuale: <strong id="settings-city-name">Trento</strong></p>
+            </div>
+            <button type="button" class="btn-soft" onclick="changeWeatherCity()">Cambia città</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
   </div>
 
   <!-- MODAL EVENTO RAPIDO -->
