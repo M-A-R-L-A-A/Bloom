@@ -718,7 +718,7 @@ window.drawTarotCards = function(count = 1, spreadId = null) {
 // 5A. TIMER STUDIO (3 MODALITÀ: POMODORO 25/5×5->15, DEEP 50/15, CUSTOM)
 // ==========================================
 let studyPreset = 'pomodoro';
-let studyPhase = 'work'; // 'work' | 'short_break' | 'long_break'
+let studyPhase = 'work';
 let studyCycleCount = 1;
 let studySecondsLeft = 25 * 60;
 let studyInterval = null;
@@ -743,8 +743,9 @@ function playSoftBell() {
 window.syncCustomStudyInputs = function() {
   const sInp = document.getElementById('custom-study-mins');
   const bInp = document.getElementById('custom-break-mins');
-  if (sInp && typeof customStudySettings !== 'undefined') sInp.value = customStudySettings.study || 35;
-  if (bInp && typeof customStudySettings !== 'undefined') bInp.value = customStudySettings.break || 10;
+  const saved = (typeof customStudySettings !== 'undefined') ? customStudySettings : { study: 35, break: 10 };
+  if (sInp) sInp.value = saved.study || 35;
+  if (bInp) bInp.value = saved.break || 10;
 };
 
 function updateStudyUI() {
@@ -752,6 +753,7 @@ function updateStudyUI() {
   const badgeEl = document.getElementById('study-cycle-badge');
   const kickerEl = document.getElementById('study-phase-kicker');
   const guideEl = document.getElementById('study-guidance-text');
+  const saved = (typeof customStudySettings !== 'undefined') ? customStudySettings : { study: 35, break: 10 };
 
   if (clockEl) {
     const mins = String(Math.floor(studySecondsLeft / 60)).padStart(2, '0');
@@ -781,8 +783,8 @@ function updateStudyUI() {
       if (guideEl) guideEl.textContent = 'Pausa di 15 minuti: stacca completamente dalla scrivania.';
     }
   } else {
-    const sMin = customStudySettings.study || 35;
-    const bMin = customStudySettings.break || 10;
+    const sMin = saved.study || 35;
+    const bMin = saved.break || 10;
     if (badgeEl) badgeEl.textContent = `Personalizzato (${sMin}m / ${bMin}m)`;
     if (studyPhase === 'work') {
       if (kickerEl) kickerEl.textContent = `STUDIO PERSONALIZZATO • ${sMin} MINUTI`;
@@ -811,9 +813,10 @@ window.selectStudyPreset = function(preset) {
   const customForm = document.getElementById('custom-study-form');
   if (customForm) customForm.style.display = preset === 'custom' ? 'flex' : 'none';
 
+  const saved = (typeof customStudySettings !== 'undefined') ? customStudySettings : { study: 35, break: 10 };
   if (preset === 'pomodoro') studySecondsLeft = 25 * 60;
   else if (preset === 'deep') studySecondsLeft = 50 * 60;
-  else studySecondsLeft = (customStudySettings.study || 35) * 60;
+  else studySecondsLeft = (saved.study || 35) * 60;
 
   syncCustomStudyInputs();
   updateStudyUI();
@@ -823,14 +826,19 @@ document.getElementById('custom-study-form')?.addEventListener('submit', async (
   e.preventDefault();
   const sVal = parseInt(document.getElementById('custom-study-mins').value, 10) || 35;
   const bVal = parseInt(document.getElementById('custom-break-mins').value, 10) || 10;
-  customStudySettings = { study: sVal, break: bVal };
-  localStorage.setItem('bloom_custom_study', JSON.stringify(customStudySettings));
+  window.customStudySettings = { study: sVal, break: bVal };
+  if (typeof customStudySettings !== 'undefined') {
+    customStudySettings.study = sVal;
+    customStudySettings.break = bVal;
+  }
+  localStorage.setItem('bloom_custom_study', JSON.stringify({ study: sVal, break: bVal }));
   if (typeof saveCloudBackupToDrive === 'function') await saveCloudBackupToDrive();
   selectStudyPreset('custom');
 });
 
 function advanceStudyPhase(notifyUser = true) {
   playSoftBell();
+  const saved = (typeof customStudySettings !== 'undefined') ? customStudySettings : { study: 35, break: 10 };
   if (studyPreset === 'pomodoro') {
     if (studyPhase === 'work') {
       if (studyCycleCount < 5) {
@@ -865,8 +873,8 @@ function advanceStudyPhase(notifyUser = true) {
       if (notifyUser) alert('Pausa terminata! Nuovo blocco Deep Work da 50 minuti.');
     }
   } else {
-    const sMin = customStudySettings.study || 35;
-    const bMin = customStudySettings.break || 10;
+    const sMin = saved.study || 35;
+    const bMin = saved.break || 10;
     if (studyPhase === 'work') {
       studyPhase = 'short_break';
       studySecondsLeft = bMin * 60;
@@ -910,15 +918,15 @@ window.resetStudyTimer = function() {
 };
 
 // ==========================================
-// 5B. 6 RADIO STUDIO & PLAYLIST YOUTUBE
+// 5B. 6 RADIO STUDIO & PLAYLIST YOUTUBE (VIDEO EMBEDDABILI STABILI)
 // ==========================================
 const RADIO_STATIONS = [
-  { name: '1. Lofi Girl • Beats to Study', sub: 'Live 24/7 Studio', embed: 'https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=1&rel=0' },
-  { name: '2. Dark Academia Classical', sub: 'Pianoforte & Archi Notturni', embed: 'https://www.youtube.com/embed/4Tr0otuiQuU?autoplay=1&rel=0' },
-  { name: '3. Pioggia & Camino Scoppiettante', sub: 'Suoni Ambient Rilassanti', embed: 'https://www.youtube.com/embed/mPZkdNFkNps?autoplay=1&rel=0' },
-  { name: '4. Synthwave & Chill Beats', sub: 'Focus Serale & Coding', embed: 'https://www.youtube.com/embed/4xDzrJKXOOY?autoplay=1&rel=0' },
-  { name: '5. Brown Noise & Pioggia Profonda', sub: 'Zero Distrazioni ADHD', embed: 'https://www.youtube.com/embed/RqzGzwTY-6w?autoplay=1&rel=0' },
-  { name: '6. Vintage Rainy Jazz Café', sub: 'Atmosfera Caffetteria', embed: 'https://www.youtube.com/embed/DSGyEsJ17cI?autoplay=1&rel=0' }
+  { name: '1. Lofi Girl • Beats to Study', sub: 'Radio Studio 24/7', embed: 'https://www.youtube.com/embed/jfKfPfyJRdk?rel=0' },
+  { name: '2. Dark Academia • Chopin & Piano', sub: 'Classica Notturna', embed: 'https://www.youtube.com/embed/9E6b3swbnWg?rel=0' },
+  { name: '3. Pioggia & Camino Scoppiettante', sub: 'Suoni Ambient', embed: 'https://www.youtube.com/embed/mPZkdNFkNps?rel=0' },
+  { name: '4. Synthwave Radio • Chill Beats', sub: 'Focus & Coding', embed: 'https://www.youtube.com/embed/4xDzrJKXOOY?rel=0' },
+  { name: '5. Brown Noise & Pioggia Profonda', sub: 'Zero Distrazioni ADHD', embed: 'https://www.youtube.com/embed/RqzGzwTY-6w?rel=0' },
+  { name: '6. Rainy Jazz Café • Atmosfera', sub: 'Caffetteria Vintage', embed: 'https://www.youtube.com/embed/DSGyEsJ17cI?rel=0' }
 ];
 
 function renderRadioStations() {
@@ -934,9 +942,12 @@ function renderRadioStations() {
 
 window.selectRadioStation = function(btn, embedUrl) {
   document.querySelectorAll('.radio-station-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
   const iframe = document.getElementById('bloom-yt-iframe');
-  if (iframe) iframe.src = embedUrl;
+  if (iframe) {
+    const sep = embedUrl.includes('?') ? '&' : '?';
+    iframe.src = `${embedUrl}${sep}autoplay=1`;
+  }
 };
 
 function parseYouTubeEmbedUrl(rawUrl) {
